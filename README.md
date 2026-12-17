@@ -2,7 +2,7 @@
 
 # Prépa Rail : préparation au concours ONCF
 
-Simulations en ligne, examens blancs et annales pour se préparer au test de présélection du concours ONCF. Gratuit et sans inscription.
+Simulations en ligne, examens blancs et annales pour se préparer au test de présélection du concours ONCF.
 
 **Accès en ligne :** activez GitHub Pages sur ce dépôt, puis ouvrez `https://<votre-pseudo>.github.io/preparation-concours-oncf/`.
 
@@ -32,4 +32,4 @@ Téléchargez le dépôt (bouton **Code → Download ZIP**) et ouvrez `index.htm
 
 ## Avertissement
 
-Ressource non officielle, partagée bénévolement par des candidats. Elle n'est ni produite ni validée par l'ONCF. Pour les dates, les conditions et les résultats, consultez uniquement les canaux officiels de l'ONCF.
+Site d'entraînement indépendant de l'ONCF.
