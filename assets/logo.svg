@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Prépa Rail">
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#163256" stroke="#ff8a3d" stroke-width="3"/>
+  <path d="M14 54 27 12M50 54 37 12" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M18 44h28M21.5 33h21M24.5 23h15" stroke="#7f93b0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22 30l8 8 16-18" fill="none" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

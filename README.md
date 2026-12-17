@@ -1,4 +1,6 @@
-# Préparation au concours ONCF
+<img src="assets/logo.svg" width="72" alt="Logo Prépa Rail">
+
+# Prépa Rail : préparation au concours ONCF
 
 Simulations en ligne, examens blancs et annales pour se préparer au test de présélection du concours ONCF. Gratuit et sans inscription.
 
@@ -13,12 +15,6 @@ Simulations en ligne, examens blancs et annales pour se préparer au test de pr�
 | `simulation-test-preselection-bac5.html` | Simulation chronométrée du test Bac+5 : connaissances techniques, raisonnement verbal et raisonnement logique. Questions en images renouvelées à chaque essai, correction détaillée. |
 | `examen-blanc-et-documentation-oncf.html` | Examen QCM en quatre parties avec correction, et documentation sur l'ONCF (histoire, réseau, chiffres, stratégie). |
 | `atelier-francais-redaction-logique-verbale.html` | Grammaire, orthographe, conjugaison, rédaction avec modèles de réponse, logique verbale. |
-
-### Compléments (dossier `complements/`)
-
-| Fichier | Contenu |
-|---|---|
-| `atelier-informatique-logique-gestion.html` | Quiz corrigés de culture informatique, calcul et logique en images, avec examen blanc. |
 
 ### Annales et recueils PDF (dossier `annales/`)
 
