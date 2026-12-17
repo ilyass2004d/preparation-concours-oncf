@@ -1,0 +1,623 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Concours ONCF 2026</title>
+<meta name="claude:search" content="Page de préparation au test de présélection du concours ONCF Bac+5 2026, profil développement durable. Un examen QCM chronométré en quatre parties (connaissances techniques, culture générale ONCF, raisonnement verbal et logique) avec correction détaillée, et une documentation illustrée sur l'ONCF : histoire, réseau, chiffres, crises et stratégie. Fond blanc, police Times New Roman, schémas animés, comme un fascicule d'annales corrigées.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mute:#5c5c5c;--line:#d9d9d9;--soft:#f6f4f1;--acc:#e35205;--blue:#1f3a8a;--ok:#0f7a3d;--okbg:#e7f5ec;--ko:#b3261e;--kobg:#fbeaea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Times New Roman",Times,"Liberation Serif",serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px}
+h3{font-size:21px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+button{font:inherit;cursor:pointer}
+/* En-tête */
+header.band{border-bottom:1px solid var(--line);padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px}
+.conv{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin:14px 0 0}
+.conv b{color:var(--acc)}
+.trainsvg{width:100%;height:auto}
+.trk{stroke:var(--ink);stroke-width:2.5;fill:none}
+.tie{stroke:var(--mute);stroke-width:2}
+.rame{animation:roule 7s cubic-bezier(.45,.05,.4,1) infinite}
+@keyframes roule{0%{transform:translateX(-360px)}45%,55%{transform:translateX(40px)}100%{transform:translateX(520px)}}
+nav.tabs{display:flex;gap:4px;margin-top:26px}
+nav.tabs a{padding:12px 20px;border:1px solid var(--line);border-bottom:0;text-decoration:none;color:var(--ink);font-size:18px;background:var(--soft);min-height:44px}
+nav.tabs a[aria-current=page]{background:#fff;color:var(--acc);font-weight:700;position:relative;top:1px}
+/* Boutons */
+.btn{min-height:44px;padding:10px 22px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:2px}
+.btn.p{background:var(--ink);color:#fff}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,.opt:focus-visible,nav a:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:default}
+/* Accueil examen */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.mode{border:1.5px solid var(--line);padding:18px 20px;background:#fff;text-align:left;border-radius:2px}
+.mode[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mode b{display:block;font-size:20px;margin-bottom:4px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:2px solid var(--ink);margin:18px 0}
+.plan div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.plan div b{font-size:30px;display:block;line-height:1}
+label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}
+label.chk input{width:20px;height:20px}
+/* Question */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sec{font-variant:small-caps;font-size:18px;color:var(--acc);font-weight:700}
+.timer{font-size:22px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--ko)}
+.prog{height:4px;background:var(--line);margin:0 0 22px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.qn{font-size:15px;color:var(--mute);margin-top:18px}
+.qt{font-size:21px;line-height:1.4;margin:6px 0 18px;max-width:none}
+.txt{background:var(--soft);border-left:3px solid var(--ink);padding:12px 16px;margin:0 0 16px;font-size:16.5px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 16px;border:1.5px solid var(--line);background:#fff;border-radius:2px;color:var(--ink);transition:border-color .2s,background .2s}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .l{flex:none;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700}
+.opt.sel{border-color:var(--blue);background:#eef2ff}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.ko{border-color:var(--ko);background:var(--kobg);color:var(--ko)}
+.opt svg{width:64px;height:64px}
+.fig svg{width:100%;max-width:420px;height:auto}
+.exp{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);background:#fff;animation:pop .35s ease}
+.exp b{display:block;margin-bottom:4px}
+.exp.ok b{color:var(--ok)}.exp.ko b{color:var(--ko)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+/* Résultats */
+.score{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px;align-items:center;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:20px 0;margin:10px 0 24px}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(54px,10vw,88px);line-height:1;font-weight:700}
+.big small{font-size:.38em;color:var(--mute);font-weight:400}
+.verdict{font-size:19px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4em}.row .bar{grid-column:1/-1}}
+.bar{height:14px;background:var(--soft);border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar.b i{background:var(--blue)}
+.bar.k i{background:var(--ink)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filter button{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:#fff;border-radius:2px}
+.filter button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.corr{border-top:1px solid var(--line);padding:16px 0}
+.corr .qt{font-size:18px;margin-bottom:10px}
+.ans{font-size:16px;margin:2px 0}
+.ans.ok{color:var(--ok)}.ans.ko{color:var(--ko)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid currentColor;border-radius:2px;margin-left:6px}
+/* Documentation */
+.scroll{display:flex;gap:6px 18px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;position:sticky;top:env(safe-area-inset-top,0px);background:#fff;z-index:2}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.scroll a:hover{border-color:var(--acc)}
+.doc section{padding:34px 0;border-bottom:1px solid var(--line)}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:2px solid var(--ink)}
+.idgrid div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.idgrid dt{font-size:14px;color:var(--mute)}
+.idgrid dd{margin:0;font-size:18px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink);margin:8px 0 18px}
+.kpis div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.kpis b{display:block;font-size:clamp(34px,5vw,46px);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.kpis span{font-size:15px}
+.tl{position:relative;margin:10px 0 0;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--ink);transform-origin:top;animation:grow 1.6s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.tl li{list-style:none;position:relative;padding:0 0 18px;animation:pop .5s ease both}
+.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.tl li b{font-size:19px;margin-right:8px}
+.tl li.big2::before{background:var(--acc)}
+.netwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.netwrap{grid-template-columns:minmax(0,1fr)}}
+.net{width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.net .l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.4s ease forwards}
+.net .lgv{stroke:var(--acc);stroke-width:6}
+.net .fut{stroke:var(--acc);stroke-width:4;stroke-dasharray:8 7;stroke-dashoffset:0;animation:none;opacity:.9}
+@keyframes draw{to{stroke-dashoffset:0}}
+.net circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.net text{font:13px "Times New Roman",Times,serif;fill:var(--ink)}
+.net .t2{font-size:11px;fill:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:8px}
+.key i{display:inline-block;width:26px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:6px}
+.key i.o{border-top:6px solid var(--acc)}
+.key i.d{border-top:4px dashed var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.crisis{border-left:3px solid var(--ko);padding:4px 0 4px 16px;margin:0 0 16px}
+.crisis b{font-size:19px}
+.flash{columns:2 300px;column-gap:32px;padding:0;margin:0}
+.flash li{break-inside:avoid;list-style:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.flash b{color:var(--acc)}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:var(--blue);overflow-wrap:anywhere}
+footer.band{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.net .l{stroke-dashoffset:0}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Concours ONCF Bac+5 2026</h1>
+    <p class="lead">Test de présélection en ligne, profil développement durable. Un examen complet corrigé et une documentation sur l’Office.</p>
+    <div class="conv"><span>Test en ligne</span><span>Profil <b>développement durable</b></span><span>Mode <b>entraînement</b></span></div>
+   </div>
+   <svg class="trainsvg" viewBox="0 0 520 170" role="img" aria-label="Rame Al Boraq sur une voie ferrée">
+    <g class="tie"><path d="M0 150h520"/></g>
+    <g id="ties"></g>
+    <path class="trk" d="M0 140h520M0 156h520"/>
+    <g class="rame">
+     <path d="M20 128V84q0-12 12-12h196q34 0 58 18l26 20q10 8 10 18z" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+     <path d="M210 72h18q34 0 58 18l26 20q4 4 6 8H210z" fill="#1f3a8a"/>
+     <path d="M20 110h292" stroke="#e35205" stroke-width="5"/>
+     <g fill="#cfd8ea" stroke="#141414" stroke-width="1.5"><rect x="36" y="84" width="28" height="16" rx="2"/><rect x="74" y="84" width="28" height="16" rx="2"/><rect x="112" y="84" width="28" height="16" rx="2"/><rect x="150" y="84" width="28" height="16" rx="2"/></g>
+     <g fill="#141414"><circle cx="56" cy="132" r="7"/><circle cx="82" cy="132" r="7"/><circle cx="250" cy="132" r="7"/><circle cx="276" cy="132" r="7"/></g>
+     <path d="M-300 128V84q0-12 12-12h300v56z" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+     <path d="M-300 110H12" stroke="#e35205" stroke-width="5"/>
+     <g fill="#cfd8ea" stroke="#141414" stroke-width="1.5"><rect x="-284" y="84" width="28" height="16" rx="2"/><rect x="-246" y="84" width="28" height="16" rx="2"/><rect x="-208" y="84" width="28" height="16" rx="2"/><rect x="-170" y="84" width="28" height="16" rx="2"/><rect x="-132" y="84" width="28" height="16" rx="2"/><rect x="-94" y="84" width="28" height="16" rx="2"/><rect x="-56" y="84" width="28" height="16" rx="2"/><rect x="-18" y="84" width="28" height="16" rx="2"/></g>
+     <g fill="#141414"><circle cx="-270" cy="132" r="7"/><circle cx="-244" cy="132" r="7"/><circle cx="-30" cy="132" r="7"/><circle cx="-4" cy="132" r="7"/></g>
+    </g>
+   </svg>
+  </div>
+  <nav class="tabs"><a href="#examen" id="t-ex">Examen</a><a href="#documentation" id="t-doc">Documentation ONCF</a></nav>
+ </div>
+</header>
+
+<main>
+ <div id="v-ex" class="band"><div class="wrap" id="exam"></div></div>
+ <div id="v-doc" class="band" hidden><div class="wrap doc">
+  <nav class="scroll" aria-label="Sections">
+   <a href="#documentation" data-go="d-id">Identité</a><a href="#documentation" data-go="d-hist">Histoire</a><a href="#documentation" data-go="d-gouv">Gouvernance</a><a href="#documentation" data-go="d-res">Réseau</a><a href="#documentation" data-go="d-chif">Chiffres 2025</a><a href="#documentation" data-go="d-fret">Fret</a><a href="#documentation" data-go="d-crise">Crises</a><a href="#documentation" data-go="d-2030">Stratégie 2030</a><a href="#documentation" data-go="d-dd">Développement durable</a><a href="#documentation" data-go="d-flash">À retenir</a>
+  </nav>
+
+  <section id="d-id">
+   <h2>L’ONCF en une page</h2>
+   <p>L’Office National des Chemins de Fer exploite seul le réseau ferré marocain : il gère l’infrastructure, transporte les voyageurs et le fret, et porte les grands projets comme la grande vitesse.</p>
+   <dl class="idgrid">
+    <div><dt>Création</dt><dd>1963</dd></div>
+    <div><dt>Statut</dt><dd>Établissement public (EPIC), entreprise publique</dd></div>
+    <div><dt>Tutelle</dt><dd>Ministère du Transport et de la Logistique</dd></div>
+    <div><dt>Siège</dt><dd>Rabat (Agdal)</dd></div>
+    <div><dt>Directeur général</dt><dd>Mohamed Rabie Khlie</dd></div>
+    <div><dt>Écartement des voies</dt><dd>Standard, 1 435 mm</dd></div>
+    <div><dt>Grande vitesse</dt><dd>Al Boraq, depuis novembre 2018</dd></div>
+    <div><dt>Filiale autocars</dt><dd>Supratours</dd></div>
+   </dl>
+   <p class="note">L’Office n’est pas une société privée. Un projet de transformation en société anonyme est évoqué depuis 2007 mais n’a pas abouti.</p>
+  </section>
+
+  <section id="d-hist">
+   <h2>De 1859 à l’horizon 2030</h2>
+   <ul class="tl" id="tl"></ul>
+  </section>
+
+  <section id="d-gouv">
+   <h2>Gouvernance et direction</h2>
+   <div class="two">
+    <div>
+     <h3>Qui décide</h3>
+     <p>L’ONCF est un office public doté de la personnalité morale et de l’autonomie financière. Il est placé sous la tutelle du ministère chargé du Transport et administré par un conseil d’administration présidé par le gouvernement. Le directeur général est nommé par l’État.</p>
+     <p>Les comptes sont suivis par la tutelle financière et publiés auprès de l’AMMC, car l’Office émet des obligations sur le marché, dont deux obligations vertes.</p>
+    </div>
+    <div>
+     <h3>Mohamed Rabie Khlie</h3>
+     <p>Ingénieur de l’École Mohammadia d’ingénieurs (EMI), il a fait sa carrière à l’intérieur de l’Office avant d’en prendre la direction au milieu des années 2000. Il a conduit la mise en service de la LGV Tanger–Kénitra, le doublement Casablanca–Kénitra, la nouvelle génération de gares et le programme 2030.</p>
+     <p>Sous sa direction, l’ONCF a obtenu en 2025 la certification ISO 37001 (anti-corruption) et adopté une stratégie ESG à l’horizon 2030.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="d-res">
+   <h2>Un réseau en Y, avec une colonne vertébrale atlantique</h2>
+   <div class="netwrap">
+    <div>
+     <svg class="net" viewBox="0 0 420 380" role="img" aria-label="Schéma du réseau ferré marocain">
+      <path class="l lgv" d="M150 30 L130 112"/>
+      <path class="l" d="M150 30 L192 26"/>
+      <path class="l" d="M150 30 L168 70 L176 112"/>
+      <path class="l" d="M130 112 L176 112 L206 132 L238 124 L292 112 L344 98 L392 98"/>
+      <path class="l" d="M344 98 L352 40"/>
+      <path class="l" d="M392 98 L392 190"/>
+      <path class="l" d="M130 112 L114 138 L86 172"/>
+      <path class="l" d="M86 172 L46 204"/>
+      <path class="l" d="M86 172 L98 194 L104 220 L110 262 L114 316"/>
+      <path class="l" d="M98 194 L152 208 L178 214"/>
+      <path class="l" d="M110 262 L42 272"/>
+      <path class="l fut" d="M130 112 L118 150 L94 180 L106 232 L120 318"/>
+      <g id="gares"></g>
+     </svg>
+     <div class="key"><span><i class="o"></i>LGV Tanger–Kénitra (186 km)</span><span><i class="d"></i>LGV Kénitra–Marrakech (en travaux)</span><span><i></i>Lignes classiques</span></div>
+     <p class="note">Schéma simplifié, pas à l’échelle.</p>
+    </div>
+    <div>
+     <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><b data-n="2295">2 295</b><span>km de lignes (2025)</span></div>
+      <div><b data-n="3848">3 848</b><span>km de voies</span></div>
+      <div><b>≈64 %</b><span>des lignes électrifiées</span></div>
+      <div><b data-n="120">120</b><span>gares (2023)</span></div>
+     </div>
+     <h3>Les grands axes</h3>
+     <p><b>Nord–Sud atlantique :</b> Tanger – Kénitra – Rabat – Casablanca – Marrakech, c’est l’axe le plus chargé, doublé par la grande vitesse au nord.</p>
+     <p><b>Est–Ouest :</b> Kénitra – Sidi Kacem – Meknès – Fès – Taza – Oujda, prolongé vers Nador (2009).</p>
+     <p><b>Lignes minières :</b> Khouribga et Benguerir vers Casablanca, Safi et Jorf Lasfar, pour les phosphates.</p>
+     <p class="note">Électrification en courant continu 3 kV sur le réseau classique et 25 kV alternatif sur la LGV.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="d-chif">
+   <h2>2025, une année record : plus de 5 milliards de dirhams</h2>
+   <div class="kpis">
+    <div><b data-n="55.6" data-d="1">55,6</b><span>millions de voyageurs</span></div>
+    <div><b data-n="5.6" data-d="1">5,6</b><span>millions sur Al Boraq</span></div>
+    <div><b data-n="14.2" data-d="1">14,2</b><span>Mt de phosphates</span></div>
+    <div><b data-n="9">9</b><span>Mt de fret hors phosphates</span></div>
+    <div><b data-n="2.173" data-d="3">2,173</b><span>MMDH d’EBITDA</span></div>
+   </div>
+   <div class="two">
+    <div>
+     <h3>D’où vient le chiffre d’affaires (MMDH)</h3>
+     <div class="rows" id="ca"></div>
+     <p class="note">Le total dépasse 5 MMDH avec les autres activités.</p>
+    </div>
+    <div>
+     <h3>Voyageurs (millions)</h3>
+     <div class="rows" id="voy"></div>
+     <p class="note">Al Boraq seul : 848 MDH de recettes en 2025. Résultat net d’environ 878 MDH.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="d-fret">
+   <h2>Ce que transportent les trains de marchandises</h2>
+   <div class="two">
+    <div>
+     <p>Le <b>phosphate</b> est le premier client de l’ONCF : 14,2 millions de tonnes en 2025, pour 1,245 MMDH de recettes. Les trains relient les mines de l’OCP (Khouribga, Benguerir, Youssoufia) aux usines et ports de Casablanca, Jorf Lasfar et Safi.</p>
+     <p>Les autres flux, 9 millions de tonnes en 2025, regroupent surtout les conteneurs (Tanger Med, Casablanca), les automobiles, les hydrocarbures, les céréales, le ciment et les engrais.</p>
+     <p>En 2022, l’ONCF faisait circuler environ 70 trains de fret par jour et transportait 11,6 Mt de phosphates et 9,2 Mt d’autres marchandises.</p>
+    </div>
+    <div>
+     <h3>Tonnage 2025 (millions de tonnes)</h3>
+     <div class="rows" id="ton"></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="d-crise">
+   <h2>Les crises qui ont marqué l’Office</h2>
+   <div class="crisis"><b>16 octobre 2018, Bouknadel.</b> Le déraillement d’un train régional entre Salé et Kénitra fait au moins 7 morts et 125 blessés. Le trafic vers le nord est presque arrêté et la sécurité ferroviaire est mise en débat, un mois avant l’inauguration d’Al Boraq.</div>
+   <div class="crisis"><b>2020, la Covid-19.</b> Le confinement et les restrictions de déplacement font chuter le chiffre d’affaires consolidé de 35 %, à 3,1 MMDH. Les phosphates continuent de rouler et soutiennent l’activité. L’Office annonce ne licencier personne et maintenir ses investissements.</div>
+   <div class="crisis"><b>Le débat « éléphant blanc ».</b> Le coût de la LGV a été critiqué au lancement. La reprise du trafic et le record de 2025 servent aujourd’hui d’argument à l’Office.</div>
+  </section>
+
+  <section id="d-2030">
+   <h2>Le programme 2030 : 96 milliards de dirhams</h2>
+   <div class="two">
+    <div>
+     <h3>Répartition (MMDH)</h3>
+     <div class="rows" id="inv"></div>
+     <p class="note">Lancé le 24 avril 2025. Objectif : tout livrer avant la Coupe du monde 2030 organisée avec l’Espagne et le Portugal.</p>
+    </div>
+    <div>
+     <h3>Ce qui change</h3>
+     <p><b>LGV Kénitra–Marrakech :</b> environ 430 km, Tanger–Marrakech en 2 h 40 environ.</p>
+     <p><b>168 trains neufs :</b> 18 à grande vitesse, 40 intercités, 110 RER/TNR.</p>
+     <p><b>RER :</b> dessertes rapides à Casablanca, Rabat et Marrakech, avec des gares à l’aéroport Mohammed V et au futur Grand Stade Hassan II.</p>
+     <p><b>Cap 2030 :</b> près de 100 millions de voyageurs et un chiffre d’affaires d’environ 10 MMDH.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="d-dd">
+   <h2>Développement durable : objectif neutralité carbone en 2035</h2>
+   <div class="kpis">
+    <div><b>90 %</b><span>des trains électriques roulent à l’énergie verte</span></div>
+    <div><b>5,71 g</b><span>de CO₂ par voyageur-km (2024)</span></div>
+    <div><b>×20</b><span>moins de CO₂ que la voiture</span></div>
+    <div><b>0,43 %</b><span>des émissions nationales de GES</span></div>
+   </div>
+   <div class="two">
+    <div>
+     <h3>Bilan carbone (milliers de t CO₂e)</h3>
+     <div class="rows" id="co2"></div>
+     <p class="note">Baisse de 20 % en 2023 puis de 26 % en 2024. 77 830 t de CO₂ évitées en 2024.</p>
+    </div>
+    <div>
+     <h3>Les leviers</h3>
+     <p><b>Énergie :</b> Al Boraq roule à 100 % à l’éolien depuis le 1er janvier 2022 ; panneaux photovoltaïques sur les gares et bâtiments.</p>
+     <p><b>Efficacité :</b> éco-conduite, certifications ISO 50001 (énergie) et ISO 14001 (environnement) sur plusieurs sites.</p>
+     <p><b>Finance verte :</b> obligation verte de 1 MMDH en 2022, puis 2 MMDH en 2025 (dont 400 MDH souscrits par la BERD).</p>
+     <p><b>Économie circulaire :</b> éco-conception et valorisation des déchets.</p>
+     <p><b>Gouvernance :</b> rapports ESG publiés, ISO 37001 anti-corruption.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="d-flash">
+   <h2>À retenir pour demain</h2>
+   <ul class="flash" id="flash"></ul>
+  </section>
+
+  <section>
+   <h3>Sources</h3>
+   <p class="src">
+    <a href="https://fr.le360.ma/economie/556-millions-de-voyageurs-et-un-chiffre-daffaires-de-5-mmdh-loncf-affiche-ses-meilleurs-resultats-en_E6GXXANN45FJHCWIHLREZ2UGUA/">Le360, résultats 2025</a> ·
+    <a href="https://medias24.com/2026/04/10/oncf-tous-les-indicateurs-au-vert-au-terme-de-lexercice-2025-1657837/">Médias24, exercice 2025</a> ·
+    <a href="https://fr.le360.ma/economie/oncf-96-mmdh-de-chantiers-en-cours-et-pres-de-100-millions-de-voyageurs-attendus-en-2030_R7APRABPVFEZVGZR2B4E3Y3BXY/">Le360, programme 96 MMDH</a> ·
+    <a href="https://en.wikipedia.org/wiki/ONCF">Wikipédia, ONCF</a> ·
+    <a href="https://fr.hespress.com/50292-lhistoire-du-transport-ferroviaire-au-maroc.html">Hespress, histoire du rail</a> ·
+    <a href="https://fr.hespress.com/300174-transport-la-sante-de-loncf-presentee-a-la-chambre-des-representants.html">Hespress, réseau 2023</a> ·
+    <a href="https://ledesk.ma/encontinu/loncf-publie-son-deuxieme-rapport-esg-et-confirme-son-programme-de-decarbonation/">Le Desk, rapport ESG</a> ·
+    <a href="https://fnh.ma/article/developpement-durable/oncf-bilan-carbone">FNH, bilan carbone 2023</a> ·
+    <a href="https://lematin.ma/economie/la-berd-investit-400-mdh-dans-la-seconde-obligation-verte-de-loncf/263791">Le Matin, obligations vertes</a> ·
+    <a href="https://fr.le360.ma/economie/oncf-un-chiffre-daffaires-consolide-de-31-milliards-de-dirhams-en-2020-en-baisse-de-35-234327/">Le360, Covid 2020</a> ·
+    <a href="https://en.wikipedia.org/wiki/2018_Bouknadel_train_derailment">Wikipédia, Bouknadel 2018</a> ·
+    <a href="https://fnh.ma/article/actualites-marocaines/lgv-kenitra-marrakech-avancement-chantier-oncf-maroc-2026">FNH, LGV Kénitra–Marrakech</a>
+   </p>
+  </section>
+ </div></div>
+</main>
+<footer class="band"><div class="wrap">Préparation personnelle. Les questions sont des exercices d’entraînement inspirés des annales, pas les vraies questions du test.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SEC=["Connaissances techniques – Développement durable","Culture générale – ONCF et Maroc","Analyse et raisonnement verbal","Analyse et raisonnement logique"];
+const SHORT=["Développement durable","Culture ONCF","Raisonnement verbal","Raisonnement logique"];
+const TXT="Le transport représente près d’un quart des émissions mondiales de gaz à effet de serre. Pourtant, toutes les solutions ne se valent pas : un voyageur qui prend un train électrique émet en moyenne vingt fois moins de CO₂ que s’il prenait sa voiture. Cet avantage dépend toutefois de l’origine de l’électricité. Un train alimenté par une centrale au charbon reste moins polluant que la route, mais l’écart se réduit. C’est pourquoi les opérateurs ferroviaires cherchent aujourd’hui à acheter de l’énergie renouvelable, plutôt qu’à multiplier seulement les nouvelles lignes.";
+const arrow=r=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#141414" stroke-width="2"/><g transform="rotate(${r} 32 32)"><path d="M32 12 L42 26 H35 V50 H29 V26 H22 Z" fill="#141414"/></g></svg>`;
+const Q=[
+// ===== A. Développement durable =====
+[0,"Le rapport Brundtland, qui a popularisé la définition du développement durable, date de :",["1972","1987","1992","2015"],1,"Le rapport « Notre avenir à tous » (Commission Brundtland, ONU) date de 1987. Il définit le développement durable comme celui qui répond aux besoins du présent sans compromettre ceux des générations futures."],
+[0,"Les trois piliers classiques du développement durable sont :",["Économique, politique, culturel","Environnemental, technologique, financier","Économique, social, environnemental","Social, juridique, environnemental"],2,"Les trois piliers sont l’économique, le social et l’environnemental. On ajoute parfois la gouvernance comme quatrième dimension."],
+[0,"Combien d’Objectifs de développement durable (ODD) compte l’Agenda 2030 des Nations unies ?",["8","15","21","17"],3,"L’Agenda 2030, adopté en 2015, compte 17 ODD et 169 cibles. Les 8 objectifs du Millénaire (OMD) le précédaient (2000–2015)."],
+[0,"Au Maroc, la loi relative à l’évaluation environnementale qui a remplacé la loi 12-03 sur les études d’impact est la loi :",["49-17","28-00","36-15","13-09"],0,"La loi 49-17 (promulguée en 2020) remplace la loi 12-03. Elle élargit le champ à l’évaluation environnementale stratégique et à l’audit environnemental."],
+[0,"La loi-cadre 99-12 (2014) porte :",["Code de l’eau","Charte nationale de l’environnement et du développement durable","Gestion des déchets solides","Efficacité énergétique"],1,"La loi-cadre 99-12 porte Charte nationale de l’environnement et du développement durable. Elle a conduit à la Stratégie nationale de développement durable (SNDD) adoptée en 2017."],
+[0,"La loi 28-00 au Maroc concerne :",["Les énergies renouvelables","L’eau","La gestion des déchets et leur élimination","La protection de l’air"],2,"La loi 28-00 (2006) est relative à la gestion des déchets et à leur élimination. La loi sur l’eau est la 36-15, celle sur les énergies renouvelables la 13-09."],
+[0,"Dans la procédure marocaine d’étude d’impact, le document final délivré au porteur de projet est :",["Le permis de construire","Le certificat ISO 14001","L’autorisation d’exploitation minière","La décision d’acceptabilité environnementale"],3,"Après l’étude d’impact, l’enquête publique et l’avis du comité, l’administration délivre la décision d’acceptabilité environnementale, obligatoire avant l’autorisation du projet."],
+[0,"La norme ISO 14001 définit les exigences d’un :",["Système de management environnemental","Système de management de l’énergie","Système de management de la qualité","Système anti-corruption"],0,"ISO 14001 = management environnemental. ISO 50001 = énergie, ISO 9001 = qualité, ISO 37001 = anti-corruption. L’ONCF est certifiée ISO 14001, 50001 et 37001 sur plusieurs périmètres."],
+[0,"La norme ISO 26000 :",["Est certifiable par un organisme agréé","Donne des lignes directrices sur la responsabilité sociétale, sans certification","Concerne uniquement la santé et la sécurité au travail","Remplace ISO 14001 depuis 2015"],1,"ISO 26000 (2010) donne des lignes directrices sur la RSE autour de 7 questions centrales. Elle n’est pas certifiable."],
+[0,"Selon le GHG Protocol, les émissions liées à l’électricité achetée par une entreprise relèvent du :",["Scope 1","Scope 3","Scope 2","Scope 0"],2,"Scope 1 = émissions directes (carburant brûlé sur place). Scope 2 = émissions indirectes de l’énergie achetée (électricité, chaleur). Scope 3 = toutes les autres émissions indirectes (fournisseurs, déplacements, usage des produits)."],
+[0,"L’unité utilisée dans un bilan carbone pour additionner les différents gaz à effet de serre est :",["La tonne équivalent pétrole (tep)","Le kilowattheure (kWh)","La partie par million (ppm)","La tonne équivalent CO₂ (t CO₂e)"],3,"Chaque gaz est converti en équivalent CO₂ grâce à son potentiel de réchauffement global (PRG). La tep mesure l’énergie, pas les émissions."],
+[0,"Parmi ces gaz, lequel a le plus fort potentiel de réchauffement global ? Il est utilisé dans les sous-stations électriques.",["SF₆ (hexafluorure de soufre)","CH₄ (méthane)","CO₂","N₂O"],0,"Le SF₆ a un PRG d’environ 23 000 fois celui du CO₂. On le trouve dans les disjoncteurs haute tension, donc aussi dans les sous-stations ferroviaires."],
+[0,"L’Accord de Paris (COP21, 2015) vise à limiter le réchauffement :",["À 3 °C d’ici 2100","Bien en dessous de 2 °C, en poursuivant les efforts vers 1,5 °C","À 0 °C grâce au captage du carbone","À 4 °C pour les pays en développement"],1,"L’objectif est « bien en dessous de 2 °C » par rapport à l’ère préindustrielle, avec des efforts pour rester à 1,5 °C. Chaque pays dépose une contribution déterminée au niveau national (CDN/NDC)."],
+[0,"La COP22 s’est tenue en 2016 dans la ville de :",["Rabat","Casablanca","Marrakech","Tanger"],2,"La COP22 a eu lieu à Marrakech en novembre 2016. L’ONCF y avait lancé le « Train du Climat », une exposition itinérante de sensibilisation."],
+[0,"Dans sa CDN actualisée de 2021, le Maroc s’engage à réduire ses émissions de GES d’ici 2030 de (objectif conditionnel à l’appui international) :",["18,3 %","32 %","60 %","45,5 %"],3,"45,5 % est l’objectif total conditionnel. La part inconditionnelle, financée par le Maroc seul, est de 18,3 %."],
+[0,"L’analyse du cycle de vie (ACV) d’un produit évalue ses impacts environnementaux :",["De l’extraction des matières premières jusqu’à la fin de vie","Uniquement pendant sa fabrication","Uniquement pendant son utilisation","Uniquement lors de son recyclage"],0,"L’ACV (normes ISO 14040 et 14044) couvre tout le cycle « du berceau à la tombe » : extraction, fabrication, transport, usage, fin de vie."],
+[0,"Une obligation verte (green bond) est :",["Une taxe sur les émissions de CO₂","Un titre de dette dont les fonds financent des projets à bénéfice environnemental","Une subvention de l’État aux énergies renouvelables","Une amende pour non-respect d’une étude d’impact"],1,"C’est un emprunt sur le marché dont l’argent est réservé à des projets verts. L’ONCF en a émis deux : 1 MMDH en 2022 et 2 MMDH en 2025."],
+[0,"Le sigle ESG signifie :",["Énergie, Sécurité, Gestion","Écologie, Santé, Gouvernement","Environnement, Social, Gouvernance","Économie, Solidarité, Générations"],2,"ESG = Environnement, Social, Gouvernance. Ce sont les critères extra-financiers utilisés par les investisseurs et dans les rapports de durabilité."],
+[0,"L’agence marocaine chargée de l’efficacité énergétique est :",["MASEN","ONEE","IRESEN","AMEE"],3,"AMEE = Agence marocaine pour l’efficacité énergétique (loi 47-09). MASEN porte les grands projets solaires et renouvelables, l’IRESEN la recherche, l’ONEE l’électricité et l’eau potable."],
+[0,"La centrale Noor I de Ouarzazate (2016) utilise principalement la technologie :",["Solaire thermodynamique à miroirs cylindro-paraboliques","Photovoltaïque flottante","Éolienne offshore","Géothermie"],0,"Noor I est une centrale solaire à concentration (CSP) à miroirs cylindro-paraboliques, avec stockage de chaleur dans des sels fondus. Noor IV est photovoltaïque."],
+[0,"Le principe de l’économie circulaire est souvent résumé par :",["Produire, consommer, jeter","Réduire, réutiliser, recycler","Extraire, transformer, exporter","Compenser, taxer, interdire"],1,"L’économie circulaire s’oppose au modèle linéaire « extraire, produire, jeter ». On parle des 3R : réduire, réutiliser, recycler."],
+[0,"La loi 36-15 au Maroc est relative :",["À l’eau","Aux aires protégées","Au littoral","À la qualité de l’air"],0,"La loi 36-15 (2016) est la loi sur l’eau ; elle a remplacé la loi 10-95. Le littoral relève de la loi 81-12, l’air de la loi 13-03."],
+[0,"La Convention sur la diversité biologique a été signée lors du Sommet de la Terre de :",["Stockholm 1972","Kyoto 1997","Rio de Janeiro 1992","Johannesburg 2002"],2,"Le Sommet de Rio (1992) a donné naissance à trois conventions : climat (CCNUCC), biodiversité (CDB) et lutte contre la désertification."],
+[0,"Pour un trajet Casablanca–Rabat, quel mode de transport motorisé émet le moins de CO₂ par voyageur ?",["Voiture diesel avec un seul passager","Avion","Moto","Train électrique"],3,"Le train électrique est le plus sobre. Selon le rapport ESG de l’ONCF, il émet environ 20 fois moins de CO₂ par voyageur-km que la voiture."],
+// ===== B. Culture générale ONCF =====
+[1,"L’Office National des Chemins de Fer a été créé en :",["1956","1963","1975","1984"],1,"L’ONCF est créé en 1963, après le rachat par l’État des concessions des compagnies de l’époque coloniale (CFM, Tanger-Fès, Chemins de fer du Maroc oriental)."],
+[1,"Quel est le statut juridique de l’ONCF ?",["Société anonyme cotée en bourse","Société privée sous concession","Établissement public à caractère industriel et commercial","Coopérative d’État"],2,"L’ONCF est un établissement public (EPIC) sous la tutelle du ministère du Transport et de la Logistique. Sa transformation en SA est évoquée mais n’a pas été réalisée."],
+[1,"Qui est le directeur général de l’ONCF ?",["Karim Ghellab","Abdelkader Amara","Aziz Rebbah","Mohamed Rabie Khlie"],3,"Mohamed Rabie Khlie dirige l’Office depuis le milieu des années 2000. Ingénieur de l’EMI, il a fait toute sa carrière à l’ONCF."],
+[1,"Le train à grande vitesse Al Boraq a été inauguré le :",["15 novembre 2018","20 août 2017","1er janvier 2020","30 juillet 2016"],0,"Inauguration le 15 novembre 2018 par le Roi Mohammed VI et le président français Emmanuel Macron."],
+[1,"La ligne à grande vitesse Tanger–Kénitra mesure environ :",["86 km","430 km","186 km","320 km"],2,"186 km de ligne nouvelle. Au-delà de Kénitra, Al Boraq roule sur la ligne classique modernisée jusqu’à Casablanca."],
+[1,"Lors des essais, la rame marocaine a établi un record de vitesse africain de :",["320 km/h","357 km/h","400 km/h","574 km/h"],1,"Record de 357 km/h. La vitesse commerciale maximale est de 320 km/h. 574,8 km/h est le record mondial sur rail du TGV français (2007)."],
+[1,"Avec Al Boraq, le trajet Tanger–Casablanca dure environ :",["1 h 20","4 h 45","3 h 30","2 h 10"],3,"Environ 2 h 10, contre près de 4 h 45 auparavant."],
+[1,"Combien de voyageurs l’ONCF a-t-elle transportés en 2025 ?",["55,6 millions","35 millions","82 millions","22 millions"],0,"55,6 millions de voyageurs en 2025, un record. Ils étaient 55,1 millions en 2024."],
+[1,"En 2025, le chiffre d’affaires de l’ONCF a :",["Baissé de 35 %","Dépassé pour la première fois 5 milliards de dirhams","Atteint 15 milliards de dirhams","Été stable à 3,1 milliards de dirhams"],1,"Plus de 5 MMDH, une première. Dont 2,9 MMDH pour les voyageurs, 1,245 MMDH pour les phosphates et 744 MDH pour le fret."],
+[1,"Combien de voyageurs ont pris Al Boraq en 2025 ?",["1,2 million","12 millions","5,6 millions","25 millions"],2,"Plus de 5,6 millions de voyageurs, pour 848 MDH de recettes."],
+[1,"Quelle marchandise est la première activité fret de l’ONCF ?",["Les conteneurs","Les céréales","Les automobiles","Les phosphates"],3,"Les phosphates de l’OCP : 14,2 millions de tonnes en 2025 (+12 %), soit 1,245 MMDH de recettes."],
+[1,"Le programme d’investissement ferroviaire à l’horizon 2030, lancé en avril 2025, s’élève à :",["96 milliards de dirhams","33 milliards de dirhams","200 milliards de dirhams","9,6 milliards de dirhams"],0,"96 MMDH : 53 pour la LGV Kénitra–Marrakech, 29 pour 168 trains, 14 pour la maintenance du réseau et le RER."],
+[1,"La future LGV Kénitra–Marrakech mesurera environ :",["186 km","430 km","650 km","250 km"],1,"Environ 430 km. Tanger–Marrakech devrait se faire en 2 h 40 environ."],
+[1,"Combien de trains de nouvelle génération l’ONCF a-t-elle commandés pour 2030 ?",["14","50","168","300"],2,"168 trains : 18 à grande vitesse, 40 intercités et 110 RER/TNR, pour 29 MMDH."],
+[1,"Combien de voyageurs l’ONCF vise-t-elle vers 2030 ?",["40 millions","55 millions","250 millions","Près de 100 millions"],3,"Près de 100 millions de voyageurs, contre 55,6 millions en 2025, avec un chiffre d’affaires d’environ 10 MMDH."],
+[1,"L’écartement des voies du réseau marocain est :",["Standard, 1 435 mm","Métrique, 1 000 mm","Ibérique, 1 668 mm","Russe, 1 520 mm"],0,"Tout le réseau est à l’écartement standard UIC de 1 435 mm, comme en France."],
+[1,"À quelle échéance l’ONCF vise-t-elle la neutralité carbone ?",["2025","2035","2050","2070"],1,"L’Office vise la neutralité carbone en 2035, selon ses rapports ESG."],
+[1,"Depuis quand tous les trains Al Boraq roulent-ils à l’énergie éolienne ?",["Novembre 2018","Mars 2020","1er janvier 2022","Juillet 2025"],2,"Depuis le 1er janvier 2022. Aujourd’hui, environ 90 % des trains électriques de l’ONCF roulent à l’énergie verte."],
+[1,"L’ONCF a émis sa première obligation verte en :",["2016","2019","2025","2022"],3,"Première obligation verte de 1 MMDH en 2022, puis une deuxième de 2 MMDH en 2025, dont 400 MDH souscrits par la BERD."],
+[1,"Le déraillement de Bouknadel, entre Salé et Kénitra, a eu lieu le :",["16 octobre 2018","15 novembre 2018","7 février 2018","23 mars 2020"],0,"Le 16 octobre 2018 : au moins 7 morts et 125 blessés."],
+[1,"En 2020, sous l’effet de la Covid-19, le chiffre d’affaires consolidé de l’ONCF a :",["Augmenté de 10 %","Baissé d’environ 35 %","Baissé de 90 %","Été stable"],1,"Baisse de 35 %, à 3,1 MMDH. Le transport de phosphates a, lui, résisté et même progressé en fin d’année."],
+[1,"La filiale de l’ONCF qui assure les correspondances en autocar est :",["CTM","Alsa","Supratours","Marsa Maroc"],2,"Supratours est la filiale autocars de l’ONCF. CTM est une société privée cotée, Alsa un groupe espagnol, Marsa Maroc l’exploitant portuaire."],
+[1,"La certification ISO 37001 obtenue par l’ONCF en 2025 concerne :",["La qualité","L’énergie","L’environnement","La lutte contre la corruption"],3,"ISO 37001 = système de management anti-corruption."],
+[1,"En 2024, l’empreinte carbone de l’ONCF a baissé, par rapport à 2023, d’environ :",["26 %","5 %","50 %","80 %"],0,"Environ 219 000 t CO₂e en 2024 contre 297 000 t en 2023, soit −26 %."],
+[1,"Laquelle de ces compagnies n’a PAS précédé l’ONCF au Maroc ?",["Compagnie des chemins de fer du Maroc (CFM)","Compagnie Paris-Lyon-Méditerranée (PLM)","Compagnie du chemin de fer de Tanger à Fès","Compagnie des chemins de fer du Maroc oriental"],1,"Le PLM était une compagnie française de métropole. Les trois autres exploitaient le réseau marocain avant leur rachat et la création de l’ONCF en 1963."],
+// ===== C. Raisonnement verbal =====
+[2,"Complétez : « Les voyageuses se sont ______ au guichet avant le départ. »",["présenté","présentées","présentés","présentait"],1,"Verbe pronominal : le participe s’accorde avec le sujet « les voyageuses » (féminin pluriel) car le pronom « se » est COD."],
+[2,"Complétez : « Bien que le train ______ en retard, nous arriverons à l’heure. »",["est","sera","soit","était"],2,"« Bien que » est toujours suivi du subjonctif : bien que le train soit en retard."],
+[2,"Complétez : « Il faut que nous ______ ce rapport avant lundi. »",["finirons","finissons","finissions","finirions"],2,"« Il faut que » impose le subjonctif présent : que nous finissions."],
+[2,"Complétez : « Si j’avais su, je ______ venu plus tôt. »",["serais","serai","suis","aurais"],0,"Si + plus-que-parfait → conditionnel passé : je serais venu. « Venir » se conjugue avec être."],
+[2,"Complétez : « Les décisions qu’il a ______ ont réduit les émissions. »",["pris","prise","prit","prises"],3,"Avec avoir, le participe s’accorde avec le COD placé avant : « qu’ » = les décisions, féminin pluriel."],
+[2,"Quel est le synonyme de « diligent » ?",["Négligent","Empressé","Distrait","Hésitant"],1,"Diligent = qui agit avec soin et rapidité, empressé. « Négligent » est son contraire."],
+[2,"Quel est l’antonyme de « pérenne » ?",["Durable","Constant","Éphémère","Stable"],2,"Pérenne = qui dure. Son contraire est éphémère, qui ne dure qu’un temps."],
+[2,"Quelle orthographe est correcte ?",["Acceuil","Aceuil","Accueuil","Accueil"],3,"On écrit « accueil » : après c, on met « ue » pour garder le son [k] (comme cueillir, recueil)."],
+[2,"Médecin est à diagnostic ce que juge est à :",["Verdict","Tribunal","Avocat","Loi"],0,"Le médecin rend un diagnostic, le juge rend un verdict. La relation est « professionnel → ce qu’il prononce »."],
+[2,"Trouvez l’intrus :",["Locomotive","Aiguillage","Autocar","Caténaire"],2,"Tous les autres mots appartiennent au ferroviaire. L’autocar circule sur route."],
+[2,"Complétez : « Veuillez agréer, Monsieur le Directeur, l’______ de mes salutations distinguées. »",["intention","expression","impression","pression"],1,"La formule consacrée est « l’expression de mes salutations distinguées »."],
+[2,"Complétez : « Le train était complet ; ______, nous avons pris l’autocar. »",["pourtant","cependant","par conséquent","bien que"],2,"Le deuxième fait est la conséquence du premier : « par conséquent ». « Pourtant » et « cependant » marquent une opposition."],
+[2,"Quel est le pluriel correct de « un vitrail » ?",["Des vitrails","Des vitraux","Des vitrauxs","Des vitreaux"],1,"Vitrail fait partie des noms en -ail qui font -aux : bail, corail, émail, soupirail, travail, vail, vitrail."],
+[2,"Lisez le texte ci-dessus. Selon l’auteur, de quoi dépend l’avantage écologique du train ?",["De la vitesse du train","Du nombre de nouvelles lignes","De l’origine de l’électricité utilisée","Du prix du billet"],2,"Le texte dit que l’avantage dépend de l’origine de l’électricité (renouvelable ou charbon).",TXT],
+[2,"D’après le texte, un train alimenté par une centrale au charbon :",["Pollue plus que la voiture","Reste moins polluant que la route, avec un écart plus faible","N’émet aucun CO₂","Est interdit dans la plupart des pays"],1,"Le texte précise qu’il reste moins polluant que la route mais que l’écart se réduit. Les autres propositions ne sont pas dans le texte.",TXT],
+[2,"Quelle conclusion le texte permet-il de tirer ?",["Les opérateurs veulent surtout construire plus de lignes","Le transport n’a aucun effet sur le climat","Les opérateurs cherchent à acheter de l’électricité renouvelable","La voiture émet autant que le train"],2,"La dernière phrase dit que les opérateurs cherchent à acheter de l’énergie renouvelable plutôt qu’à multiplier seulement les lignes.",TXT],
+// ===== D. Raisonnement logique =====
+[3,"Complétez la suite : 2, 3, 5, 9, 17, ?",["25","31","33","34"],2,"Les écarts doublent : +1, +2, +4, +8, puis +16. 17 + 16 = 33."],
+[3,"Complétez la suite : A2 – C6 – E10 – G14 – ?",["I18","H18","I16","J20"],0,"Les lettres avancent de 2 (A, C, E, G, I) et les nombres de 4 (2, 6, 10, 14, 18)."],
+[3,"Complétez la suite : B, E, H, K, ?",["L","M","N","O"],2,"On avance de 3 lettres à chaque fois : B(+3)E(+3)H(+3)K(+3)N."],
+[3,"À une réunion, chaque participant serre la main de tous les autres. Il y a eu 45 poignées de main. Combien de participants ?",["9","10","12","15"],1,"n × (n − 1) / 2 = 45, donc n × (n − 1) = 90 = 10 × 9. Il y a 10 participants."],
+[3,"Le train A part de Casablanca à 8 h 00 vers Rabat (90 km) à 120 km/h. Le train B part de Rabat à 8 h 15 vers Casablanca à 90 km/h. À quelle heure se croisent-ils ?",["8 h 28","8 h 36","8 h 40","8 h 32"],3,"À 8 h 15, A a fait 30 km ; il reste 60 km. Les deux trains se rapprochent à 120 + 90 = 210 km/h. 60 / 210 h ≈ 17 min. 8 h 15 + 17 min ≈ 8 h 32."],
+[3,"Un billet coûte 150 DH. Son prix augmente de 20 %, puis baisse de 20 %. Quel est le nouveau prix ?",["150 DH","144 DH","140 DH","156 DH"],1,"150 × 1,2 = 180 DH, puis 180 × 0,8 = 144 DH. Une hausse puis une baisse du même pourcentage ne s’annulent pas."],
+[3,"Aucun train n’est un avion. Certains véhicules sont des trains. Que peut-on conclure avec certitude ?",["Aucun véhicule n’est un avion","Tous les véhicules sont des trains","Certains avions sont des véhicules","Certains véhicules ne sont pas des avions"],3,"Les véhicules qui sont des trains ne sont pas des avions. Donc certains véhicules ne sont pas des avions. On ne peut rien dire des autres véhicules."],
+[3,"Un père a trois fois l’âge de son fils. Dans 10 ans, il aura le double de son âge. Quel âge a le fils aujourd’hui ?",["10 ans","12 ans","15 ans","20 ans"],0,"Fils = x, père = 3x. Dans 10 ans : 3x + 10 = 2(x + 10), donc x = 10. Le père a 30 ans."],
+[3,"Sara, Omar et Yassine sont conducteur, contrôleur et chef de gare (un poste chacun). Le chef de gare est plus âgé que Sara. Yassine est le plus jeune des trois. Sara n’est pas contrôleuse. Qui est contrôleur ?",["Sara","Omar","Yassine","On ne peut pas le savoir"],2,"Le chef de gare est plus âgé que Sara, ce n’est donc pas Sara ni Yassine (le plus jeune) : c’est Omar. Sara n’est pas contrôleuse, elle est conductrice. Yassine est contrôleur."],
+[3,"Un robinet A remplit une citerne en 6 h, un robinet B en 3 h. Ouverts ensemble, ils la remplissent en :",["4 h 30","2 h","1 h 30","3 h"],1,"En 1 h : 1/6 + 1/3 = 1/2 de la citerne. Il faut donc 2 h."],
+[3,"Le 1er mars 2027 est un lundi. Quel jour sera le 1er avril 2027 ?",["Mercredi","Mardi","Jeudi","Vendredi"],2,"Mars compte 31 jours. 31 = 4 semaines + 3 jours. Lundi + 3 jours = jeudi."],
+[3,"4 ouvriers posent 120 m de voie en 6 jours. Combien de mètres posent 6 ouvriers en 10 jours, au même rythme ?",["200 m","250 m","360 m","300 m"],3,"120 m / (4 × 6) = 5 m par ouvrier et par jour. 6 × 10 × 5 = 300 m."],
+[3,"Sur 400 voyageurs, 35 % prennent Al Boraq, et parmi eux 40 % voyagent en 1re classe. Combien de voyageurs sont en 1re classe sur Al Boraq ?",["56","140","40","160"],0,"400 × 0,35 = 140 voyageurs Al Boraq. 140 × 0,40 = 56."],
+[3,"Un train de 300 m roule à 72 km/h et traverse un pont de 900 m. Combien de temps faut-il pour qu’il soit entièrement passé ?",["45 s","1 min","1 min 30","50 s"],1,"72 km/h = 20 m/s. Le train doit parcourir 900 + 300 = 1 200 m. 1 200 / 20 = 60 s."],
+[3,"Quel nombre remplace le point d’interrogation ? Ligne 1 : 2, 4, 8. Ligne 2 : 3, 9, 27. Ligne 3 : 4, 16, ?",["32","48","64","20"],2,"Chaque ligne donne n, n², n³. 4³ = 64."],
+[3,"La flèche tourne toujours du même angle dans le sens des aiguilles d’une montre. Quelle figure vient ensuite ?",[arrow(180),arrow(90),arrow(225),arrow(0)],0,"La flèche tourne de 45° à chaque étape : 0°, 45°, 90°, 135°, puis 180°. Elle pointe vers le bas.",null,`<div class="fig"><svg viewBox="0 0 300 64" aria-label="Suite de flèches">${[0,45,90,135].map((r,i)=>`<g transform="translate(${i*72} 0)">${arrow(r).replace('<svg viewBox="0 0 64 64" aria-hidden="true">','').replace('</svg>','')}</g>`).join('')}</svg></div>`],
+[3,"Un libraire vend 3 livres pour 90 DH et 5 cahiers pour 40 DH. Combien coûtent 2 livres et 10 cahiers ?",["100 DH","120 DH","140 DH","160 DH"],2,"1 livre = 30 DH, 1 cahier = 8 DH. 2 × 30 + 10 × 8 = 60 + 80 = 140 DH."]
+].map((x,i)=>({id:i,s:x[0],q:x[1],o:x[2],a:x[3],e:x[4],t:x[5]||null,f:x[6]||null}));
+
+const L="ABCD";
+let S={mode:"conc",secs:[0,1,2,3],list:[],i:0,ans:{},t0:0,left:0,tick:null,done:false,show:false};
+const root=$("#exam");
+const esc=s=>String(s);
+
+function home(){
+ clearInterval(S.tick);
+ const n=k=>Q.filter(q=>q.s===k).length;
+ root.innerHTML=`
+ <h2>Examen blanc complet</h2>
+ <p>${Q.length} questions en quatre parties, comme le vrai test. Une bonne réponse vaut 1 point, une erreur ou une absence de réponse 0 point.</p>
+ <div class="plan">${SEC.map((s,k)=>`<div><b>${n(k)}</b>${s}</div>`).join('')}</div>
+ <h3>Choisissez le mode</h3>
+ <div class="modes">
+  <button class="mode" id="m-conc" aria-pressed="${S.mode==="conc"}"><b>Mode concours</b>Chronomètre d’une minute par question, aucune correction pendant le test et pas de retour en arrière. Correction complète à la fin.</button>
+  <button class="mode" id="m-ent" aria-pressed="${S.mode==="ent"}"><b>Mode entraînement</b>Pas de chronomètre. La bonne réponse et l’explication s’affichent après chaque question.</button>
+ </div>
+ <h3>Parties à inclure</h3>
+ ${SEC.map((s,k)=>`<label class="chk"><input type="checkbox" id="sec-${k}" ${S.secs.includes(k)?"checked":""}> ${s}</label>`).join('')}
+ <label class="chk"><input type="checkbox" id="mix"> Mélanger l’ordre des questions</label>
+ <p style="margin-top:18px"><button class="btn a" id="go">Commencer l’examen</button></p>`;
+ $("#m-conc").onclick=()=>{S.mode="conc";home()};
+ $("#m-ent").onclick=()=>{S.mode="ent";home()};
+ SEC.forEach((s,k)=>$("#sec-"+k).onchange=e=>{S.secs=e.target.checked?[...S.secs,k].sort():S.secs.filter(x=>x!==k)});
+ $("#go").onclick=()=>{
+  if(!S.secs.length)return;
+  let l=Q.filter(q=>S.secs.includes(q.s));
+  if($("#mix").checked){l=l.slice().sort(()=>Math.random()-.5)}
+  S.list=l;S.i=0;S.ans={};S.done=false;S.show=false;
+  S.left=l.length*60;
+  if(S.mode==="conc"){S.tick=setInterval(()=>{S.left--;const t=$("#tm");if(t){t.textContent=fmt(S.left);t.classList.toggle("low",S.left<300)}if(S.left<=0)finish()},1000)}
+  ask();window.scrollTo(0,root.offsetTop-10);
+ };
+}
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+
+function ask(){
+ const q=S.list[S.i],n=S.list.length,a=S.ans[q.id];
+ const fixed=S.mode==="ent"&&a!==undefined;
+ root.innerHTML=`
+ <div class="qtop"><span class="sec">${SEC[q.s]}</span>${S.mode==="conc"?`<span class="timer" id="tm">${fmt(S.left)}</span>`:`<span class="mute small">Mode entraînement</span>`}</div>
+ <div class="prog"><i style="width:${S.i/n*100}%"></i></div>
+ <div class="qn">Question ${S.i+1} sur ${n}</div>
+ ${q.t?`<div class="txt">${q.t}</div>`:""}
+ <p class="qt">${q.q}</p>
+ ${q.f||""}
+ <div class="opts">${q.o.map((o,k)=>{
+  let c="";if(fixed){if(k===q.a)c="ok";else if(k===a)c="ko"}else if(a===k)c="sel";
+  return `<button class="opt ${c}" data-k="${k}" ${fixed?"disabled":""}><span class="l">${L[k]}</span><span>${o}</span></button>`}).join('')}</div>
+ <div id="ex"></div>
+ <div class="qnav">
+  ${S.mode==="ent"&&S.i>0?`<button class="btn" id="prev">Question précédente</button>`:"<span></span>"}
+  <span style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn" id="stop">Terminer maintenant</button>
+   <button class="btn p" id="next">${S.i===n-1?"Voir mes résultats":(S.mode==="conc"?"Valider et passer":"Question suivante")}</button>
+  </span>
+ </div>`;
+ if(fixed)explain(q,a);
+ root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const k=+b.dataset.k;S.ans[q.id]=k;
+  if(S.mode==="ent"){ask()}else{root.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b))}
+ });
+ $("#next").onclick=()=>{if(S.i<n-1){S.i++;ask();window.scrollTo(0,root.offsetTop-10)}else finish()};
+ const p=$("#prev");if(p)p.onclick=()=>{S.i--;ask()};
+ $("#stop").onclick=()=>{if(S.confirm){finish()}else{S.confirm=1;$("#stop").textContent="Confirmer : terminer";setTimeout(()=>{S.confirm=0;const s=$("#stop");if(s)s.textContent="Terminer maintenant"},3000)}};
+}
+function explain(q,a){
+ const ok=a===q.a;
+ $("#ex").innerHTML=`<div class="exp ${ok?"ok":"ko"}"><b>${ok?"Bonne réponse.":"Mauvaise réponse. La bonne réponse est "+L[q.a]+"."}</b>${q.e}</div>`;
+}
+function finish(){
+ clearInterval(S.tick);S.done=true;
+ const l=S.list,ok=l.filter(q=>S.ans[q.id]===q.a).length,blank=l.filter(q=>S.ans[q.id]===undefined).length;
+ const pct=Math.round(ok/l.length*100);
+ const v=pct>=75?"Très bon niveau. Gardez ce rythme demain.":pct>=55?"Niveau correct. Relisez la correction des parties les plus faibles.":"À retravailler. Revoyez la documentation et refaites l’examen en mode entraînement.";
+ const by=S.secs.map(k=>{const qs=l.filter(q=>q.s===k);const g=qs.filter(q=>S.ans[q.id]===q.a).length;return {k,g,n:qs.length}});
+ root.innerHTML=`
+ <h2>Vos résultats</h2>
+ <div class="score"><div class="big">${ok}<small> / ${l.length}</small></div><div><p class="verdict"><b>${pct} %</b> de bonnes réponses. ${v}</p><p class="mute small">${l.length-ok-blank} erreurs, ${blank} sans réponse${S.mode==="conc"?`, temps utilisé ${fmt(l.length*60-S.left)}`:""}. Rappel : une absence de réponse rapporte 0, comme une erreur. Le jour du test, répondez à tout.</p></div></div>
+ <h3>Score par partie</h3>
+ <div class="rows">${by.map(b=>`<div class="row"><span>${SHORT[b.k]}</span><div class="bar"><i data-w="${b.n?b.g/b.n*100:0}"></i></div><b>${b.g}/${b.n}</b></div>`).join('')}</div>
+ <h3 style="margin-top:30px">Correction détaillée</h3>
+ <div class="filter" id="flt"><button aria-pressed="true" data-f="all">Toutes</button><button aria-pressed="false" data-f="ko">Erreurs et oublis</button><button aria-pressed="false" data-f="ok">Réussies</button></div>
+ <div id="cl"></div>
+ <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn a" id="again">Refaire l’examen</button><button class="btn" id="redo">Refaire seulement mes erreurs</button></p>`;
+ requestAnimationFrame(()=>setTimeout(()=>root.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),60));
+ const draw=f=>{
+  $("#cl").innerHTML=l.filter(q=>{const g=S.ans[q.id]===q.a;return f==="all"||(f==="ok"?g:!g)}).map(q=>{
+   const a=S.ans[q.id],g=a===q.a,num=l.indexOf(q)+1;
+   return `<div class="corr"><div class="qn">Question ${num} · ${SHORT[q.s]} <span class="tag" style="color:${g?"var(--ok)":"var(--ko)"}">${g?"juste":a===undefined?"sans réponse":"faux"}</span></div>
+   ${q.t?`<div class="txt small">${q.t}</div>`:""}<p class="qt">${q.q}</p>${q.f||""}
+   ${a!==undefined&&!g?`<p class="ans ko">Votre réponse : ${L[a]}. ${q.o[a]}</p>`:""}
+   <p class="ans ok">Bonne réponse : ${L[q.a]}. ${q.o[q.a]}</p>
+   <p class="small" style="margin-top:6px">${q.e}</p></div>`}).join('')||`<p class="mute">Aucune question dans ce filtre.</p>`;
+ };
+ draw("all");
+ root.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{root.querySelectorAll("#flt button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.f)});
+ $("#again").onclick=home;
+ $("#redo").onclick=()=>{const w=l.filter(q=>S.ans[q.id]!==q.a);if(!w.length)return;S.list=w;S.i=0;S.ans={};S.mode="ent";ask()};
+ window.scrollTo(0,root.offsetTop-10);
+}
+
+// ===== Documentation =====
+const TL=[
+ ["1859","Les Espagnols posent la première voie entre Tétouan et Oued el Marchi, à usage militaire. Elle est démontée en 1882."],
+ ["1908","Ouverture de la ligne à voie étroite Casablanca–Berrechid, le 20 septembre."],
+ ["1920","Sous le Protectorat, le réseau est concédé. Trois compagnies l’exploiteront : CFM, Tanger-Fès et Maroc oriental."],
+ ["1956–1963","Après l’indépendance, l’État rachète les concessions des trois compagnies."],
+ ["1963","Création de l’Office National des Chemins de Fer.",1],
+ ["1975","Les trains de l’ONCF transportent les volontaires de la Marche Verte."],
+ ["2009","Mise en service de la ligne Taourirt–Nador (10 juillet)."],
+ ["2010","Raccourci Rabat–Tanger terminé et contrat avec Alstom pour 14 rames à grande vitesse."],
+ ["2011","Début des travaux de la LGV Tanger–Kénitra (29 septembre)."],
+ ["2018","Déraillement de Bouknadel le 16 octobre, puis inauguration d’Al Boraq le 15 novembre.",1],
+ ["2020","Crise de la Covid-19 : chiffre d’affaires consolidé en baisse de 35 %."],
+ ["2022","Al Boraq roule à 100 % à l’éolien. Première obligation verte (1 MMDH)."],
+ ["2025","Programme de 96 MMDH (24 avril), début de la LGV Kénitra–Marrakech, record de 55,6 millions de voyageurs.",1],
+ ["2030","Objectif : LGV jusqu’à Marrakech, RER, 168 trains neufs et près de 100 millions de voyageurs pour la Coupe du monde.",1]
+];
+$("#tl").innerHTML=TL.map((t,i)=>`<li class="${t[2]?"big2":""}" style="animation-delay:${.1+i*.08}s"><b>${t[0]}</b>${t[1]}</li>`).join('');
+
+const G=[["Tanger",150,30,8,-8],["Tanger Med",192,26,-6,-10],["Kénitra",130,112,-50,4],["Sidi Kacem",176,112,-24,20],["Meknès",206,132,-14,20],["Fès",238,124,-6,-12],["Taza",292,112,-10,-12],["Taourirt",344,98,-20,20],["Oujda",392,98,-36,-10],["Nador",352,40,8,4],["Bouarfa",392,190,-50,4],["Rabat",114,138,-42,4],["Casablanca",86,172,-74,4],["El Jadida",46,204,-20,20],["Settat",104,220,8,4],["Khouribga",152,208,-4,20],["Oued Zem",178,214,8,4],["Benguerir",110,262,8,4],["Safi",42,272,-10,20],["Marrakech",114,316,-20,22]];
+$("#gares").innerHTML=G.map(g=>`<circle cx="${g[1]}" cy="${g[2]}" r="${["Tanger","Kénitra","Rabat","Casablanca","Marrakech","Fès","Oujda"].includes(g[0])?6:4.5}"/><text x="${g[1]+g[3]}" y="${g[2]+g[4]}">${g[0]}</text>`).join('');
+
+const bars=(id,rows,max,cls)=>{$("#"+id).innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="bar ${cls||""}"><i data-w="${r[1]/max*100}"></i></div><b>${r[2]}</b></div>`).join('')};
+bars("ca",[["Voyageurs",2.9,"2,9"],["Phosphates",1.245,"1,245"],["Fret et logistique",.744,"0,744"]],3);
+bars("voy",[["2024",55.1,"55,1"],["2025",55.6,"55,6"],["Objectif 2030",100,"≈100"]],100,"b");
+bars("ton",[["Phosphates",14.2,"14,2"],["Autres marchandises",9,"9,0"]],15);
+bars("inv",[["LGV Kénitra–Marrakech",53,"53"],["168 trains neufs",29,"29"],["Réseau et RER",14,"14"]],53,"b");
+bars("co2",[["2022",371,"371"],["2023",297,"297"],["2024",219,"219"]],371,"k");
+
+const F=[["1963","création de l’ONCF, établissement public"],["Mohamed Rabie Khlie","directeur général"],["15/11/2018","inauguration d’Al Boraq"],["186 km","LGV Tanger–Kénitra"],["357 km/h","record africain ; 320 km/h en service"],["2 h 10","Tanger–Casablanca"],["55,6 M","voyageurs en 2025"],["> 5 MMDH","chiffre d’affaires 2025"],["14,2 Mt","phosphates en 2025"],["96 MMDH","programme 2030"],["430 km","LGV Kénitra–Marrakech"],["168","trains commandés"],["≈100 M","voyageurs visés en 2030"],["2035","neutralité carbone"],["90 %","trains électriques à l’énergie verte"],["1 435 mm","écartement standard"],["ISO 37001","anti-corruption (2025)"],["Supratours","filiale autocars"],["49-17","loi sur l’évaluation environnementale"],["99-12","Charte nationale environnement et DD"]];
+$("#flash").innerHTML=F.map(f=>`<li><b>${f[0]}</b> — ${f[1]}</li>`).join('');
+
+function animDoc(){
+ setTimeout(()=>document.querySelectorAll("#v-doc .bar i").forEach(i=>i.style.width=i.dataset.w+"%"),80);
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ document.querySelectorAll("#v-doc [data-n]").forEach(el=>{
+  const end=+el.dataset.n,d=+(el.dataset.d||0),t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1400),v=end*(1-(1-p)**3);el.textContent=v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ });
+ document.querySelectorAll(".net .l").forEach(p=>{p.style.animation="none";p.getBoundingClientRect();p.style.animation=""});
+}
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"})});
+
+let ties="";for(let x=6;x<520;x+=22)ties+=`<path d="M${x} 136v24" stroke="#8a8a8a" stroke-width="5"/>`;
+$("#ties").innerHTML=ties;
+
+function route(){
+ const doc=location.hash==="#documentation";
+ $("#v-ex").hidden=doc;$("#v-doc").hidden=!doc;
+ $("#t-ex").toggleAttribute("aria-current",!doc);$("#t-doc").toggleAttribute("aria-current",doc);
+ if(doc){$("#t-doc").setAttribute("aria-current","page");animDoc()}else $("#t-ex").setAttribute("aria-current","page");
+}
+addEventListener("hashchange",route);
+home();route();
+}
+</script>
+
+</body></html>

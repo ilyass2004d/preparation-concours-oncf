@@ -1,0 +1,584 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulation concours ONCF</title>
+<meta name="claude:search" content="Simulation non officielle du test de présélection en ligne du concours ONCF Bac+5, avec écran de connexion par numéro d'examen, chronomètre et trois parties : connaissances techniques (développement durable et culture ferroviaire), raisonnement verbal et raisonnement logique. Les questions en images (matrices, rotations, miroirs, dominos, secteurs) sont générées à chaque essai. Ambiance de gare, tableau des départs, résultats et correction détaillée.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#e35205;--or2:#ff8a3d;--nv:#0b1f3a;--nv2:#163256;--ink:#14202e;--mute:#5d6b7c;--line:#d6dde6;--bg:#f3f5f8;--ok:#127a3e;--okb:#e6f4ec;--ko:#b3261e;--kob:#fbeaea;--board:#101418;--amb:#ffb000}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.mont{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.12;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+button,input,select{font:inherit}
+.btn{min-height:48px;padding:10px 26px;border:0;border-radius:4px;background:var(--or);color:#fff;font-weight:700;cursor:pointer;font-family:Montserrat,Arial,sans-serif;font-size:16px;transition:transform .15s,background .2s}
+.btn:hover{background:#c84604}.btn:active{transform:scale(.98)}
+.btn.g{background:#fff;color:var(--nv);box-shadow:inset 0 0 0 2px var(--nv)}
+.btn.g:hover{background:#eef2f7}
+.btn[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:14px}
+/* ===== Hall de gare ===== */
+.hall{background:linear-gradient(180deg,var(--nv) 0%,var(--nv2) 100%);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:0;position:relative;overflow:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+.unoff{font-size:13px;border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:34px 0 40px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:#d5deea;font-size:18px}
+.board{background:var(--board);border-radius:8px;padding:16px;box-shadow:0 20px 40px rgba(0,0,0,.35);font-family:"Courier New",monospace;color:var(--amb)}
+.board .bh{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em 5.6em;gap:10px;font-size:12px;color:#8c97a6;border-bottom:1px solid #2a323c;padding-bottom:6px;margin-bottom:6px;font-family:"Source Sans 3",sans-serif}
+.board .br{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em 5.6em;gap:10px;padding:7px 0;border-bottom:1px dashed #252c35;font-size:15px;align-items:center}
+.board .br span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flap{display:inline-block;animation:flap .5s steps(4) both}
+@keyframes flap{0%{transform:scaleY(.1);opacity:.2}50%{transform:scaleY(1.2)}100%{transform:none;opacity:1}}
+.blink{animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rails{height:46px;position:relative;border-top:3px solid #9fb0c6;margin-top:6px}
+.rails::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:3px solid #9fb0c6}
+.rails::after{content:"";position:absolute;inset:-3px 0 auto;height:30px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(159,176,198,.55) 18px 24px)}
+.tgv{position:absolute;top:-34px;left:0;width:300px;animation:pass 9s linear infinite}
+@keyframes pass{from{transform:translateX(-320px)}to{transform:translateX(110vw)}}
+/* ===== Cartes ===== */
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(11,31,58,.08),0 8px 24px rgba(11,31,58,.06);padding:clamp(18px,3vw,32px);margin:24px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+label.f{display:block;font-weight:600;margin:12px 0 6px}
+input.t{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:4px;padding:10px 14px;font-size:18px;background:#fff}
+input.t:focus{border-color:var(--or);outline:none}
+.err{color:var(--ko);font-size:15px;min-height:22px}
+.modes{display:grid;gap:10px}
+.mode{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;width:100%;color:var(--ink)}
+.mode[aria-pressed=true]{border-color:var(--or);background:#fff6f0}
+.mode b{display:block;font-family:Montserrat,sans-serif;font-size:16px}
+.mode .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:2px}
+.mode[aria-pressed=true] .dot{border:6px solid var(--or)}
+.chk{display:flex;gap:12px;align-items:center;min-height:46px;padding:4px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;accent-color:var(--or)}
+.bareme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:10px 0 16px}
+.bareme div{padding:10px 6px;border-right:1px solid var(--line)}.bareme div:last-child{border:0}
+.bareme b{display:block;font-size:24px;font-family:Montserrat,sans-serif}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.plan div{border-left:4px solid var(--or);padding:6px 12px;background:var(--bg);border-radius:0 6px 6px 0}
+.plan b{font-family:Montserrat,sans-serif}
+/* ===== Écran de test ===== */
+.tbar{position:sticky;top:0;z-index:5;background:var(--nv);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+body.testing::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:6}
+.tbar .in{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.cand{font-size:14px;color:#c9d4e3}.cand b{color:#fff}
+.clock{font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;background:#06121f;padding:4px 14px;border-radius:4px;color:var(--amb)}
+.clock.low{color:#ff5a4f;animation:blink 1s infinite}
+.line{position:relative;height:44px;margin:0 0 8px}
+.line .tr{position:absolute;left:10px;right:10px;top:20px;height:4px;background:#3a5478;border-radius:2px}
+.line .done{position:absolute;left:10px;top:20px;height:4px;background:var(--or);border-radius:2px;transition:width .5s}
+.line .st{position:absolute;top:12px;width:20px;height:20px;border-radius:50%;background:var(--nv);border:3px solid #3a5478;transform:translateX(-50%)}
+.line .st.on{border-color:var(--or);background:var(--or)}
+.line .stl{position:absolute;top:-2px;font-size:11px;color:#9fb0c6;transform:translateX(-50%);white-space:nowrap}
+.line .loco{position:absolute;top:10px;transform:translateX(-50%);transition:left .5s;width:38px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.part{font-family:Montserrat,sans-serif;font-weight:700;color:var(--or);font-size:15px}
+.qnum{font-size:15px;color:var(--mute)}
+.qt{font-size:clamp(19px,2.4vw,22px);line-height:1.4;font-weight:600;margin:8px 0 16px;max-width:none}
+.txt{background:var(--bg);border-left:4px solid var(--nv);padding:12px 16px;margin:0 0 14px;font-size:16.5px;border-radius:0 6px 6px 0}
+.fig{overflow-x:auto;margin:0 0 16px;padding:10px;background:var(--bg);border-radius:6px}
+.fig svg{display:block;height:auto;margin:0 auto;max-width:100%}
+.opts{display:grid;gap:10px}
+.opts.vis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.vis5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:560px){.opts.vis{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.vis5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 16px;border:1.5px solid var(--line);background:#fff;border-radius:6px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not([disabled]){border-color:var(--nv)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-family:Montserrat,sans-serif;font-size:15px}
+.opts.vis .opt,.opts.vis5 .opt{flex-direction:column;padding:10px 8px;gap:6px}
+.opt svg{width:100%;max-width:120px;height:auto}
+.opt.sel{border-color:var(--or);background:#fff6f0}.opt.sel .l{background:var(--or);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:var(--kob)}.opt.ko .l{background:var(--ko);color:#fff}
+.exp{margin-top:14px;padding:14px 16px;border-radius:6px;animation:up .3s ease}
+.exp.ok{background:var(--okb)}.exp.ko{background:var(--kob)}
+.exp b{display:block}.exp.ok b{color:var(--ok)}.exp.ko b{color:var(--ko)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.slide{animation:sl .35s ease}
+@keyframes sl{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* Interlude */
+.inter{min-height:70vh;display:grid;place-items:center;text-align:center}
+.inter .stn{display:inline-block;background:var(--nv);color:#fff;font-family:Montserrat,sans-serif;font-weight:800;padding:14px 28px;border-radius:6px;font-size:clamp(22px,4vw,34px);margin:10px 0 16px}
+.inter .k{font-size:14px;letter-spacing:.02em;color:var(--or);font-weight:700}
+/* Résultats */
+.res{background:var(--nv);color:#fff;border-radius:8px;padding:clamp(18px,3vw,32px);margin:24px 0}
+.big{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(56px,10vw,92px);line-height:1;color:var(--amb)}
+.big small{font-size:.35em;color:#c9d4e3}
+.resg{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:640px){.resg{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px;margin-top:6px}
+.brow{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.bar{height:14px;background:rgba(255,255,255,.12);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--or);border-radius:7px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.flt button{min-height:40px;padding:6px 14px;border:1.5px solid var(--line);background:#fff;border-radius:20px;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--nv);color:#fff;border-color:var(--nv)}
+.corr{border-top:1px solid var(--line);padding:16px 0}
+.corr .qt{font-size:17px;margin:4px 0 10px}
+.ans{margin:2px 0;font-size:16px}.ans.ok{color:var(--ok)}.ans.ko{color:var(--ko)}
+.mini{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mini svg{width:84px;height:auto}
+.tag{font-size:13px;padding:1px 9px;border-radius:12px;color:#fff;margin-left:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fact{background:#fff;border-radius:8px;padding:14px 16px;border-top:4px solid var(--or);box-shadow:0 1px 3px rgba(11,31,58,.08)}
+.fact b{display:block;font-family:Montserrat,sans-serif;font-size:26px;color:var(--nv);line-height:1.1}
+footer{font-size:14px;color:var(--mute);padding-block:24px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app"></div>
+<footer class="pad"><div class="wrap">Simulation d’entraînement non officielle, sans lien avec l’ONCF. Les chiffres viennent des résultats publiés par l’Office et de la presse (Le360, Médias24, Hespress, Le Desk, FNH, Le Matin, Wikipédia). Les questions sont des exercices, pas les vraies questions du test.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const R=n=>Math.floor(Math.random()*n);
+const pick=a=>a[R(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=a=>((a%360)+360)%360;
+const NV="#0b1f3a",OR="#e35205",GR="#9fb0c6";
+
+/* ================= BANQUE DE QUESTIONS TEXTE ================= */
+// s : 0 = développement durable, 1 = culture ONCF, 2 = verbal, 3 = logique
+const T1="Le transport représente près d’un quart des émissions mondiales de gaz à effet de serre. Pourtant, toutes les solutions ne se valent pas : un voyageur qui prend un train électrique émet en moyenne vingt fois moins de CO₂ que s’il prenait sa voiture. Cet avantage dépend toutefois de l’origine de l’électricité. Un train alimenté par une centrale au charbon reste moins polluant que la route, mais l’écart se réduit. C’est pourquoi les opérateurs ferroviaires cherchent aujourd’hui à acheter de l’énergie renouvelable, plutôt qu’à multiplier seulement les nouvelles lignes.";
+const T2="Une ligne à grande vitesse ne profite pas automatiquement à tous les territoires qu’elle traverse. Les villes desservies par une gare voient souvent arriver de nouveaux bureaux et des visiteurs, tandis que les communes situées entre deux arrêts subissent surtout les nuisances du chantier. Pour que la ligne serve un développement équilibré, les spécialistes recommandent de la relier à des trains régionaux, des bus et des parkings, afin que les habitants des zones voisines puissent eux aussi rejoindre la gare facilement.";
+const B=[
+// ---------- Développement durable ----------
+[0,"Le rapport Brundtland, qui a popularisé la définition du développement durable, date de :",["1972","1987","1992","2015"],1,"Le rapport « Notre avenir à tous » (1987) définit le développement durable comme un développement qui répond aux besoins du présent sans compromettre ceux des générations futures."],
+[0,"Les trois piliers classiques du développement durable sont :",["Économique, politique, culturel","Environnemental, technologique, financier","Économique, social, environnemental","Social, juridique, environnemental"],2,"Économique, social et environnemental. La gouvernance est parfois ajoutée comme quatrième dimension."],
+[0,"Combien d’Objectifs de développement durable (ODD) compte l’Agenda 2030 ?",["8","15","21","17"],3,"17 ODD et 169 cibles, adoptés en 2015. Les 8 objectifs du Millénaire les précédaient."],
+[0,"Au Maroc, la loi relative à l’évaluation environnementale qui a remplacé la loi 12-03 est la loi :",["49-17","28-00","36-15","13-09"],0,"La loi 49-17 (2020) remplace la loi 12-03 et ajoute l’évaluation environnementale stratégique et l’audit environnemental."],
+[0,"La loi-cadre 99-12 (2014) porte :",["Code de l’eau","Charte nationale de l’environnement et du développement durable","Gestion des déchets","Efficacité énergétique"],1,"Elle a conduit à la Stratégie nationale de développement durable (SNDD) adoptée en 2017."],
+[0,"La loi 28-00 au Maroc concerne :",["Les énergies renouvelables","L’eau","La gestion des déchets et leur élimination","La qualité de l’air"],2,"Loi 28-00 (2006) : déchets. Eau : 36-15. Renouvelables : 13-09. Air : 13-03."],
+[0,"Dans la procédure marocaine d’étude d’impact, le document final délivré au porteur de projet est :",["Le permis de construire","Le certificat ISO 14001","L’autorisation minière","La décision d’acceptabilité environnementale"],3,"Après l’étude, l’enquête publique et l’avis du comité, l’administration délivre la décision d’acceptabilité environnementale."],
+[0,"La norme ISO 14001 définit les exigences d’un système de management :",["Environnemental","De l’énergie","De la qualité","Anti-corruption"],0,"14001 = environnement, 50001 = énergie, 9001 = qualité, 37001 = anti-corruption, 45001 = santé et sécurité au travail."],
+[0,"La norme ISO 26000 :",["Est certifiable","Donne des lignes directrices sur la responsabilité sociétale, sans certification","Concerne seulement la sécurité au travail","Remplace ISO 14001"],1,"ISO 26000 (2010) : lignes directrices RSE autour de 7 questions centrales, non certifiable."],
+[0,"Selon le GHG Protocol, les émissions liées à l’électricité achetée relèvent du :",["Scope 1","Scope 3","Scope 2","Scope 0"],2,"Scope 1 : émissions directes. Scope 2 : énergie achetée. Scope 3 : autres émissions indirectes."],
+[0,"Pour l’ONCF, le gasoil brûlé par les locomotives diesel relève du :",["Scope 2","Scope 1","Scope 3","Hors bilan"],1,"C’est une combustion directe dans les équipements de l’entreprise, donc le scope 1."],
+[0,"L’unité utilisée pour additionner les gaz à effet de serre dans un bilan carbone est :",["La tonne équivalent pétrole","Le kWh","Le ppm","La tonne équivalent CO₂"],3,"Chaque gaz est converti selon son potentiel de réchauffement global (PRG). La tep mesure l’énergie."],
+[0,"Quel gaz, utilisé dans les sous-stations électriques, a le plus fort potentiel de réchauffement ?",["SF₆","CH₄","CO₂","N₂O"],0,"Le SF₆ réchauffe environ 23 000 fois plus que le CO₂. On le trouve dans les disjoncteurs haute tension."],
+[0,"L’Accord de Paris (2015) vise à limiter le réchauffement :",["À 3 °C","Bien en dessous de 2 °C, avec des efforts vers 1,5 °C","À 0 °C","À 4 °C pour les pays du Sud"],1,"Objectif « bien en dessous de 2 °C », efforts pour 1,5 °C. Chaque pays dépose une CDN (NDC)."],
+[0,"La COP22 s’est tenue en 2016 à :",["Rabat","Casablanca","Marrakech","Tanger"],2,"Marrakech, novembre 2016. L’ONCF y avait lancé le « Train du Climat »."],
+[0,"Dans sa CDN de 2021, l’objectif conditionnel du Maroc de réduction des émissions d’ici 2030 est de :",["18,3 %","32 %","60 %","45,5 %"],3,"45,5 % au total ; la part inconditionnelle est de 18,3 %."],
+[0,"L’analyse du cycle de vie (ACV) évalue les impacts d’un produit :",["De l’extraction des matières jusqu’à la fin de vie","Seulement pendant sa fabrication","Seulement pendant son usage","Seulement au recyclage"],0,"Normes ISO 14040 et 14044, « du berceau à la tombe »."],
+[0,"Une obligation verte (green bond) est :",["Une taxe carbone","Un emprunt dont les fonds financent des projets environnementaux","Une subvention publique","Une amende environnementale"],1,"L’ONCF en a émis deux : 1 MMDH en 2022 et 2 MMDH en 2025."],
+[0,"Le sigle ESG signifie :",["Énergie, Sécurité, Gestion","Écologie, Santé, Gouvernement","Environnement, Social, Gouvernance","Économie, Solidarité, Générations"],2,"Critères extra-financiers utilisés par les investisseurs et dans les rapports de durabilité."],
+[0,"L’agence marocaine chargée de l’efficacité énergétique est :",["MASEN","ONEE","IRESEN","AMEE"],3,"AMEE (loi 47-09). MASEN : grands projets renouvelables. IRESEN : recherche. ONEE : électricité et eau."],
+[0,"La centrale Noor I de Ouarzazate (2016) utilise :",["Le solaire thermodynamique à miroirs cylindro-paraboliques","Le photovoltaïque flottant","L’éolien offshore","La géothermie"],0,"Noor I est une centrale à concentration (CSP) avec stockage en sels fondus. Noor IV est photovoltaïque."],
+[0,"Le principe de l’économie circulaire est souvent résumé par :",["Produire, consommer, jeter","Réduire, réutiliser, recycler","Extraire, transformer, exporter","Compenser, taxer, interdire"],1,"Les 3R s’opposent au modèle linéaire « extraire, produire, jeter »."],
+[0,"La loi 36-15 au Maroc est relative :",["À l’eau","Aux aires protégées","Au littoral","À l’air"],0,"Loi sur l’eau (2016), qui remplace la loi 10-95. Littoral : 81-12. Air : 13-03."],
+[0,"La Convention sur la diversité biologique a été signée au Sommet de :",["Stockholm 1972","Kyoto 1997","Rio de Janeiro 1992","Johannesburg 2002"],2,"Rio 1992 a donné trois conventions : climat, biodiversité, désertification."],
+[0,"Pour Casablanca–Rabat, quel mode motorisé émet le moins de CO₂ par voyageur ?",["Voiture avec un seul passager","Avion","Moto","Train électrique"],3,"Selon le rapport ESG de l’ONCF, environ 20 fois moins que la voiture."],
+[0,"Le principe « pollueur-payeur » signifie que :",["L’État paie toutes les dépollutions","Celui qui pollue supporte les coûts de prévention et de réparation","Les consommateurs paient une taxe unique","Les entreprises peuvent polluer si elles paient d’avance"],1,"Principe repris dans la loi-cadre 99-12 et dans le droit international de l’environnement."],
+[0,"Le principe de précaution signifie que :",["On agit seulement après une preuve scientifique complète","L’absence de certitude scientifique ne doit pas retarder des mesures de prévention","On interdit toute nouvelle technologie","On indemnise les victimes après le dommage"],1,"Face à un risque grave et incertain, on prend des mesures sans attendre la certitude."],
+[0,"Le protocole de Kyoto a été adopté en :",["1992","2005","1997","2015"],2,"Adopté en 1997, entré en vigueur en 2005. L’Accord de Paris lui a succédé en 2015."],
+[0,"La norme ISO 45001 concerne :",["La santé et la sécurité au travail","Le management de l’énergie","La sécurité de l’information","L’environnement"],0,"ISO 45001 (2018) remplace l’OHSAS 18001."],
+[0,"Dans la hiérarchie de gestion des déchets, la priorité n°1 est :",["Le recyclage","L’incinération","L’enfouissement","La prévention (réduction à la source)"],3,"Ordre : prévention, réemploi, recyclage, valorisation énergétique, élimination."],
+[0,"Le GRI (Global Reporting Initiative) est :",["Un fonds vert","Un référentiel de reporting extra-financier","Une norme de sécurité ferroviaire","Une agence de notation"],1,"Les standards GRI servent à rédiger les rapports de développement durable."],
+[0,"La compensation carbone consiste à :",["Payer une amende","Financer des projets qui réduisent ou absorbent ailleurs une quantité équivalente d’émissions","Supprimer toutes ses émissions","Acheter de l’électricité au charbon"],1,"Elle vient après la réduction des émissions, jamais à la place."],
+[0,"Parmi ces sources, laquelle est renouvelable ?",["Gaz naturel","Charbon","Éolien","Fioul"],2,"L’éolien alimente aujourd’hui les trains Al Boraq."],
+[0,"L’objectif marocain pour la part des renouvelables dans la puissance électrique installée en 2030 est de :",["Plus de 52 %","10 %","25 %","100 %"],0,"Objectif fixé lors de la COP21 : plus de 52 % de la capacité installée en 2030."],
+[0,"L’enquête publique dans une étude d’impact sert à :",["Fixer le prix du projet","Recueillir l’avis de la population concernée","Choisir l’entreprise de travaux","Accorder un prêt bancaire"],1,"Elle permet à la population d’exprimer ses observations avant la décision d’acceptabilité."],
+// ---------- Culture ONCF et Maroc ----------
+[1,"L’ONCF a été créé en :",["1956","1963","1975","1984"],1,"En 1963, après le rachat par l’État des concessions des compagnies de l’époque coloniale."],
+[1,"Quel est le statut de l’ONCF ?",["Société anonyme cotée","Société privée sous concession","Établissement public à caractère industriel et commercial","Coopérative d’État"],2,"Établissement public sous tutelle du ministère du Transport et de la Logistique."],
+[1,"Qui est le directeur général de l’ONCF ?",["Karim Ghellab","Abdelkader Amara","Aziz Rebbah","Mohamed Rabie Khlie"],3,"Mohamed Rabie Khlie, ingénieur de l’EMI, dirige l’Office depuis le milieu des années 2000."],
+[1,"Al Boraq a été inauguré le :",["15 novembre 2018","20 août 2017","1er janvier 2020","30 juillet 2016"],0,"Par le Roi Mohammed VI et le président Emmanuel Macron."],
+[1,"La LGV Tanger–Kénitra mesure environ :",["86 km","430 km","186 km","320 km"],2,"186 km. De Kénitra à Casablanca, Al Boraq utilise la ligne classique modernisée."],
+[1,"Le record de vitesse établi par la rame marocaine est de :",["320 km/h","357 km/h","400 km/h","574 km/h"],1,"357 km/h, record africain. Vitesse commerciale : 320 km/h."],
+[1,"Tanger–Casablanca en Al Boraq dure environ :",["1 h 20","4 h 45","3 h 30","2 h 10"],3,"Environ 2 h 10, contre près de 4 h 45 avant."],
+[1,"Nombre de voyageurs transportés en 2025 :",["55,6 millions","35 millions","82 millions","22 millions"],0,"Record de 55,6 millions (55,1 millions en 2024)."],
+[1,"En 2025, le chiffre d’affaires de l’ONCF a :",["Baissé de 35 %","Dépassé 5 milliards de dirhams pour la première fois","Atteint 15 MMDH","Été stable à 3,1 MMDH"],1,"Plus de 5 MMDH, un record."],
+[1,"Voyageurs Al Boraq en 2025 :",["1,2 million","12 millions","5,6 millions","25 millions"],2,"Plus de 5,6 millions (+3 %), pour 848 MDH de recettes."],
+[1,"Première activité fret de l’ONCF :",["Conteneurs","Céréales","Automobiles","Phosphates"],3,"14,2 Mt de phosphates en 2025 (+12 %), soit 1,245 MMDH."],
+[1,"Le programme ferroviaire 2030 lancé en avril 2025 s’élève à :",["96 MMDH","33 MMDH","200 MMDH","9,6 MMDH"],0,"53 MMDH pour la LGV, 29 pour les trains, 14 pour la maintenance et le RER."],
+[1,"La LGV Kénitra–Marrakech mesurera environ :",["186 km","430 km","650 km","250 km"],1,"Environ 430 km ; Tanger–Marrakech en 2 h 40 environ."],
+[1,"Combien de trains neufs l’ONCF a-t-elle commandés pour 2030 ?",["14","50","168","300"],2,"168 trains : 18 à grande vitesse, 40 intercités, 110 RER/TNR."],
+[1,"Objectif de voyageurs vers 2030 :",["40 millions","55 millions","250 millions","Près de 100 millions"],3,"Près de 100 millions, avec environ 10 MMDH de chiffre d’affaires."],
+[1,"Écartement des voies au Maroc :",["Standard, 1 435 mm","Métrique, 1 000 mm","Ibérique, 1 668 mm","Russe, 1 520 mm"],0,"Tout le réseau est à l’écartement standard UIC."],
+[1,"Échéance de neutralité carbone visée par l’ONCF :",["2025","2035","2050","2070"],1,"2035, selon ses rapports ESG."],
+[1,"Tous les trains Al Boraq roulent à l’éolien depuis :",["Novembre 2018","Mars 2020","Le 1er janvier 2022","Juillet 2025"],2,"Aujourd’hui, environ 90 % des trains électriques roulent à l’énergie verte."],
+[1,"Première obligation verte de l’ONCF :",["2016","2019","2025","2022"],3,"1 MMDH en 2022 (BERD : 200 MDH), puis 2 MMDH en 2025 (BERD : 400 MDH)."],
+[1,"Le déraillement de Bouknadel a eu lieu le :",["16 octobre 2018","15 novembre 2018","7 février 2018","23 mars 2020"],0,"Au moins 7 morts et 125 blessés."],
+[1,"En 2020, avec la Covid-19, le chiffre d’affaires consolidé a :",["Augmenté de 10 %","Baissé d’environ 35 %","Baissé de 90 %","Été stable"],1,"3,1 MMDH, −35 %. Les phosphates ont résisté."],
+[1,"La filiale autocars de l’ONCF est :",["CTM","Alsa","Supratours","Marsa Maroc"],2,"Supratours assure les correspondances routières."],
+[1,"La certification ISO 37001 de l’ONCF (2025) concerne :",["La qualité","L’énergie","L’environnement","La lutte contre la corruption"],3,"Système de management anti-corruption."],
+[1,"Baisse de l’empreinte carbone de l’ONCF entre 2023 et 2024 :",["Environ 26 %","5 %","50 %","80 %"],0,"Environ 219 000 t CO₂e en 2024 contre 297 000 t en 2023."],
+[1,"Quelle compagnie n’a PAS précédé l’ONCF au Maroc ?",["Compagnie des chemins de fer du Maroc (CFM)","Paris-Lyon-Méditerranée (PLM)","Compagnie Tanger-Fès","Chemins de fer du Maroc oriental"],1,"Le PLM était une compagnie française de métropole."],
+[1,"Recettes voyageurs de l’ONCF en 2025 :",["0,8 MMDH","5,2 MMDH","2,9 MMDH","1,2 MMDH"],2,"2,9 MMDH (+5 %)."],
+[1,"Recettes du fret hors phosphates en 2025 :",["2,9 MMDH","1,245 MMDH","3 MMDH","744 MDH"],3,"744 MDH (+6 %), pour 9 millions de tonnes."],
+[1,"EBITDA de l’ONCF en 2025 :",["2,173 MMDH","0,5 MMDH","5 MMDH","9 MMDH"],0,"2,173 MMDH contre 1,949 MMDH en 2024."],
+[1,"Résultat net de l’ONCF en 2025, environ :",["−1 MMDH","878 MDH","5 MMDH","0 MDH"],1,"Environ 878 MDH."],
+[1,"Recettes d’Al Boraq en 2025 :",["2,9 MMDH","248 MDH","848 MDH","1,5 MMDH"],2,"848 MDH."],
+[1,"Part de la LGV Kénitra–Marrakech dans le programme de 96 MMDH :",["14 MMDH","29 MMDH","96 MMDH","53 MMDH"],3,"53 MMDH pour la LGV et ses équipements."],
+[1,"Sur les 168 trains commandés, combien sont à grande vitesse ?",["18","40","110","168"],0,"18 à grande vitesse, 40 intercités, 110 RER/TNR."],
+[1,"Date de lancement du programme 2030 de 96 MMDH :",["15 novembre 2018","24 avril 2025","1er janvier 2022","30 juillet 2030"],1,"Le 24 avril 2025."],
+[1,"Part du rail dans les émissions nationales de gaz à effet de serre :",["12 %","25 %","0,43 %","4,3 %"],2,"0,43 % du total national et 1,9 % des émissions du secteur transport."],
+[1,"Intensité carbone d’un voyageur ONCF en 2024 :",["57,1 g CO₂/km","0,57 g CO₂/km","571 g CO₂/km","5,71 g CO₂/km"],3,"5,71 g par voyageur-km, contre 7,31 g l’année d’avant."],
+[1,"Émissions évitées grâce au train en 2024 :",["77 830 t de CO₂","7 783 t","778 300 t","778 t"],0,"77 830 t de CO₂ évitées."],
+[1,"En 2023, la part de double voie dans le réseau ONCF était d’environ :",["5 %","30 %","70 %","100 %"],1,"640 km de double voie, environ 30 % du réseau."],
+[1,"Nombre de gares de l’ONCF (2023) :",["40","300","120","20"],2,"Environ 120 gares."],
+[1,"La ligne Taourirt–Nador a été mise en service en :",["1963","1999","2018","2009"],3,"Le 10 juillet 2009."],
+[1,"Les travaux de la LGV Tanger–Kénitra ont commencé en :",["2011","2005","2015","2018"],0,"Le 29 septembre 2011."],
+[1,"En 2019, l’ONCF a reçu la première de 30 locomotives électriques Alstom de type :",["Euroduplex","Prima M4","Coradia","Pendolino"],1,"Prima M4. Les rames Al Boraq sont des Euroduplex."],
+[1,"Pendant la CAN organisée au Maroc, l’ONCF a mis en place :",["Une seule rame spéciale","Aucun train supplémentaire","Plus de 250 trains supplémentaires","Des trains gratuits pour tous"],2,"Plus de 250 trains supplémentaires et plus de 250 000 supporters transportés."],
+[1,"La Coupe du monde 2030 sera organisée par le Maroc avec :",["L’Algérie et la Tunisie","La France et la Belgique","L’Égypte et l’Arabie saoudite","L’Espagne et le Portugal"],3,"D’où l’échéance du programme ferroviaire 2030."],
+[1,"La première voie ferrée au Maroc (Tétouan–Oued el Marchi) a été posée en :",["1859","1908","1920","1963"],0,"Par les Espagnols, à usage militaire. Démontée en 1882."],
+[1,"Selon le recensement de 2024, la population du Maroc est d’environ :",["30 millions","36,8 millions","45 millions","25 millions"],1,"Environ 36,8 millions d’habitants (RGPH 2024)."],
+[1,"L’ONCF a fêté ses 50 ans en :",["2003","2023","2013","1993"],2,"1963 + 50 = 2013."],
+[1,"Le principal client fret de l’ONCF pour les phosphates est :",["Managem","Marsa Maroc","Tanger Med","Le groupe OCP"],3,"Les trains relient les mines de l’OCP (Khouribga, Benguerir, Youssoufia) aux usines et ports."],
+// ---------- Raisonnement verbal ----------
+[2,"Complétez : « Les voyageuses se sont ______ au guichet. »",["présenté","présentées","présentés","présentait"],1,"Le pronom « se » est COD : accord avec le sujet féminin pluriel."],
+[2,"Complétez : « Bien que le train ______ en retard, nous arriverons à l’heure. »",["est","sera","soit","était"],2,"« Bien que » + subjonctif."],
+[2,"Complétez : « Il faut que nous ______ ce rapport avant lundi. »",["finirons","finissons","finissions","finirions"],2,"« Il faut que » + subjonctif présent."],
+[2,"Complétez : « Si j’avais su, je ______ venu plus tôt. »",["serais","serai","suis","aurais"],0,"Si + plus-que-parfait → conditionnel passé. « Venir » prend l’auxiliaire être."],
+[2,"Complétez : « Les décisions qu’il a ______ ont réduit les émissions. »",["pris","prise","prit","prises"],3,"COD « qu’ » (les décisions) placé avant avoir : accord féminin pluriel."],
+[2,"Synonyme de « diligent » :",["Négligent","Empressé","Distrait","Hésitant"],1,"Qui agit avec soin et rapidité."],
+[2,"Antonyme de « pérenne » :",["Durable","Constant","Éphémère","Stable"],2,"Pérenne = qui dure ; éphémère = qui ne dure pas."],
+[2,"Quelle orthographe est correcte ?",["Acceuil","Aceuil","Accueuil","Accueil"],3,"Après c, on écrit « ue » pour garder le son [k] : accueil, cueillir."],
+[2,"Médecin est à diagnostic ce que juge est à :",["Verdict","Tribunal","Avocat","Loi"],0,"Ce que chacun prononce."],
+[2,"Trouvez l’intrus :",["Locomotive","Aiguillage","Autocar","Caténaire"],2,"L’autocar est un véhicule routier."],
+[2,"Complétez : « Veuillez agréer, Monsieur le Directeur, l’______ de mes salutations distinguées. »",["intention","expression","impression","pression"],1,"Formule consacrée."],
+[2,"Complétez : « Le train était complet ; ______, nous avons pris l’autocar. »",["pourtant","cependant","par conséquent","bien que"],2,"Lien de conséquence."],
+[2,"Pluriel de « un vitrail » :",["Des vitrails","Des vitraux","Des vitrauxs","Des vitreaux"],1,"Bail, corail, émail, soupirail, travail, vantail, vitrail font -aux."],
+[2,"Complétez : « ______ il arrive, restez calmes. »",["Quoiqu’","Quoi qu’","Quelque","Quel qu’"],1,"« Quoi que » en deux mots = quelle que soit la chose qui. « Quoique » = bien que."],
+[2,"Complétez : « Ils se sont ______ des lettres pendant des années. »",["écrits","écrites","écrit","écrite"],2,"« se » est COI (écrire à quelqu’un) et le COD « des lettres » est placé après : pas d’accord."],
+[2,"Complétez : « Les huit heures qu’il a ______ l’ont reposé. »",["dormies","dormi","dormis","dormie"],1,"« Dormir » est intransitif : « que » est complément de durée, pas COD. Le participe reste invariable."],
+[2,"Synonyme de « corroborer » :",["Contredire","Confirmer","Corriger","Corrompre"],1,"Corroborer = appuyer, confirmer."],
+[2,"Antonyme de « prolixe » :",["Bavard","Concis","Confus","Verbeux"],1,"Prolixe = trop long ; concis = bref."],
+[2,"Complétez : « L’______ des voyageurs augmente pendant les vacances. »",["influence","affluence","effluve","afflux d’"],1,"Affluence = grand nombre de personnes au même endroit."],
+[2,"Quelle phrase contient un pléonasme ?",["Il est descendu à la gare","Il est monté en haut du quai","Il est entré dans le wagon","Il a pris le train"],1,"« Monter en haut » : monter suffit."],
+[2,"Quelle phrase est correcte ?",["Malgré qu’il pleuve, le train part","Bien qu’il pleuve, le train part","Bien qu’il pleut, le train part","Malgré qu’il pleut, le train part"],1,"« Malgré que » est à éviter ; « bien que » + subjonctif."],
+[2,"Gare est à train ce qu’aéroport est à :",["Pilote","Avion","Voyage","Billet"],1,"Lieu de départ et d’arrivée du moyen de transport."],
+[2,"Lisez le texte. Selon l’auteur, de quoi dépend l’avantage écologique du train ?",["De sa vitesse","Du nombre de lignes","De l’origine de l’électricité","Du prix du billet"],2,"Le texte le dit explicitement.",T1],
+[2,"D’après le texte, un train alimenté au charbon :",["Pollue plus que la voiture","Reste moins polluant que la route, avec un écart plus faible","N’émet aucun CO₂","Est interdit"],1,"L’écart se réduit mais reste favorable au train.",T1],
+[2,"Quelle conclusion le texte permet-il de tirer ?",["Les opérateurs veulent surtout construire des lignes","Le transport n’a pas d’effet sur le climat","Les opérateurs cherchent à acheter de l’électricité renouvelable","La voiture émet autant que le train"],2,"Dernière phrase du texte.",T1],
+[2,"Selon le texte, qui profite surtout d’une ligne à grande vitesse ?",["Toutes les communes traversées","Les villes desservies par une gare","Uniquement les entreprises de travaux","Personne"],1,"Les villes avec une gare attirent bureaux et visiteurs.",T2],
+[2,"D’après le texte, que subissent les communes situées entre deux arrêts ?",["Une hausse du tourisme","Surtout les nuisances du chantier","De nouveaux bureaux","Une baisse des impôts"],1,"Le texte le dit directement.",T2],
+[2,"Quelle solution le texte propose-t-il ?",["Supprimer les gares intermédiaires","Relier la ligne aux trains régionaux, bus et parkings","Construire plus de routes","Augmenter le prix des billets"],1,"Pour que les habitants voisins rejoignent la gare facilement.",T2],
+// ---------- Raisonnement logique (texte) ----------
+[3,"Complétez : 2, 3, 5, 9, 17, ?",["25","31","33","34"],2,"Écarts doublés : +1, +2, +4, +8, +16."],
+[3,"Complétez : A2 – C6 – E10 – G14 – ?",["I18","H18","I16","J20"],0,"Lettres +2, nombres +4."],
+[3,"Complétez : B, E, H, K, ?",["L","M","N","O"],2,"+3 lettres à chaque fois."],
+[3,"Complétez : 1, 1, 2, 3, 5, 8, ?",["11","13","12","16"],1,"Chaque nombre est la somme des deux précédents (suite de Fibonacci)."],
+[3,"Complétez : 81, 27, 9, 3, ?",["0","1","2","1/3"],1,"On divise par 3."],
+[3,"Complétez : 3Q – 8O – 13M – 18K – ?",["23I","22I","23J","24H"],0,"Nombres +5, lettres −2."],
+[3,"À une réunion, il y a eu 45 poignées de main, chacun serrant la main de tous les autres. Combien de participants ?",["9","10","12","15"],1,"n(n−1)/2 = 45 → n = 10."],
+[3,"Le train A part de Casablanca à 8 h 00 vers Rabat (90 km) à 120 km/h. Le train B part de Rabat à 8 h 15 à 90 km/h. Ils se croisent à :",["8 h 28","8 h 36","8 h 40","8 h 32"],3,"À 8 h 15, A a fait 30 km. 60 km restants à 210 km/h ≈ 17 min → 8 h 32."],
+[3,"Un billet de 150 DH augmente de 20 % puis baisse de 20 %. Nouveau prix :",["150 DH","144 DH","140 DH","156 DH"],1,"150 × 1,2 × 0,8 = 144 DH."],
+[3,"Aucun train n’est un avion. Certains véhicules sont des trains. Donc :",["Aucun véhicule n’est un avion","Tous les véhicules sont des trains","Certains avions sont des véhicules","Certains véhicules ne sont pas des avions"],3,"Les véhicules qui sont des trains ne sont pas des avions."],
+[3,"Un père a trois fois l’âge de son fils. Dans 10 ans, il aura le double. Âge du fils ?",["10 ans","12 ans","15 ans","20 ans"],0,"3x + 10 = 2(x + 10) → x = 10."],
+[3,"Sara, Omar et Yassine sont conducteur, contrôleur et chef de gare. Le chef de gare est plus âgé que Sara. Yassine est le plus jeune. Sara n’est pas contrôleuse. Qui est contrôleur ?",["Sara","Omar","Yassine","On ne peut pas savoir"],2,"Chef de gare = Omar ; Sara = conductrice ; Yassine = contrôleur."],
+[3,"Un robinet remplit une citerne en 6 h, un autre en 3 h. Ensemble :",["4 h 30","2 h","1 h 30","3 h"],1,"1/6 + 1/3 = 1/2 par heure → 2 h."],
+[3,"Le 1er mars 2027 est un lundi. Le 1er avril 2027 est un :",["Mercredi","Mardi","Jeudi","Vendredi"],2,"31 jours = 4 semaines + 3 jours."],
+[3,"4 ouvriers posent 120 m de voie en 6 jours. 6 ouvriers en 10 jours posent :",["200 m","250 m","360 m","300 m"],3,"5 m par ouvrier et par jour → 6 × 10 × 5 = 300 m."],
+[3,"Sur 400 voyageurs, 35 % prennent Al Boraq dont 40 % en 1re classe. Combien en 1re classe ?",["56","140","40","160"],0,"400 × 0,35 × 0,40 = 56."],
+[3,"Un train de 300 m à 72 km/h traverse un pont de 900 m. Durée pour passer entièrement :",["45 s","1 min","1 min 30","50 s"],1,"20 m/s ; 1 200 m → 60 s."],
+[3,"Ligne 1 : 2, 4, 8. Ligne 2 : 3, 9, 27. Ligne 3 : 4, 16, ?",["32","48","64","20"],2,"n, n², n³."],
+[3,"Un train part à 14 h 50 et arrive à 17 h 25. Durée du trajet :",["2 h 25","2 h 35","2 h 45","3 h 25"],1,"De 14 h 50 à 17 h 50 = 3 h, moins 25 min = 2 h 35."],
+[3,"Un billet coûte 500 DH HT. Avec une TVA de 20 %, le prix TTC est :",["520 DH","600 DH","620 DH","700 DH"],1,"500 × 1,2 = 600 DH."],
+[3,"Trois navettes partent ensemble à 8 h 00, puis toutes les 12, 18 et 30 minutes. Quand repartent-elles ensemble ?",["9 h 30","10 h 00","11 h 00","12 h 00"],2,"PPCM(12, 18, 30) = 180 min = 3 h → 11 h 00."],
+[3,"Un candidat a 12 et 15 à deux épreuves. Quelle note lui faut-il à la troisième pour une moyenne de 14 ?",["14","15","16","13"],1,"3 × 14 = 42 ; 42 − 27 = 15."],
+[3,"Aller à 60 km/h, retour à 120 km/h sur la même distance. Vitesse moyenne :",["90 km/h","80 km/h","85 km/h","100 km/h"],1,"Pour 120 km : 2 h + 1 h = 3 h pour 240 km → 80 km/h."],
+[3,"Un train de 8 voitures de 64 places est rempli à 75 %. Nombre de voyageurs :",["384","448","512","320"],0,"8 × 64 = 512 ; 512 × 0,75 = 384."],
+[3,"Tous les A sont B. Aucun B n’est C. Donc :",["Certains A sont C","Aucun A n’est C","Tous les C sont A","On ne peut rien conclure"],1,"Les A sont dans B, et B ne touche pas C."],
+[3,"Nora arrive avant Karim. Karim arrive avant Leila. Omar arrive en dernier. Qui arrive en premier ?",["Karim","Leila","Nora","Omar"],2,"Ordre : Nora, Karim, Leila, Omar."],
+[3,"3 livres coûtent 90 DH et 5 cahiers 40 DH. Prix de 2 livres et 10 cahiers :",["100 DH","120 DH","140 DH","160 DH"],2,"60 + 80 = 140 DH."],
+[3,"Un pré nourrit 4 vaches pendant 10 jours. Combien de jours nourrit-il 5 vaches ?",["12","8","6","9"],1,"40 rations-jour ÷ 5 = 8 jours."],
+[3,"Combien de nombres entiers entre 1 et 100 sont divisibles par 3 et par 5 ?",["3","5","6","7"],2,"Multiples de 15 : 15, 30, 45, 60, 75, 90."],
+[3,"Une rame coûte 120 MDH. Le prix baisse de 15 %. Nouveau prix :",["102 MDH","105 MDH","108 MDH","100 MDH"],0,"120 × 0,85 = 102."]
+].map(x=>({s:x[0],q:x[1],o:x[2],a:x[3],e:x[4],t:x[5]||null}));
+
+/* ================= GÉNÉRATEURS DE QUESTIONS EN IMAGES ================= */
+const box=(inner,w=100,h=100)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect x="2" y="2" width="${w-4}" height="${h-4}" rx="6" fill="#fff" stroke="#c9d2de" stroke-width="2"/>${inner}</svg>`;
+const qm=(w=100,h=100)=>box(`<text x="${w/2}" y="${h/2+14}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="40" fill="${OR}">?</text>`,w,h);
+const row=(tiles,w=100,h=100,gap=12)=>{const W=tiles.length*w+(tiles.length-1)*gap;return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${tiles.map((t,i)=>`<g transform="translate(${i*(w+gap)} 0)">${t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`).join('')}</svg>`};
+function mk(c,d,n=4){const seen=new Set([c[0]]),out=[];for(const x of d){if(!seen.has(x[0])){seen.add(x[0]);out.push(x)}if(out.length===n-1)break}if(out.length<n-1)return null;const all=shuf([c,...out]);return{o:all.map(x=>x[1]),a:all.indexOf(c)}}
+
+// Figure asymétrique
+const GL=`<path d="M32 22H46V62H70V76H32Z" fill="${NV}"/><circle cx="64" cy="34" r="7" fill="${OR}"/><path d="M50 22h12l-12 12z" fill="${GR}"/>`;
+const gl=(m,a)=>box(`<g transform="rotate(${N(a)} 50 50)${m?" translate(100 0) scale(-1 1)":""}">${GL}</g>`);
+const K=(m,a)=>m+":"+N(a);
+const G=(m,a)=>[K(m,a),gl(m,a)];
+
+const GEN={
+ rot(){const k=pick([45,90,-45,-90]),s=R(8)*45,m=R(2),c=s+4*k;
+  const r=mk(G(m,c),shuf([G(1-m,c),G(m,s+3*k),G(m,s+5*k),G(m,c+180),G(1-m,-c)]));if(!r)return null;
+  return{q:"La figure tourne toujours du même angle. Quelle figure vient à la place du point d’interrogation ?",f:row([0,1,2,3].map(i=>gl(m,s+i*k)).concat([qm()])),...r,
+  e:`La figure tourne de ${Math.abs(k)}° à chaque étape dans le sens ${k>0?"des aiguilles d’une montre":"inverse des aiguilles d’une montre"}. Attention aux réponses où la figure est retournée (en miroir) : une rotation ne retourne jamais une figure.`}},
+ odd(){const m=R(2),angs=shuf([0,45,90,135,180,225,270,315]).slice(0,5);const bad=R(5);
+  const t=angs.map((a,i)=>gl(i===bad?1-m:m,a));
+  return{q:"Quatre figures sont la même figure tournée. Laquelle est différente (retournée) ?",o:t,a:bad,five:1,
+  e:"Faites tourner mentalement chaque figure pour remettre le grand trait vertical à gauche. Une seule a le pied du L et le rond de l’autre côté : elle est retournée, pas tournée."}},
+ mirror(){const m=R(2),a=R(8)*45;
+  const r=mk(G(1-m,-a),shuf([G(m,a),G(1-m,180-a),G(m,a+180),G(m,-a),G(1-m,a)]));if(!r)return null;
+  const f=`<svg viewBox="0 0 160 100" width="160" height="100">${gl(m,a).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}<line x1="130" y1="4" x2="130" y2="96" stroke="${OR}" stroke-width="4" stroke-dasharray="6 5"/><text x="140" y="56" font-size="14" fill="${NV}" font-family="Arial">miroir</text></svg>`;
+  return{q:"Quelle image obtient-on dans le miroir placé à droite de la figure ?",f,...r,e:"Un miroir vertical inverse la gauche et la droite mais garde le haut et le bas. Ce qui était à gauche passe à droite, à la même hauteur."}},
+ dsym(){const m=R(2),a=R(8)*45;
+  const r=mk(G(m,a+180),shuf([G(1-m,-a),G(1-m,180-a),G(m,a+90),G(m,a-90),G(m,a)]));if(!r)return null;
+  return{q:"Cette figure subit une symétrie d’axe vertical, puis une symétrie d’axe horizontal. Quel est le résultat ?",f:gl(m,a),...r,
+  e:"Deux symétries d’axes perpendiculaires donnent un demi-tour (rotation de 180°). La figure n’est donc pas retournée : elle est simplement à l’envers."}},
+ matrix(){
+  const SH={c:(x,y,f)=>`<circle cx="${x}" cy="${y}" r="10" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`,
+   s:(x,y,f)=>`<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`,
+   t:(x,y,f)=>`<path d="M${x} ${y-12}L${x+11} ${y+9}H${x-11}Z" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`,
+   d:(x,y,f)=>`<path d="M${x} ${y-12}L${x+11} ${y}L${x} ${y+12}L${x-11} ${y}Z" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`};
+  const NAMES={c:"cercle",s:"carré",t:"triangle",d:"losange"};
+  const S=shuf(["c","s","t","d"]).slice(0,3),F=shuf(["#fff",GR,NV]),cnt=[1,2,3],v=R(2);
+  const P={1:[50],2:[34,66],3:[24,50,76]};
+  const cell=(sh,f,n)=>box(P[n].map(x=>SH[sh](x,50,f)).join(''));
+  const at=(r,c)=>({sh:S[(r+c)%3],f:v?F[c]:F[r],n:v?cnt[r]:cnt[c]});
+  const key=o=>o.sh+o.f+o.n;
+  const C=at(2,2),c=[key(C),cell(C.sh,C.f,C.n)];
+  const alt=(o)=>[key(o),cell(o.sh,o.f,o.n)];
+  const oS=S.filter(x=>x!==C.sh),oF=F.filter(x=>x!==C.f),oN=cnt.filter(x=>x!==C.n);
+  const r=mk(c,shuf([alt({...C,sh:oS[0]}),alt({...C,f:oF[0]}),alt({...C,n:oN[0]}),alt({...C,sh:oS[1],f:oF[1]}),alt({...C,n:oN[1],f:oF[0]})]));if(!r)return null;
+  const tiles=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===2&&j===2)tiles.push(qm());else{const o=at(i,j);tiles.push(cell(o.sh,o.f,o.n))}}
+  const f=`<svg viewBox="0 0 324 324" width="324" height="324">${tiles.map((t,k)=>`<g transform="translate(${(k%3)*112} ${Math.floor(k/3)*112})">${t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`).join('')}</svg>`;
+  return{q:"Quelle case complète le tableau ?",f,...r,e:`Chaque ligne contient une fois le ${NAMES[S[0]]}, le ${NAMES[S[1]]} et le ${NAMES[S[2]]}. La couleur dépend de la ${v?"colonne":"ligne"} et le nombre de formes de la ${v?"ligne":"colonne"}. La case manquante est donc : ${NAMES[C.sh]}, ${C.n} forme(s), couleur de la dernière ${v?"colonne":"ligne"}.`}},
+ xor(){
+  const rb=()=>{let b;do{b=0;for(let i=0;i<9;i++)if(Math.random()<.45)b|=1<<i}while(!b);return b};
+  const pair=()=>{let a,b;do{a=rb();b=rb()}while(!(a&b)||a===b||!(a^b));return[a,b]};
+  const pan=b=>box([...Array(9)].map((_,i)=>`<circle cx="${26+(i%3)*24}" cy="${26+Math.floor(i/3)*24}" r="8" fill="${b>>i&1?NV:"#fff"}" stroke="${GR}" stroke-width="2"/>`).join(''));
+  const rows=[pair(),pair(),pair()];const [a3,b3]=rows[2],c=a3^b3;
+  const flip=c^(1<<R(9));
+  const r=mk([c,pan(c)],shuf([[a3|b3,pan(a3|b3)],[a3&b3,pan(a3&b3)],[flip,pan(flip)],[~(a3^b3)&511,pan(~(a3^b3)&511)]]));if(!r)return null;
+  const tiles=[];rows.forEach((p,i)=>{tiles.push(pan(p[0]),pan(p[1]),i<2?pan(p[0]^p[1]):qm())});
+  const f=`<svg viewBox="0 0 324 324" width="324" height="324">${tiles.map((t,k)=>`<g transform="translate(${(k%3)*112} ${Math.floor(k/3)*112})">${t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`).join('')}</svg>`;
+  return{q:"Sur chaque ligne, la troisième case est obtenue à partir des deux premières. Quelle case manque ?",f,...r,e:"On superpose les deux premières cases. Un point présent dans une seule des deux reste noir ; un point présent dans les deux disparaît (règle du « ou exclusif »)."}},
+ path(){
+  const P=[0,1,2,5,8,7,6,3],d0=R(8),s=pick([1,2]),c0=R(8);
+  const dot=i=>P[((d0+s*i)%8+8)%8],crs=i=>P[((c0-i)%8+8)%8];
+  const pan=(d,x)=>{let g="";for(let i=1;i<3;i++)g+=`<path d="M${10+i*26.7} 10V90M10 ${10+i*26.7}H90" stroke="#c9d2de" stroke-width="2"/>`;
+   const cx=k=>23+(k%3)*26.7,cy=k=>23+Math.floor(k/3)*26.7;
+   g+=`<circle cx="${cx(d)}" cy="${cy(d)}" r="9" fill="${OR}"/>`;
+   g+=`<path d="M${cx(x)-8} ${cy(x)-8}l16 16M${cx(x)+8} ${cy(x)-8}l-16 16" stroke="${NV}" stroke-width="4" stroke-linecap="round"/>`;
+   return box(g)};
+  const o=(d,x)=>[d+":"+x,pan(d,x)];
+  const r=mk(o(dot(4),crs(4)),shuf([o(dot(4),crs(3)),o(dot(3),crs(4)),o(dot(5),crs(4)),o(dot(4),crs(-4)),o(dot(4),crs(5))]));if(!r)return null;
+  return{q:"Quelle case continue la série ?",f:row([0,1,2,3].map(i=>pan(dot(i),crs(i))).concat([qm()])),...r,
+  e:`Le rond orange avance de ${s} case${s>1?"s":""} dans le sens des aiguilles d’une montre sur le bord. La croix recule d’une case dans le sens inverse.`}},
+ domino(){
+  const L={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+  const half=(n,y)=>L[n].map(k=>`<circle cx="${17+(k%3)*13}" cy="${y+12+Math.floor(k/3)*13}" r="4.5" fill="${NV}"/>`).join('');
+  const dom=(t,b)=>`<svg viewBox="0 0 70 110" width="70" height="110"><rect x="4" y="4" width="62" height="102" rx="8" fill="#fff" stroke="${NV}" stroke-width="2.5"/><path d="M10 55H60" stroke="${NV}" stroke-width="2"/>${half(t,6)}${half(b,56)}</svg>`;
+  const qd=`<svg viewBox="0 0 70 110" width="70" height="110"><rect x="4" y="4" width="62" height="102" rx="8" fill="#fff" stroke="${OR}" stroke-width="2.5" stroke-dasharray="6 4"/><text x="35" y="68" text-anchor="middle" font-size="36" font-weight="800" fill="${OR}" font-family="Montserrat,Arial">?</text></svg>`;
+  const t0=R(7),b0=R(7),dt=pick([1,2,3]),db=pick([-1,1,2]);
+  const T=i=>((t0+i*dt)%7+7)%7,Bt=i=>((b0+i*db)%7+7)%7;
+  const o=(t,b)=>[t+":"+b,dom(t,b)];
+  const r=mk(o(T(5),Bt(5)),shuf([o(Bt(5),T(5)),o((T(5)+1)%7,Bt(5)),o(T(5),(Bt(5)+1)%7),o(T(4),Bt(5)),o(T(5),Bt(4))]));if(!r)return null;
+  return{q:"Quel domino remplace le point d’interrogation ?",f:row([0,1,2,3,4].map(i=>dom(T(i),Bt(i))).concat([qd]),70,110,10),...r,
+  e:`En haut, on ajoute ${dt} à chaque domino. En bas, on ${db>0?"ajoute "+db:"retire 1"}. Après 6, on revient à 0 (le domino compte de 0 à 6).`}},
+ pie(){
+  let base;do{base=0;for(const k of shuf([0,1,2,3,4,5,6,7]).slice(0,3))base|=1<<k}while([1,2,3,4,5,6,7].some(j=>rot(base,j)===base));
+  function rot(b,j){j=((j%8)+8)%8;return((b<<j)|(b>>(8-j)))&255}
+  const k=pick([1,2,3]);
+  const sec=(i,f)=>{const a1=(-90+i*45)*Math.PI/180,a2=(-90+(i+1)*45)*Math.PI/180;return `<path d="M50 50L${50+38*Math.cos(a1)} ${50+38*Math.sin(a1)}A38 38 0 0 1 ${50+38*Math.cos(a2)} ${50+38*Math.sin(a2)}Z" fill="${f}" stroke="${NV}" stroke-width="2"/>`};
+  const pan=b=>box([...Array(8)].map((_,i)=>sec(i,b>>i&1?OR:"#fff")).join(''));
+  const rev=b=>{let r=0;for(let i=0;i<8;i++)if(b>>i&1)r|=1<<(7-i);return r};
+  const c=rot(base,4*k);
+  const r=mk([c,pan(c)],shuf([[rot(base,-4*k),pan(rot(base,-4*k))],[rot(base,3*k),pan(rot(base,3*k))],[rot(base,4*k+1),pan(rot(base,4*k+1))],[rev(c),pan(rev(c))]]));if(!r)return null;
+  return{q:"Quel cercle complète la série ?",f:row([0,1,2,3].map(i=>pan(rot(base,i*k))).concat([qm()])),...r,
+  e:`Le motif orange tourne de ${k} secteur${k>1?"s":""} (${k*45}°) dans le sens des aiguilles d’une montre à chaque étape.`}},
+ tri(){
+  const RU=[["a + b + c",(a,b,c)=>a+b+c],["a × b − c",(a,b,c)=>a*b-c],["(a + b) × c",(a,b,c)=>(a+b)*c],["a × b + c",(a,b,c)=>a*b+c],["a + b × c",(a,b,c)=>a+b*c],["a × c − b",(a,b,c)=>a*c-b]];
+  const ri=R(RU.length),rule=RU[ri];let ex;
+  for(let tries=0;tries<50;tries++){ex=[0,1,2,3].map(()=>[2+R(8),2+R(8),2+R(8)]);if(RU.every((u,j)=>j===ri||ex.slice(0,3).some(e=>u[1](...e)!==rule[1](...e))))break;ex=null}
+  if(!ex)return null;
+  const ans=rule[1](...ex[3]);
+  const tri=(e,v)=>`<svg viewBox="0 0 120 110" width="120" height="110"><path d="M60 8L114 102H6Z" fill="#fff" stroke="${NV}" stroke-width="2.5"/><g font-family="Montserrat,Arial" font-weight="700" text-anchor="middle"><text x="60" y="34" font-size="17" fill="${NV}">${e[0]}</text><text x="24" y="96" font-size="17" fill="${NV}">${e[1]}</text><text x="96" y="96" font-size="17" fill="${NV}">${e[2]}</text><text x="60" y="76" font-size="22" fill="${OR}">${v}</text></g></svg>`;
+  const dis=RU.filter((u,j)=>j!==ri).map(u=>u[1](...ex[3])).concat([ans+1,ans-1,ans+2,ans*2]);
+  const r=mk([String(ans),String(ans)],shuf(dis).map(v=>[String(v),String(v)]));if(!r)return null;
+  return{q:"Le nombre au centre est calculé avec les trois nombres des sommets. Quel nombre remplace le point d’interrogation ?",f:row(ex.map((e,i)=>tri(e,i<3?rule[1](...e):"?")),120,110,10),...r,txt:1,
+  e:`Règle : centre = ${rule[0]} (a en haut, b en bas à gauche, c en bas à droite). Vérification avec le 1er triangle : ${ex[0].join(", ")} donne ${rule[1](...ex[0])}. Pour le dernier : ${ex[3].join(", ")} donne ${ans}.`}},
+ poly(){
+  const n0=3+R(2),fill=i=>i%2?NV:"#fff";
+  const pg=(n,f)=>{if(n===0)return box(`<circle cx="50" cy="50" r="30" fill="${f}" stroke="${NV}" stroke-width="3"/>`);let p="";for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;p+=(i?"L":"M")+(50+32*Math.cos(a)).toFixed(1)+" "+(52+32*Math.sin(a)).toFixed(1)}return box(`<path d="${p}Z" fill="${f}" stroke="${NV}" stroke-width="3"/>`)};
+  const c=[n0+4+":"+fill(4),pg(n0+4,fill(4))];
+  const r=mk(c,shuf([[n0+4+":"+fill(3),pg(n0+4,fill(3))],[n0+5+":"+fill(4),pg(n0+5,fill(4))],[n0+3+":"+fill(4),pg(n0+3,fill(4))],["0:"+fill(4),pg(0,fill(4))]]));if(!r)return null;
+  return{q:"Quelle figure vient ensuite ?",f:row([0,1,2,3].map(i=>pg(n0+i,fill(i))).concat([qm()])),...r,e:`On ajoute un côté à chaque étape (${n0}, ${n0+1}, ${n0+2}, ${n0+3}, puis ${n0+4} côtés) et la couleur alterne blanc / plein.`}}
+};
+const GNAMES=Object.keys(GEN);
+function genVis(name){for(let i=0;i<30;i++){const g=GEN[name]();if(g)return{s:3,vis:1,g:name,...g}}return null}
+
+/* ================= ÉTAT ================= */
+const PARTS=[{n:"Connaissances techniques",d:"Développement durable et culture ferroviaire",st:"Quai 1"},{n:"Raisonnement verbal",d:"Langue française, vocabulaire et compréhension",st:"Quai 2"},{n:"Raisonnement logique",d:"Suites, calculs, déductions et questions en images",st:"Quai 3"}];
+const partOf=s=>s<2?0:s-1;
+const MODES={sim:{n:"Simulation officielle",d:"60 questions en 3 parties, 60 minutes, pas de retour, correction à la fin. Les questions en images changent à chaque essai."},
+ ent:{n:"Entraînement corrigé",d:"Correction après chaque question, sans chronomètre. Choisissez la partie."},
+ vis:{n:"Spécial questions en images",d:"30 questions visuelles nouvelles à chaque fois, corrigées une par une."},
+ all:{n:"Banque complète",d:"Toutes les questions texte et 22 questions en images, en mode concours avec 1 minute par question."}};
+let ST={mode:"sim",part:3,name:"",num:""};
+try{const s=JSON.parse(localStorage.getItem("oncf-sim")||"{}");if(s.name)ST.name=s.name;if(s.num)ST.num=s.num;if(s.best)ST.best=s.best}catch(e){}
+let X=null;
+
+/* ================= ÉCRANS ================= */
+const TGV=`<svg class="tgv" viewBox="0 0 300 40"><path d="M4 34V14q0-6 6-6h200q30 0 52 12l30 10q4 2 4 4z" fill="#fff"/><path d="M200 8h10q30 0 52 12l30 10q3 2 3 4H200z" fill="${OR}"/><path d="M4 26h292" stroke="${OR}" stroke-width="3"/><g fill="#9fb0c6">${[14,40,66,92,118,144,170].map(x=>`<rect x="${x}" y="13" width="18" height="8" rx="2"/>`).join('')}</g></svg>`;
+function board(rows){return `<div class="board"><div class="bh"><span>Heure</span><span>Destination</span><span>Quai</span><span>État</span></div>${rows.map((r,i)=>`<div class="br"><span class="flap" style="animation-delay:${i*.15}s">${r[0]}</span><span class="flap" style="animation-delay:${i*.15+.05}s">${r[1]}</span><span>${r[2]}</span><span class="${r[4]||""}">${r[3]}</span></div>`).join('')}</div>`}
+
+function hall(){
+ document.body.classList.remove("testing");
+ const best=ST.best?`<p class="small" style="color:#ffd27a">Meilleur score enregistré : ${ST.best}</p>`:"";
+ app.innerHTML=`
+ <section class="hall pad"><div class="wrap">
+  <div class="topbar"><div class="logo"><i><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 15h14M5 15V7q0-3 3-3h4q3 0 3 3v8M7 9h6" stroke="#fff" stroke-width="2" fill="none"/></svg></i>Simulation concours ONCF</div><span class="unoff">Non officiel · entraînement</span></div>
+  <div class="hero">
+   <div><h1>Test de présélection Bac+5</h1><p>Mettez-vous dans les conditions du jour J : connexion avec votre numéro, chronomètre, trois parties, aucune question ne peut être reprise.</p>${best}</div>
+   ${board([["17:45","Test de présélection","1","À l’heure","blink"],["17:45","Connaissances techniques","1","20 q"],["18:05","Raisonnement verbal","2","20 q"],["18:25","Raisonnement logique","3","20 q"]])}
+  </div>
+ </div><div class="rails">${TGV}</div></section>
+ <div class="pad"><div class="wrap">
+  <div class="grid2">
+   <div class="card">
+    <h2>Connexion candidat</h2>
+    <label class="f" for="num">Numéro d’examen</label><input class="t" id="num" inputmode="numeric" maxlength="6" value="${ST.num}" placeholder="123456">
+    <label class="f" for="nm">Nom et prénom</label><input class="t" id="nm" value="${ST.name}" placeholder="NOM Prénom">
+    <div class="err" id="er"></div>
+    <h3>Avant le test</h3>
+    <label class="chk"><input type="checkbox" id="c1"> Connexion Internet stable testée</label>
+    <label class="chk"><input type="checkbox" id="c2"> Zoom du navigateur à 100 %</label>
+    <label class="chk"><input type="checkbox" id="c3"> Pièce d’identité à portée de main</label>
+   </div>
+   <div class="card">
+    <h2>Type de session</h2>
+    <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-m="${k}" aria-pressed="${ST.mode===k}"><span class="dot"></span><span><b>${m.n}</b><span class="small mute">${m.d}</span></span></button>`).join('')}</div>
+    <div id="partsel" ${ST.mode==="ent"?"":"hidden"}><label class="f" for="pt">Partie</label><select id="pt" class="t">${["Développement durable","Culture ONCF et Maroc","Raisonnement verbal","Raisonnement logique (texte + images)","Tout mélanger"].map((x,i)=>`<option value="${i}" ${ST.part==i?"selected":""}>${x}</option>`).join('')}</select></div>
+    <h3>Barème</h3>
+    <div class="bareme"><div><b style="color:var(--ok)">+1</b>bonne réponse</div><div><b>0</b>mauvaise réponse</div><div><b>0</b>sans réponse</div></div>
+    <p class="small mute">Aucun point retiré en cas d’erreur : répondez toujours. Une question passée ne peut plus être reprise.</p>
+    <button class="btn" id="go" style="width:100%">Entrer dans la salle d’examen</button>
+   </div>
+  </div>
+ </div></div>`;
+ app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{ST.mode=b.dataset.m;app.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#partsel").hidden=ST.mode!=="ent"});
+ $("#go").onclick=()=>{
+  const num=$("#num").value.trim(),nm=$("#nm").value.trim();
+  if(!/^\d{6}$/.test(num)){$("#er").textContent="Le numéro d’examen doit contenir 6 chiffres.";return}
+  if(!nm){$("#er").textContent="Indiquez votre nom.";return}
+  if(!($("#c1").checked&&$("#c2").checked&&$("#c3").checked)){$("#er").textContent="Cochez les trois vérifications avant de commencer.";return}
+  ST.num=num;ST.name=nm;ST.part=+($("#pt")?.value||0);save();start();
+ };
+}
+function save(){try{localStorage.setItem("oncf-sim",JSON.stringify({name:ST.name,num:ST.num,best:ST.best}))}catch(e){}}
+
+function build(){
+ const by=s=>shuf(B.filter(q=>q.s===s));
+ const vis=n=>{const names=shuf([...GNAMES,...GNAMES,...GNAMES]).slice(0,n);return names.map(genVis).filter(Boolean)};
+ if(ST.mode==="sim"){
+  return [...by(0).slice(0,12),...by(1).slice(0,8),...by(2).slice(0,20),...shuf([...by(3).slice(0,8),...vis(12)])];
+ }
+ if(ST.mode==="vis")return vis(30);
+ if(ST.mode==="all")return [...by(0),...by(1),...by(2),...shuf([...by(3),...vis(22)])];
+ const p=ST.part;
+ if(p===4)return shuf([...B,...vis(12)]).slice(0,40);
+ if(p===3)return shuf([...by(3),...vis(15)]);
+ return by(p);
+}
+function start(){
+ const list=build();
+ const conc=ST.mode==="sim"||ST.mode==="all";
+ X={list,i:0,ans:{},conc,left:ST.mode==="sim"?3600:list.length*60,total:0,tick:null,lastPart:-1,c:0};
+ X.total=X.left;
+ document.body.classList.add("testing");
+ if(conc)X.tick=setInterval(()=>{X.left--;const c=$("#clk");if(c){c.textContent=fmt(X.left);c.classList.toggle("low",X.left<300)}if(X.left<=0)finish()},1000);
+ next(true);
+}
+const fmt=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
+function next(first){
+ const q=X.list[X.i],p=partOf(q.s);
+ if(p!==X.lastPart&&(ST.mode==="sim"||ST.mode==="all")){X.lastPart=p;return inter(p)}
+ X.lastPart=p;ask();
+}
+function inter(p){
+ const n=X.list.filter(q=>partOf(q.s)===p).length;
+ app.innerHTML=`${topbar()}<div class="pad"><div class="wrap inter"><div>
+  <div class="k">Prochain arrêt · ${PARTS[p].st}</div>
+  <div class="stn">Partie ${p+1} — ${PARTS[p].n}</div>
+  <p class="mute" style="margin:0 auto 18px">${PARTS[p].d}. ${n} questions. Le chronomètre continue de tourner.</p>
+  <button class="btn" id="go2">Commencer la partie ${p+1}</button></div></div></div>`;
+ $("#go2").onclick=ask;$("#go2").focus();
+}
+function topbar(){
+ const n=X.list.length,parts=[...new Set(X.list.map(q=>partOf(q.s)))];
+ const firstIdx=parts.map(p=>X.list.findIndex(q=>partOf(q.s)===p));
+ const pct=X.i/n*100;
+ const stations=parts.map((p,k)=>{const x=firstIdx[k]/n*100;return `<span class="st ${X.i>=firstIdx[k]?"on":""}" style="left:calc(10px + (100% - 20px) * ${x/100})"></span><span class="stl" style="left:calc(10px + (100% - 20px) * ${x/100})">P${p+1}</span>`}).join('');
+ return `<div class="tbar pad"><div class="wrap"><div class="in"><span class="cand">Candidat <b>${esc(ST.name)}</b> · N° <b>${esc(ST.num)}</b></span>${X.conc?`<span class="clock" id="clk">${fmt(X.left)}</span>`:`<span class="cand">Entraînement corrigé</span>`}</div>
+ <div class="line"><span class="tr"></span><span class="done" style="width:calc((100% - 20px) * ${pct/100})"></span>${stations}<svg class="loco" style="left:calc(10px + (100% - 20px) * ${pct/100})" viewBox="0 0 38 20"><path d="M2 16V6q0-3 3-3h18q8 0 13 6l1 3v4z" fill="${OR}"/><circle cx="9" cy="17" r="2.5" fill="#fff"/><circle cx="28" cy="17" r="2.5" fill="#fff"/></svg></div></div></div>`;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L="ABCDE";
+function ask(){
+ const q=X.list[X.i],n=X.list.length,a=X.ans[X.i];
+ const shown=!X.conc&&a!==undefined;
+ const cls=q.vis&&!q.txt?(q.five?"opts vis5":"opts vis"):"opts";
+ app.innerHTML=`${topbar()}<div class="pad"><div class="wrap"><div class="card slide">
+  <div class="qhead"><span class="part">Partie ${partOf(q.s)+1} · ${PARTS[partOf(q.s)].n}</span><span class="qnum">Question ${X.i+1} / ${n}</span></div>
+  ${q.t?`<div class="txt">${q.t}</div>`:""}
+  <p class="qt">${q.q}</p>
+  ${q.f?`<div class="fig">${q.f}</div>`:""}
+  <div class="${cls}">${q.o.map((o,k)=>{let c="";if(shown){if(k===q.a)c="ok";else if(k===a)c="ko"}else if(a===k)c="sel";return `<button class="opt ${c}" data-k="${k}" ${shown?"disabled":""}><span class="l">${L[k]}</span><span>${o}</span></button>`}).join('')}</div>
+  <div id="ex">${shown?expl(q,a):""}</div>
+  <div class="qfoot"><button class="btn g" id="quit">Terminer le test</button><button class="btn" id="nx" ${X.conc||shown?"":"disabled"}>${X.i===n-1?"Terminer et voir les résultats":X.conc?"Valider et continuer":"Question suivante"}</button></div>
+ </div></div></div>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;X.ans[X.i]=k;if(X.conc){app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b))}else ask()});
+ $("#nx").onclick=()=>{if(X.i<n-1){X.i++;next();window.scrollTo(0,0)}else finish()};
+ $("#quit").onclick=()=>{const b=$("#quit");if(b.dataset.c){finish()}else{b.dataset.c=1;b.textContent="Confirmer : terminer";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent="Terminer le test"}},3000)}};
+}
+function expl(q,a){const ok=a===q.a;return `<div class="exp ${ok?"ok":"ko"}"><b>${ok?"Bonne réponse.":"Mauvaise réponse. La bonne réponse est "+L[q.a]+"."}</b>${q.e}</div>`}
+
+function finish(){
+ clearInterval(X.tick);document.body.classList.remove("testing");
+ const l=X.list,ok=l.filter((q,i)=>X.ans[i]===q.a).length,blank=l.filter((q,i)=>X.ans[i]===undefined).length,pct=Math.round(ok/l.length*100);
+ if(ST.mode==="sim"){const s=`${ok}/${l.length} (${pct} %)`;if(!ST.best||pct>parseInt(ST.best.split("(")[1]))ST.best=s;save()}
+ const parts=[...new Set(l.map(q=>partOf(q.s)))];
+ const cats=[["Développement durable",q=>q.s===0],["Culture ONCF et Maroc",q=>q.s===1],["Raisonnement verbal",q=>q.s===2],["Logique, texte",q=>q.s===3&&!q.vis],["Logique, images",q=>q.vis]].map(([n,f])=>{const idx=l.map((q,i)=>f(q)?i:-1).filter(i=>i>=0);return{n,t:idx.length,g:idx.filter(i=>X.ans[i]===l[i].a).length}}).filter(c=>c.t);
+ const v=pct>=75?"Très bon niveau. Gardez ce rythme.":pct>=55?"Niveau correct. Revoyez vos erreurs ci-dessous.":"À retravailler. Refaites une session en mode entraînement.";
+ const used=X.conc?fmt(X.total-X.left):"";
+ const weak=cats.slice().sort((a,b)=>a.g/a.t-b.g/b.t)[0];
+ app.innerHTML=`<section class="hall pad"><div class="wrap" style="padding-bottom:30px">
+  <div class="topbar"><div class="logo">Résultats · N° ${esc(ST.num)}</div><span class="unoff">${MODES[ST.mode].n}</span></div>
+  <div class="hero" style="padding-bottom:10px"><div><div class="big">${ok}<small> / ${l.length}</small></div><p style="font-size:20px;color:#fff;margin-top:10px"><b>${pct} %</b> — ${v}</p><p class="small">${l.length-ok-blank} erreur(s), ${blank} sans réponse${used?`, temps utilisé ${used}`:""}.</p></div>
+  ${board(cats.map(c=>[`${c.g}/${c.t}`,c.n,"",Math.round(c.g/c.t*100)+" %",c===weak?"blink":""]))}</div>
+ </div></section>
+ <div class="pad"><div class="wrap">
+  <div class="card"><h2>Score par thème</h2><div class="bars" style="--x:0">${cats.map(c=>`<div class="brow"><span>${c.n}</span><div class="bar" style="background:var(--bg)"><i data-w="${c.g/c.t*100}"></i></div><b>${c.g}/${c.t}</b></div>`).join('')}</div>
+  <p class="small mute" style="margin-top:12px">Point le plus faible : <b>${weak.n}</b>. Recommencez cette partie en mode entraînement.</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="again">Nouvelle session</button><button class="btn g" id="redo">Refaire mes erreurs (corrigées)</button></p></div>
+  <div class="card"><h2>Correction détaillée</h2>
+   <div class="flt" id="flt"><button aria-pressed="true" data-f="ko">Erreurs et oublis</button><button aria-pressed="false" data-f="all">Toutes</button><button aria-pressed="false" data-f="ok">Réussies</button></div>
+   <div id="cl"></div></div>
+  <div class="card"><h2>Les chiffres ONCF à connaître</h2><div class="facts">${FACTS.map(f=>`<div class="fact"><b>${f[0]}</b>${f[1]}</div>`).join('')}</div></div>
+ </div></div>`;
+ setTimeout(()=>app.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),80);
+ const draw=f=>{$("#cl").innerHTML=l.map((q,i)=>({q,i})).filter(({q,i})=>{const g=X.ans[i]===q.a;return f==="all"||(f==="ok"?g:!g)}).map(({q,i})=>{
+  const a=X.ans[i],g=a===q.a;const vis=q.vis&&!q.txt;
+  const show=k=>vis?`<span class="mini">${q.o[k]}</span>`:q.o[k];
+  return `<div class="corr"><span class="qnum">Question ${i+1} · ${PARTS[partOf(q.s)].n}</span><span class="tag" style="background:${g?"var(--ok)":a===undefined?"var(--mute)":"var(--ko)"}">${g?"juste":a===undefined?"sans réponse":"faux"}</span>
+  ${q.t?`<div class="txt small" style="margin-top:8px">${q.t}</div>`:""}<p class="qt">${q.q}</p>${q.f?`<div class="fig">${q.f}</div>`:""}
+  ${a!==undefined&&!g?`<div class="ans ko">Votre réponse : ${L[a]}. ${show(a)}</div>`:""}<div class="ans ok">Bonne réponse : ${L[q.a]}. ${show(q.a)}</div><p class="small" style="margin-top:8px">${q.e}</p></div>`}).join('')||`<p class="mute">Aucune question dans ce filtre. Bravo.</p>`};
+ draw("ko");
+ app.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{app.querySelectorAll("#flt button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.f)});
+ $("#again").onclick=()=>{hall();scrollTo(0,0)};
+ $("#redo").onclick=()=>{const w=l.filter((q,i)=>X.ans[i]!==q.a);if(!w.length)return;X={list:w,i:0,ans:{},conc:false,left:0,total:0,tick:null,lastPart:-1};document.body.classList.add("testing");ask();scrollTo(0,0)};
+ scrollTo(0,0);
+}
+const FACTS=[["1963","création de l’ONCF, établissement public"],["M. R. Khlie","directeur général"],["15/11/2018","inauguration d’Al Boraq"],["186 km","LGV Tanger–Kénitra, 320 km/h"],["357 km/h","record africain"],["55,6 M","voyageurs en 2025"],["> 5 MMDH","chiffre d’affaires 2025"],["2,9 MMDH","recettes voyageurs 2025"],["14,2 Mt","phosphates 2025"],["96 MMDH","programme 2030"],["430 km","LGV Kénitra–Marrakech"],["168","trains commandés"],["≈100 M","voyageurs visés en 2030"],["2035","neutralité carbone"],["90 %","trains électriques à l’énergie verte"],["5,71 g","CO₂ par voyageur-km (2024)"]];
+
+window.claude?.hot?.ready?window.claude.hot.ready(()=>hall()):hall();
+}
+</script>
+
+</body></html>

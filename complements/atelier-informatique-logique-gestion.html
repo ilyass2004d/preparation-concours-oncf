@@ -1,0 +1,547 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atelier de préparation</title>
+<meta name="claude:search" content="Atelier de préparation aux concours de l'éducation : quiz corrigés de culture informatique, bureautique, Internet et sécurité, logique, calcul, administration et audit, et logique en images (suites de figures, matrices, rotations). Questions classées des plus simples aux plus difficiles, navigation libre avant et arrière, examen blanc chronométré et bilan détaillé. Couleurs bleu nuit et orange, grandes lettres.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#e35205;--nv:#0b1f3a;--nv2:#163256;--ink:#14202e;--mute:#5d6b7c;--line:#d6dde6;--bg:#f3f5f8;--ok:#127a3e;--okb:#e6f4ec;--ko:#b3261e;--kob:#fbeaea;--amb:#ffb000}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(23px,3.2vw,32px);line-height:1.12;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+button{font:inherit}
+.btn{min-height:50px;padding:10px 22px;border:0;border-radius:4px;background:var(--or);color:#fff;font-weight:700;cursor:pointer;font-family:Montserrat,Arial,sans-serif;font-size:16px}
+.btn:hover{background:#c84604}
+.btn.g{background:#fff;color:var(--nv);box-shadow:inset 0 0 0 2px var(--nv)}
+.btn.g:hover{background:#eef2f7}
+.btn.t{background:transparent;color:var(--nv);text-decoration:underline;padding:10px 6px}
+.btn[disabled]{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:15px}
+/* En-tête */
+.hall{background:linear-gradient(180deg,var(--nv),var(--nv2));color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:0}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-family:Montserrat,sans-serif;font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;padding:28px 0 30px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:#d5deea;font-size:19px}
+.paper{background:#fff;color:var(--ink);border-radius:6px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-1.2deg);font-size:16px;line-height:1.5}
+.paper .hd{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between}
+.paper .q{font-weight:700;margin-bottom:8px}
+.paper .o{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:5px;padding:5px 10px;margin:5px 0}
+.paper .o b{width:22px;height:22px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;flex:none}
+.paper .o.ok{border-color:var(--ok);background:var(--okb)}.paper .o.ok b{background:var(--ok);color:#fff}
+.paper .o.ko{border-color:var(--ko);background:var(--kob)}.paper .o.ko b{background:var(--ko);color:#fff}
+.paper .nt{margin-top:8px;font-size:14px;color:var(--ok)}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;min-height:50px;padding:10px 16px;border:0;border-radius:6px 6px 0 0;background:rgba(255,255,255,.1);color:#d5deea;cursor:pointer;font-family:Montserrat,sans-serif;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--nv)}
+/* Cartes */
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(11,31,58,.08),0 8px 24px rgba(11,31,58,.06);padding:clamp(18px,3vw,30px);margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.tile{text-align:left;padding:16px 18px;border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink);min-height:44px;display:flex;flex-direction:column;gap:4px}
+.tile:hover{border-color:var(--or)}
+.tile b{font-family:Montserrat,sans-serif;font-size:16px;color:var(--nv)}
+.tile span{font-size:15px;color:var(--mute)}
+.tile i{font-style:normal;font-size:14px;color:var(--ok);font-weight:700}
+.tile.main{border-color:var(--or);background:#fff6f0}
+/* Question */
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{font-family:Montserrat,sans-serif;font-weight:600;color:var(--or);font-size:15px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.stats b{color:var(--ink);font-family:Montserrat,sans-serif}
+.clock{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;background:var(--nv);color:var(--amb);padding:3px 12px;border-radius:4px}
+.clock.low{color:#ff5a4f}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:10px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--or);transition:width .4s}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px}
+.dots button{width:30px;height:30px;border-radius:4px;border:1.5px solid var(--line);background:#fff;font-size:12px;cursor:pointer;padding:0;color:var(--mute)}
+.dots button.a{background:var(--nv);border-color:var(--nv);color:#fff}
+.dots button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.dots button.ko{background:var(--kob);border-color:var(--ko);color:var(--ko)}
+.dots button.cur{outline:2px solid var(--or);outline-offset:1px}
+.qt{font-size:clamp(20px,2.4vw,22px);line-height:1.45;font-weight:600;margin:10px 0 14px;max-width:none}
+.code{font-family:Consolas,"Courier New",monospace;background:var(--bg);border-left:4px solid var(--nv);border-radius:0 6px 6px 0;padding:10px 14px;white-space:pre-wrap;font-size:17px;margin:-4px 0 14px}
+.fig{overflow-x:auto;margin:0 0 16px;padding:10px;background:var(--bg);border-radius:6px}
+.fig svg{display:block;height:auto;margin:0 auto;max-width:100%}
+.opts{display:grid;gap:10px}
+.opts.vis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.vis5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:560px){.opts.vis{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.vis5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 16px;border:1.5px solid var(--line);background:#fff;border-radius:6px;color:var(--ink);cursor:pointer;font-size:18px}
+.opt:hover:not([disabled]){border-color:var(--nv)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-family:Montserrat,sans-serif;font-size:14px}
+.opts.vis .opt,.opts.vis5 .opt{flex-direction:column;padding:10px 8px;gap:6px}
+.opt svg{width:100%;max-width:120px;height:auto}
+.opt.sel{border-color:var(--or);background:#fff6f0}.opt.sel .l{background:var(--or);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:var(--kob)}.opt.ko .l{background:var(--ko);color:#fff}
+.exp{margin-top:14px;padding:14px 16px;border-radius:6px;animation:up .3s ease}
+.exp.ok{background:var(--okb)}.exp.ko{background:var(--kob)}
+.exp b{display:block}.exp.ok b{color:var(--ok)}.exp.ko b{color:var(--ko)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.foot span{display:flex;gap:10px;flex-wrap:wrap}
+/* Bilan */
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:520px){.note{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(50px,9vw,80px);line-height:1;color:var(--or)}
+.big small{font-size:.35em;color:var(--mute)}
+.bars{display:grid;gap:12px;margin:8px 0}
+.brow{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:16px}
+.bar{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--nv);border-radius:7px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.corr{border-top:1px solid var(--line);padding:14px 0}
+.corr .qt{font-size:18px;margin:6px 0}
+.ans{margin:2px 0}.ans.ok{color:var(--ok)}.ans.ko{color:var(--ko)}
+.mini{display:inline-block;vertical-align:middle}.mini svg{width:84px;height:auto}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tip{background:#fff;border-radius:8px;padding:14px 16px;border-top:4px solid var(--or);box-shadow:0 1px 3px rgba(11,31,58,.08)}
+.tip b{display:block;font-family:Montserrat,sans-serif;font-size:15px;color:var(--nv);margin-bottom:4px}
+footer{font-size:15px;color:var(--mute);padding-block:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hall pad"><div class="wrap">
+ <div class="top"><span>Atelier de préparation</span></div>
+ <div class="hero">
+  <div><h1>Informatique, logique et gestion</h1><p>Des quiz corrigés et expliqués pour préparer les concours de l’éducation : culture informatique, bureautique, Internet, raisonnement, calcul, administration et audit.</p></div>
+  <div class="paper" aria-hidden="true"><div class="hd"><span>Bureautique</span><span>Question 12</span></div><div class="q">La formule =SOMME(A1:A4) calcule :</div><div class="o ko"><b>A</b>La somme de A1 et A4 seulement</div><div class="o ok"><b>B</b>La somme des cellules A1, A2, A3 et A4</div><div class="o"><b>C</b>La moyenne de A1 à A4</div><div class="nt">Les deux-points signifient « de … à … ».</div></div>
+ </div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<main class="pad"><div class="wrap" id="app"></div></main>
+<footer class="pad"><div class="wrap">Exercices d’entraînement. Les questions en images changent à chaque séance.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const R=n=>Math.floor(Math.random()*n);
+const pick=a=>a[R(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=a=>((a%360)+360)%360;
+const NV="#0b1f3a",OR="#e35205",GR="#9fb0c6";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("atelier-prep-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("atelier-prep-"+k,JSON.stringify(v))}catch(e){}}};
+
+/* Thème, difficulté (sert seulement à l'ordre), question, [bonne réponse en premier, ...], explication, code */
+const B=[
+
+// ===== Informatique =====
+["Informatique",1,"Lequel de ces éléments est un périphérique d’entrée ?",["Le clavier","L’écran","L’imprimante","Le haut-parleur"],"Un périphérique d’entrée envoie des informations à l’ordinateur : clavier, souris, scanner, micro."],
+["Informatique",1,"Lequel de ces éléments est un périphérique de sortie ?",["L’imprimante","La souris","Le clavier","Le scanner"],"Un périphérique de sortie reçoit les informations de l’ordinateur : écran, imprimante, haut-parleurs."],
+["Informatique",1,"Quel composant exécute les calculs de l’ordinateur ?",["Le processeur (CPU)","La mémoire vive","Le disque dur","L’alimentation"],"Le processeur est le « cerveau » : il exécute les instructions des programmes."],
+["Informatique",1,"Windows est :",["Un système d’exploitation","Un navigateur Internet","Un tableur","Un antivirus"],"Le système d’exploitation gère l’ordinateur et permet de lancer les logiciels. Linux, macOS et Android en sont d’autres."],
+["Informatique",1,"Lequel n’est PAS un système d’exploitation ?",["Excel","Linux","Windows","Android"],"Excel est un tableur, c’est un logiciel d’application."],
+["Informatique",1,"Un octet est composé de :",["8 bits","10 bits","16 bits","2 bits"],"Le bit vaut 0 ou 1. Un octet regroupe 8 bits."],
+["Informatique",1,"Un fichier qui se termine par « .xlsx » est :",["Un classeur Excel","Un document Word","Une présentation PowerPoint","Une image"],".docx = Word, .pptx = PowerPoint, .jpg ou .png = image."],
+["Informatique",1,"Quelle unité de stockage est la plus grande ?",["Le téraoctet (To)","Le gigaoctet (Go)","Le mégaoctet (Mo)","Le kilooctet (Ko)"],"Ordre croissant : Ko < Mo < Go < To. Chaque unité vaut environ 1 000 fois la précédente."],
+["Informatique",2,"La mémoire vive (RAM) perd son contenu :",["Quand on éteint l’ordinateur","Jamais","Chaque heure","Quand on imprime"],"La RAM est une mémoire temporaire. Ce qui doit être gardé est enregistré sur le disque."],
+["Informatique",2,"1 gigaoctet correspond environ à :",["1 000 mégaoctets","100 mégaoctets","1 000 kilooctets","10 mégaoctets"],"1 Go ≈ 1 000 Mo (exactement 1 024 Mo en informatique)."],
+["Informatique",2,"Lequel de ces logiciels de bureautique est libre et gratuit ?",["LibreOffice","Microsoft Office","Adobe Photoshop","Windows"],"LibreOffice est un logiciel libre qui propose un traitement de texte, un tableur et un logiciel de présentation."],
+["Informatique",2,"Un fichier « .zip » est :",["Un fichier compressé","Un programme à installer","Une vidéo","Un document Word"],"La compression réduit la taille et regroupe plusieurs fichiers en un seul."],
+["Informatique",2,"Formater une clé USB, c’est :",["Effacer son contenu et la préparer à recevoir des fichiers","Copier son contenu","La protéger par un mot de passe","Augmenter sa capacité"],"Le formatage efface tout : il faut sauvegarder avant."],
+["Informatique",2,"Un pilote (driver) est :",["Un logiciel qui permet au système de faire fonctionner un matériel","Un câble réseau","Un virus","Une partie du processeur"],"Par exemple, une imprimante a besoin de son pilote pour fonctionner."],
+["Informatique",3,"En binaire, le nombre 1010 vaut en décimal :",["10","8","12","1010"],"1×8 + 0×4 + 1×2 + 0×1 = 10."],
+["Informatique",3,"Comment s’écrit 13 en binaire ?",["1101","1011","1110","1001"],"13 = 8 + 4 + 1 → 1101."],
+["Informatique",3,"Combien de valeurs différentes peut-on coder avec 8 bits ?",["256","255","128","512"],"2⁸ = 256 valeurs (de 0 à 255)."],
+["Informatique",3,"Un algorithme est :",["Une suite finie d’instructions pour résoudre un problème","Un type de virus","Un composant électronique","Un format de fichier"],"Un algorithme décrit étape par étape comment obtenir un résultat."],
+["Informatique",3,"Que vaut x à la fin de cet algorithme ?",["16","8","6","12"],"x part de 2, puis il est doublé 3 fois : 4, 8, 16.","x ← 2\nPour i de 1 à 3 :\n    x ← x × 2"],
+["Informatique",3,"Que valent x et y à la fin ?",["x = 3 et y = 5","x = 5 et y = 3","x = 8 et y = 5","x = 3 et y = 3"],"x = 8, puis y = 8 − 3 = 5, puis x = 8 − 5 = 3. L’algorithme a échangé les deux valeurs.","x ← 5\ny ← 3\nx ← x + y\ny ← x − y\nx ← x − y"],
+["Informatique",3,"Si A = VRAI et B = FAUX, que vaut (A ET B) OU (NON B) ?",["VRAI","FAUX","On ne peut pas savoir","Erreur"],"A ET B = FAUX. NON B = VRAI. FAUX OU VRAI = VRAI."],
+["Informatique",3,"Une boucle « Tant que » répète des instructions :",["Tant qu’une condition reste vraie","Une seule fois","Toujours 10 fois","Jamais"],"Elle s’arrête dès que la condition devient fausse."],
+// ===== Bureautique =====
+["Bureautique",1,"Le raccourci Ctrl + C sert à :",["Copier","Couper","Coller","Annuler"],"Ctrl + X = couper, Ctrl + V = coller, Ctrl + Z = annuler."],
+["Bureautique",1,"Le raccourci Ctrl + V sert à :",["Coller","Copier","Enregistrer","Imprimer"],"On copie avec Ctrl + C, puis on colle avec Ctrl + V."],
+["Bureautique",1,"Le raccourci Ctrl + Z sert à :",["Annuler la dernière action","Fermer le logiciel","Zoomer","Enregistrer"],"Très utile après une erreur. Ctrl + Y rétablit l’action annulée."],
+["Bureautique",1,"Le raccourci Ctrl + P sert à :",["Imprimer","Coller","Ouvrir","Rechercher"],"P comme « print » (imprimer)."],
+["Bureautique",1,"Quel logiciel sert à faire des tableaux de calcul ?",["Excel","Word","PowerPoint","Paint"],"Excel est un tableur. Word sert au texte, PowerPoint aux présentations."],
+["Bureautique",1,"PowerPoint sert surtout à :",["Créer des présentations en diapositives","Calculer des notes","Naviguer sur Internet","Retoucher des photos"],"On l’utilise pour les réunions et les formations."],
+["Bureautique",2,"Dans Excel, une cellule est repérée par :",["La lettre de la colonne et le numéro de la ligne (ex. B3)","Le numéro de la page","La couleur de la cellule","Le nom du fichier"],"B3 = colonne B, ligne 3."],
+["Bureautique",2,"Dans Excel, une formule commence toujours par :",["=","#","@","$"],"Par exemple =A1+A2."],
+["Bureautique",2,"La formule =SOMME(A1:A4) calcule :",["La somme des cellules A1, A2, A3 et A4","La somme de A1 et A4 seulement","La moyenne de A1 à A4","Le nombre de cellules de A1 à A4"],"Les deux-points signifient « de … à … »."],
+["Bureautique",2,"A1 = 10, A2 = 20, A3 = 30. Que donne =MOYENNE(A1:A3) ?",["20","60","30","10"],"(10 + 20 + 30) ÷ 3 = 20."],
+["Bureautique",2,"Le raccourci Ctrl + A sert à :",["Tout sélectionner","Annuler","Ajouter une page","Ouvrir un fichier"],"Pratique pour changer la police de tout un document."],
+["Bureautique",2,"Alt + Tab permet de :",["Passer d’une fenêtre ouverte à une autre","Fermer l’ordinateur","Créer un tableau","Imprimer"],"On garde Alt enfoncé et on appuie sur Tab pour choisir la fenêtre."],
+["Bureautique",2,"Le publipostage dans Word sert à :",["Créer des lettres personnalisées à partir d’une liste (ex. convocations aux parents)","Envoyer un colis par la poste","Corriger l’orthographe","Insérer une image"],"Une seule lettre modèle + une liste de noms = une lettre pour chaque personne."],
+["Bureautique",2,"Dans Word, l’en-tête est :",["La zone en haut de chaque page","Le titre du fichier","La première ligne du texte seulement","Le menu Fichier"],"On y met souvent le nom de l’établissement ou le logo."],
+["Bureautique",3,"Dans une formule Excel, $A$1 est :",["Une référence absolue qui ne change pas quand on recopie la formule","Une cellule en dirhams","Une erreur","Une cellule protégée par mot de passe"],"Le signe $ fige la colonne et la ligne."],
+["Bureautique",3,"B2 contient 9,5. Que donne la formule ci-dessous ?",["Ajourné","Admis","9,5","Une erreur"],"9,5 n’est pas supérieur ou égal à 10, donc la formule renvoie la deuxième valeur.","=SI(B2>=10;\"Admis\";\"Ajourné\")"],
+["Bureautique",3,"=NB.SI(C1:C30;\"Absent\") sert à :",["Compter les cellules qui contiennent « Absent »","Supprimer les absents","Calculer la moyenne des absents","Trier la liste"],"NB.SI compte les cellules qui respectent une condition."],
+["Bureautique",3,"A1 = 4 et B1 = 5. Que donne =A1*B1+2^2 ?",["24","22","36","404"],"Puissance d’abord : 2^2 = 4. Puis 4 × 5 = 20, et 20 + 4 = 24."],
+["Bureautique",3,"Que calcule =MAX(A1:A10)-MIN(A1:A10) ?",["L’écart entre la plus grande et la plus petite valeur","La moyenne","La somme","Le nombre de valeurs"],"C’est l’étendue d’une série de notes."],
+["Bureautique",3,"Quel graphique montre le mieux l’évolution des effectifs d’une école sur 10 ans ?",["Une courbe (graphique en lignes)","Un camembert (secteurs)","Un tableau de texte","Une carte"],"La courbe montre une évolution dans le temps. Le camembert montre une répartition."],
+["Bureautique",3,"Pour classer les élèves de la meilleure à la moins bonne note dans Excel, on utilise :",["Données > Trier, ordre décroissant","Insertion > Image","Fichier > Imprimer","Affichage > Zoom"],"Décroissant = du plus grand au plus petit."],
+// ===== Internet, réseaux et sécurité =====
+["Internet et sécurité",1,"Lequel de ces logiciels est un navigateur Internet ?",["Google Chrome","Microsoft Excel","Adobe Reader","L’Explorateur de fichiers"],"Chrome, Firefox, Edge et Safari sont des navigateurs."],
+["Internet et sécurité",1,"Dans une adresse email, quel symbole sépare le nom et le domaine ?",["@","#","&","%"],"Exemple : nom@domaine.ma. On le lit « arobase »."],
+["Internet et sécurité",1,"Un bon mot de passe est :",["Long, avec des lettres, des chiffres et des symboles","Votre date de naissance","123456","Votre prénom"],"Il faut au moins 12 caractères et ne pas le réutiliser partout."],
+["Internet et sécurité",1,"Une pièce jointe est :",["Un fichier envoyé avec un email","L’objet du message","La signature","L’adresse du destinataire"],"Par exemple un rapport en PDF joint au message."],
+["Internet et sécurité",2,"Pour envoyer une copie d’un email sans que les autres destinataires le voient, on utilise :",["Cci (copie cachée)","Cc","Objet","Répondre à tous"],"Cc = copie visible par tous. Cci = copie invisible."],
+["Internet et sécurité",2,"L’hameçonnage (phishing) est :",["Un faux message qui cherche à voler vos codes ou vos données","Un logiciel de pêche","Une panne de réseau","Un type de câble"],"Ne cliquez pas sur un lien inattendu qui demande un mot de passe."],
+["Internet et sécurité",2,"« https » au début d’une adresse signifie que :",["La connexion est chiffrée (sécurisée)","Le site est gratuit","Le site est marocain","La page est en arabe"],"Le « s » signifie « sécurisé »."],
+["Internet et sécurité",2,"Le « cloud » désigne :",["Le stockage et les services sur des serveurs accessibles par Internet","La météo sur Internet","Un virus","Une imprimante sans fil"],"Exemples : Google Drive, OneDrive."],
+["Internet et sécurité",2,"Le Wi-Fi est :",["Une connexion réseau sans fil","Un logiciel de bureautique","Un câble USB","Un type d’écran"],"Il relie les appareils au réseau par ondes radio."],
+["Internet et sécurité",2,"Un antivirus sert à :",["Détecter et supprimer les logiciels malveillants","Accélérer Internet","Imprimer en couleur","Créer des mots de passe"],"Il faut le mettre à jour régulièrement."],
+["Internet et sécurité",3,"Une adresse IP sert à :",["Identifier un appareil sur un réseau","Envoyer des emails","Protéger un fichier Word","Mesurer la vitesse du processeur"],"Chaque appareil connecté a une adresse IP."],
+["Internet et sécurité",3,"Le réseau informatique d’une école, limité à ses bâtiments, est un :",["LAN (réseau local)","WAN (réseau étendu)","Internet mondial","Satellite"],"LAN = Local Area Network. Internet est le plus grand WAN."],
+["Internet et sécurité",3,"Un pare-feu (firewall) sert à :",["Filtrer les connexions qui entrent et sortent du réseau","Refroidir le processeur","Sauvegarder les fichiers","Accélérer l’imprimante"],"Il bloque les connexions non autorisées."],
+["Internet et sécurité",3,"La double authentification consiste à :",["Se connecter avec deux éléments : un mot de passe et un code reçu","Avoir deux comptes","Taper deux fois son mot de passe","Utiliser deux ordinateurs"],"Même si le mot de passe est volé, le code bloque l’accès."],
+["Internet et sécurité",3,"La règle de sauvegarde « 3-2-1 » signifie :",["3 copies, sur 2 supports différents, dont 1 hors du site","3 fichiers, 2 dossiers, 1 disque","3 sauvegardes par jour","3 mots de passe, 2 comptes, 1 clé"],"Ainsi, une panne ou un incendie ne fait pas tout perdre."],
+["Internet et sécurité",3,"Au Maroc, la protection des données personnelles est encadrée par la loi :",["09-08","51-17","31-08","05-20"],"Loi 09-08, contrôlée par la CNDP. La loi 05-20 porte sur la cybersécurité."],
+["Internet et sécurité",3,"L’organisme marocain chargé de contrôler la protection des données personnelles est :",["La CNDP","L’ANRT","Le HCP","La CNSS"],"Commission nationale de contrôle de la protection des données à caractère personnel."],
+["Internet et sécurité",2,"Au Maroc, le système d’information qui gère les élèves, les notes et les emplois du temps des établissements publics s’appelle :",["MASSAR","GENIE","TelmidTICE","ESCA"],"MASSAR est utilisé par les directeurs et les enseignants pour la gestion scolaire."],
+["Internet et sécurité",3,"Le programme GENIE du ministère de l’Éducation vise :",["La généralisation des technologies de l’information dans l’enseignement","La gestion des salaires","La construction d’écoles","Les examens du baccalauréat"],"Il a équipé les établissements en salles multimédias et formé les enseignants."],
+// ===== Logique =====
+["Logique",1,"Complétez la suite : 2, 4, 6, 8, ?",["10","12","9","16"],"On ajoute 2 à chaque fois."],
+["Logique",1,"Complétez la suite : 3, 6, 12, 24, ?",["48","36","30","27"],"On multiplie par 2 à chaque fois."],
+["Logique",1,"Complétez la suite : A, C, E, G, ?",["I","H","J","K"],"On saute une lettre à chaque fois."],
+["Logique",1,"Trouvez l’intrus :",["Pomme","Chat","Chien","Vache"],"Les autres sont des animaux."],
+["Logique",1,"Aujourd’hui c’est mardi. Quel jour serons-nous dans 3 jours ?",["Vendredi","Jeudi","Samedi","Mercredi"],"Mercredi, jeudi, vendredi."],
+["Logique",1,"Ali est plus grand que Saïd. Saïd est plus grand que Omar. Qui est le plus petit ?",["Omar","Saïd","Ali","On ne peut pas savoir"],"Ali > Saïd > Omar."],
+["Logique",2,"Complétez la suite : 1, 4, 9, 16, 25, ?",["36","30","35","49"],"Ce sont les carrés : 1², 2², 3², 4², 5², puis 6² = 36."],
+["Logique",2,"Complétez la suite : 1, 1, 2, 3, 5, 8, ?",["13","11","12","16"],"Chaque nombre est la somme des deux précédents."],
+["Logique",2,"Complétez la suite : Z, X, V, T, ?",["R","S","Q","U"],"On recule de deux lettres à chaque fois."],
+["Logique",2,"Complétez la suite : 81, 27, 9, 3, ?",["1","0","2","6"],"On divise par 3."],
+["Logique",2,"Tous les directeurs sont des enseignants. Certains enseignants sont inspecteurs. Que peut-on conclure ?",["On ne peut pas conclure qu’un directeur est inspecteur","Tous les directeurs sont inspecteurs","Certains directeurs sont inspecteurs","Aucun directeur n’est inspecteur"],"Les enseignants inspecteurs ne sont peut-être pas des directeurs."],
+["Logique",2,"Le mot ECOLE est codé FDPMF. Comment est codé le mot CLASSE ?",["DMBTTF","DKBTTF","BMBTTF","DMBSSF"],"Chaque lettre est remplacée par la suivante dans l’alphabet."],
+["Logique",2,"Livre est à lire ce que crayon est à :",["Écrire","Papier","Gomme","Cahier"],"Objet → action qu’il permet."],
+["Logique",3,"Complétez la suite : 2, 6, 12, 20, 30, ?",["42","40","36","44"],"Les écarts augmentent de 2 : +4, +6, +8, +10, puis +12."],
+["Logique",3,"Complétez la suite : 1, 2, 6, 24, 120, ?",["720","240","600","144"],"On multiplie par 2, 3, 4, 5, puis 6 : 120 × 6 = 720."],
+["Logique",3,"Complétez la suite : AZ, BY, CX, ?",["DW","DV","EW","CW"],"La première lettre avance, la deuxième recule."],
+["Logique",3,"Certains A sont B. Aucun B n’est C. Que peut-on conclure ?",["Certains A ne sont pas C","Aucun A n’est C","Tous les A sont C","Certains C sont A"],"Les A qui sont B ne peuvent pas être C."],
+["Logique",3,"Le 1er octobre est un lundi. Quel jour sera le 31 octobre ?",["Mercredi","Mardi","Lundi","Jeudi"],"30 jours plus tard = 4 semaines + 2 jours. Lundi + 2 = mercredi."],
+["Logique",3,"Quel est l’angle entre les deux aiguilles d’une horloge à 3 h 30 ?",["75°","90°","60°","105°"],"La grande aiguille est sur 6 (180°). La petite est à mi-chemin entre 3 et 4 (105°). 180 − 105 = 75°."],
+// ===== Calcul =====
+["Calcul",1,"Un livre coûte 120 DH. Avec une réduction de 25 %, il coûte :",["90 DH","95 DH","100 DH","30 DH"],"25 % de 120 = 30. 120 − 30 = 90 DH."],
+["Calcul",1,"Une classe a 32 élèves, dont 18 filles. Combien de garçons ?",["14","16","12","18"],"32 − 18 = 14."],
+["Calcul",1,"Une réunion commence à 9 h 45 et dure 1 h 30. Elle finit à :",["11 h 15","10 h 75","11 h 45","10 h 15"],"9 h 45 + 1 h = 10 h 45, + 30 min = 11 h 15."],
+["Calcul",2,"5 enseignants corrigent 200 copies en 4 heures. Combien de copies corrigent 8 enseignants en 3 heures ?",["240","320","300","160"],"Un enseignant corrige 10 copies par heure. 8 × 3 × 10 = 240."],
+["Calcul",2,"Une école de 400 élèves compte 22 redoublants. Le taux de redoublement est de :",["5,5 %","22 %","4 %","18 %"],"22 ÷ 400 = 0,055 = 5,5 %."],
+["Calcul",2,"Le père a 30 ans de plus que son fils. La somme de leurs âges est 50. Quel âge a le fils ?",["10 ans","20 ans","15 ans","25 ans"],"Fils = x, père = x + 30. 2x + 30 = 50, donc x = 10."],
+["Calcul",2,"3 stylos et 2 cahiers coûtent 26 DH. 1 stylo et 2 cahiers coûtent 18 DH. Prix d’un stylo ?",["4 DH","8 DH","6 DH","5 DH"],"La différence (2 stylos) vaut 8 DH, donc 1 stylo = 4 DH."],
+["Calcul",2,"Un bus part toutes les 15 minutes de 7 h 00 à 9 h 00 (inclus). Combien de départs ?",["9","8","10","12"],"7 h 00, 7 h 15… 9 h 00 : 8 intervalles, donc 9 départs."],
+["Calcul",3,"Dans une classe, 60 % sont des filles. 25 % des filles et 50 % des garçons font du sport. Quel pourcentage de la classe fait du sport ?",["35 %","37,5 %","75 %","30 %"],"0,60 × 0,25 = 15 % ; 0,40 × 0,50 = 20 % ; total 35 %."],
+["Calcul",3,"Sur 120 élèves, 70 font de l’anglais, 50 de l’espagnol et 20 les deux. Combien ne font aucune des deux langues ?",["20","0","40","10"],"Au moins une langue : 70 + 50 − 20 = 100. Donc 120 − 100 = 20."],
+["Calcul",3,"Quel est le plus petit nombre divisible par 2, 3, 4, 5 et 6 ?",["60","120","30","90"],"C’est le plus petit multiple commun : 60."],
+["Calcul",3,"Le budget d’une école passe de 80 000 DH à 92 000 DH. L’augmentation est de :",["15 %","12 %","20 %","1,2 %"],"12 000 ÷ 80 000 = 0,15 = 15 %."],
+["Calcul",3,"Un prix augmente de 10 %, puis baisse de 10 %. Par rapport au prix de départ, il est :",["Plus bas de 1 %","Égal","Plus haut de 1 %","Plus bas de 10 %"],"100 × 1,1 × 0,9 = 99."],
+// ===== Administration et audit =====
+["Administration et audit",1,"Le sigle SWOT désigne l’analyse :",["Des forces, faiblesses, opportunités et menaces","Des salaires et des primes","Du temps de travail","Des résultats aux examens"],"Outil utilisé pour préparer un projet d’établissement."],
+["Administration et audit",1,"Un diagramme de Gantt sert à :",["Planifier les tâches d’un projet dans le temps","Calculer des moyennes","Dessiner un organigramme","Classer les élèves"],"Chaque tâche est une barre placée sur un calendrier."],
+["Administration et audit",2,"La roue de Deming (PDCA) signifie :",["Planifier – Faire – Vérifier – Agir","Prévoir – Décider – Contrôler – Archiver","Payer – Dépenser – Compter – Analyser","Présenter – Discuter – Conclure – Afficher"],"C’est un cycle d’amélioration continue."],
+["Administration et audit",2,"Un objectif SMART est :",["Spécifique, Mesurable, Atteignable, Réaliste et défini dans le Temps","Simple, Moderne, Agréable, Rapide, Technique","Sûr, Massif, Actif, Rentable, Total","Social, Moral, Administratif, Réglementaire, Territorial"],"Exemple : réduire le taux d’abandon de 8 % à 5 % d’ici juin."],
+["Administration et audit",2,"Le but principal d’un audit interne est :",["Vérifier que l’organisation maîtrise ses risques et proposer des améliorations","Sanctionner les agents","Remplacer le directeur","Faire de la publicité"],"L’audit donne une assurance et des recommandations."],
+["Administration et audit",2,"La qualité la plus importante d’un auditeur est :",["L’indépendance et l’objectivité","La rapidité","La sévérité","La popularité"],"Il doit juger sur des faits, sans conflit d’intérêts."],
+["Administration et audit",2,"La loi-cadre relative au système d’éducation, de formation et de recherche scientifique est la loi :",["51-17","09-08","05-20","31-08"],"Loi-cadre 51-17, adoptée en 2019."],
+["Administration et audit",2,"La Vision stratégique de la réforme de l’école marocaine couvre la période :",["2015–2030","2000–2010","2009–2012","2022–2026"],"2009–2012 = Programme d’urgence. 2022–2026 = Feuille de route."],
+["Administration et audit",2,"Un tableau de bord de pilotage contient surtout :",["Des indicateurs clés suivis régulièrement","Les noms de tous les élèves","Les menus de la cantine","Le règlement intérieur"],"Exemples : taux de réussite, absences, abandon."],
+["Administration et audit",3,"L’efficience mesure :",["Les résultats obtenus par rapport aux moyens utilisés","Les résultats par rapport aux objectifs","Le nombre d’employés","La vitesse de travail"],"Efficacité = objectifs atteints. Efficience = objectifs atteints avec le moins de moyens."],
+["Administration et audit",3,"Une cartographie des risques sert à :",["Identifier et classer les risques selon leur probabilité et leur gravité","Dessiner le plan de l’école","Localiser les élèves","Calculer les salaires"],"Elle aide à choisir où agir en priorité."],
+["Administration et audit",3,"Une bonne recommandation d’audit doit être :",["Précise, réalisable et suivie dans le temps","Longue et générale","Secrète","Toujours une sanction"],"On fixe un responsable et une date pour chaque recommandation."],
+["Administration et audit",3,"Le Programme d’urgence de l’éducation au Maroc couvrait la période :",["2009–2012","2015–2030","2000–2009","2022–2026"],"Il a précédé la Vision stratégique 2015–2030."],
+["Administration et audit",3,"La Charte nationale d’éducation et de formation a été adoptée en :",["1999","2009","2015","1985"],"Elle a lancé la « décennie de l’éducation » 2000–2009."],
+["Administration et audit",3,"Dans un établissement public marocain, l’instance qui étudie et approuve le programme d’action annuel est :",["Le conseil de gestion","Le conseil de classe","L’association des parents","Le conseil disciplinaire"],"Le conseil de gestion réunit la direction, des enseignants, des représentants des parents et de la commune."],
+["Administration et audit",3,"La différence entre contrôle interne et audit interne est que :",["Le contrôle interne est fait au quotidien ; l’audit l’évalue de façon périodique et indépendante","Ce sont deux noms pour la même chose","L’audit est fait par les élèves","Le contrôle interne remplace l’audit"],"L’audit vérifie si le contrôle interne fonctionne bien."],
+// ===== Nouvelles questions =====
+["Informatique",1,"Où sont gardés les fichiers quand l’ordinateur est éteint ?",["Sur le disque dur ou le SSD","Dans la mémoire vive","Dans le processeur","Dans l’écran"],"Le disque (ou SSD) garde les données sans courant. La mémoire vive se vide."],
+["Informatique",1,"La corbeille de Windows contient :",["Les fichiers supprimés qu’on peut encore restaurer","Les fichiers téléchargés","Les virus","Les programmes installés"],"Tant que la corbeille n’est pas vidée, on peut récupérer un fichier supprimé."],
+["Informatique",1,"Un raccourci sur le bureau est :",["Un lien vers un fichier ou un programme","Une copie complète du fichier","Un virus","Un dossier vide"],"Supprimer le raccourci ne supprime pas le fichier."],
+["Informatique",1,"Lequel est un langage de programmation ?",["Python","Word","Windows","Chrome"],"Word est un traitement de texte, Windows un système, Chrome un navigateur."],
+["Informatique",2,"Un SSD est plus rapide qu’un disque dur classique parce que :",["Il n’a pas de pièces mécaniques qui tournent","Il est plus grand","Il lit des CD","Il est relié à Internet"],"Le SSD utilise de la mémoire flash, sans plateau ni bras de lecture."],
+["Informatique",2,"La résolution d’un écran (ex. 1920 × 1080) s’exprime en :",["Pixels","Octets","Watts","Mètres"],"C’est le nombre de points affichés en largeur et en hauteur."],
+["Informatique",2,"Les mises à jour du système servent surtout à :",["Corriger des failles de sécurité et des erreurs","Changer le fond d’écran","Supprimer les fichiers","Ralentir l’ordinateur"],"Il faut les installer régulièrement."],
+["Informatique",2,"Un logiciel « open source » est un logiciel :",["Dont le code est public et peut être modifié","Toujours payant","Qui ne marche que sur Internet","Réservé aux écoles"],"Exemples : LibreOffice, Firefox, Linux."],
+["Informatique",3,"Avec 1 Mo = 1 024 Ko, combien de kilooctets font 2 Mo ?",["2 048","2 000","1 024","20 480"],"2 × 1 024 = 2 048."],
+["Informatique",3,"En hexadécimal (base 16), la lettre F vaut :",["15","16","6","10"],"Les chiffres vont de 0 à 9 puis A = 10 … F = 15."],
+["Informatique",3,"Que vaut c à la fin ?",["6","15","9","4"],"On n’ajoute que les nombres pairs : 2 + 4 = 6.","c ← 0\nPour i de 1 à 5 :\n    Si i est pair alors c ← c + i"],
+["Informatique",3,"Que vaut s à la fin ?",["10","4","9","15"],"s = 1 + 2 + 3 + 4 = 10. La boucle s’arrête quand i vaut 5.","s ← 0\ni ← 1\nTant que i ≤ 4 :\n    s ← s + i\n    i ← i + 1"],
+["Informatique",3,"Une liste de 10 éléments est numérotée à partir de 0. Le numéro du dernier élément est :",["9","10","1","11"],"Numéros de 0 à 9."],
+["Bureautique",1,"Pour garder une copie d’un document sous un autre nom, on utilise :",["Fichier > Enregistrer sous","Ctrl + Z","Insertion > Tableau","Affichage > Zoom"],"« Enregistrer » écrase le fichier ; « Enregistrer sous » crée un nouveau fichier."],
+["Bureautique",1,"Le raccourci Ctrl + X sert à :",["Couper","Copier","Fermer","Imprimer"],"Le texte coupé disparaît et peut être collé ailleurs avec Ctrl + V."],
+["Bureautique",1,"La touche Échap (Esc) sert souvent à :",["Annuler ou fermer l’action en cours","Éteindre l’ordinateur","Enregistrer","Effacer tout le document"],"Par exemple pour quitter le plein écran ou fermer un menu."],
+["Bureautique",2,"Dans Word, l’interligne règle :",["L’espace entre les lignes","La taille des lettres","La couleur du texte","Le nombre de pages"],"Interligne 1,5 : plus lisible pour un rapport."],
+["Bureautique",2,"Pour transformer un document Word en PDF, on utilise :",["Fichier > Enregistrer sous (ou Exporter) au format PDF","Insertion > Image","Ctrl + P puis Annuler","Révision > Orthographe"],"Le PDF garde la mise en page sur tous les ordinateurs."],
+["Bureautique",2,"Dans PowerPoint, la touche F5 :",["Lance le diaporama depuis le début","Supprime la diapositive","Enregistre","Ajoute une image"],"Maj + F5 lance le diaporama à partir de la diapositive en cours."],
+["Bureautique",2,"Dans Excel, pour garder la ligne des titres visible en descendant dans la liste, on utilise :",["Affichage > Figer les volets","Insertion > Image","Données > Trier","Fichier > Imprimer"],"Très utile pour une longue liste d’élèves."],
+["Bureautique",2,"Dans Excel, le symbole & (ou la fonction CONCATENER) sert à :",["Assembler des textes","Multiplier","Trier","Faire une moyenne"],"Exemple : =A2&\" \"&B2 réunit le nom et le prénom."],
+["Bureautique",3,"=NB(A1:A20) compte :",["Les cellules qui contiennent des nombres","Toutes les cellules","Les cellules vides","Les cellules de texte"],"Pour compter toutes les cellules non vides, on utilise NBVAL."],
+["Bureautique",3,"Quelle fonction compte les cellules non vides, même avec du texte ?",["NBVAL","NB","SOMME","MOYENNE"],"NB ne compte que les nombres."],
+["Bureautique",3,"Que donne =ARRONDI(12,456;1) ?",["12,5","12,4","12,46","13"],"On garde un chiffre après la virgule : 12,456 s’arrondit à 12,5."],
+["Bureautique",3,"A1 = 15. Que donne cette formule ?",["Oui","Non","15","Une erreur"],"15 est entre 10 et 20 : les deux conditions sont vraies.","=SI(ET(A1>=10;A1<=20);\"Oui\";\"Non\")"],
+["Bureautique",3,"Une liste déroulante dans une cellule Excel se crée avec :",["Données > Validation des données","Insertion > Graphique","Accueil > Gras","Affichage > Zoom"],"On choisit « Liste » et on écrit les choix possibles."],
+["Bureautique",3,"Un tableau croisé dynamique sert à :",["Résumer une grande liste (ex. effectifs par niveau et par sexe)","Dessiner un tableau à la main","Corriger l’orthographe","Envoyer un email"],"Il regroupe et compte les données en quelques clics."],
+["Internet et sécurité",1,"Lequel est un moteur de recherche ?",["Google","Gmail","Word","Excel"],"Gmail est une messagerie. Google (ou Bing) cherche des pages sur Internet."],
+["Internet et sécurité",1,"Le spam est :",["Un courrier électronique indésirable","Un virus de l’écran","Un mot de passe","Une imprimante"],"Il ne faut pas ouvrir ses liens ni ses pièces jointes."],
+["Internet et sécurité",1,"Quel outil sert aux réunions en vidéo ?",["Microsoft Teams ou Zoom","Excel","Paint","WinRAR"],"Ils permettent la vidéo, le partage d’écran et le chat."],
+["Internet et sécurité",1,"« .ma » à la fin d’une adresse de site désigne :",["Le Maroc","Un site de mathématiques","Un site payant","Un site en anglais"],"Comme .fr pour la France."],
+["Internet et sécurité",2,"Un email de votre « banque » demande votre mot de passe. Que faire ?",["Ne pas répondre, ne pas cliquer, et contacter la banque par ses moyens habituels","Répondre vite","Cliquer sur le lien","Le transférer à tous ses collègues"],"Une banque ne demande jamais un mot de passe par email."],
+["Internet et sécurité",2,"Un rançongiciel (ransomware) :",["Bloque ou chiffre les fichiers et demande de l’argent","Accélère l’ordinateur","Nettoie le disque","Protège les emails"],"La meilleure protection : sauvegardes et mises à jour."],
+["Internet et sécurité",2,"Les notes et adresses des élèves peuvent être partagées :",["Seulement avec les personnes autorisées et pour un but précis","Sur les réseaux sociaux","Avec tout le monde","Avec des entreprises"],"Ce sont des données personnelles protégées."],
+["Internet et sécurité",3,"Un VPN sert à :",["Créer une connexion chiffrée vers un réseau à travers Internet","Imprimer à distance","Augmenter la mémoire","Écrire des emails"],"Il protège les échanges sur un réseau public."],
+["Internet et sécurité",3,"Le DNS sert à :",["Traduire le nom d’un site (ex. exemple.ma) en adresse IP","Envoyer des SMS","Bloquer les virus","Compresser les fichiers"],"C’est l’« annuaire » d’Internet."],
+["Internet et sécurité",3,"Une connexion de 80 Mbit/s télécharge au maximum environ :",["10 Mo par seconde","80 Mo par seconde","640 Mo par seconde","8 Mo par seconde"],"1 octet = 8 bits, donc 80 ÷ 8 = 10 Mo/s."],
+["Internet et sécurité",3,"La bande passante d’une connexion mesure :",["La quantité de données transférée par seconde","La distance du serveur","Le nombre d’emails","La taille de l’écran"],"Elle s’exprime en Mbit/s."],
+["Logique",1,"Complétez : 7, 14, 21, 28, ?",["35","32","36","42"],"On ajoute 7."],
+["Logique",1,"Complétez : 100, 90, 80, 70, ?",["60","65","50","75"],"On retire 10."],
+["Logique",1,"Trouvez l’intrus :",["Cartable","Stylo","Crayon","Feutre"],"Les autres servent à écrire."],
+["Logique",1,"Quel mois vient 3 mois après novembre ?",["Février","Janvier","Mars","Décembre"],"Décembre, janvier, février."],
+["Logique",1,"Enseignant est à école ce que médecin est à :",["Hôpital","Malade","Médicament","Blouse"],"Personne → lieu de travail."],
+["Logique",2,"Complétez : 0, 1, 3, 6, 10, ?",["15","14","16","13"],"On ajoute 1, 2, 3, 4, puis 5."],
+["Logique",2,"Complétez : 2, 5, 11, 23, ?",["47","46","35","45"],"On multiplie par 2 et on ajoute 1."],
+["Logique",2,"Complétez : 1, 3, 7, 15, ?",["31","30","23","29"],"On multiplie par 2 et on ajoute 1."],
+["Logique",2,"Complétez : B2, D4, F6, ?",["H8","G7","H7","G8"],"Les lettres sautent une lettre, les nombres augmentent de 2."],
+["Logique",2,"Si hier était jeudi, quel jour serons-nous après-demain ?",["Dimanche","Samedi","Lundi","Vendredi"],"Aujourd’hui = vendredi. Après-demain = dimanche."],
+["Logique",2,"Tous les élèves de 6e ont un cahier rouge. Sara a un cahier bleu (et pas de rouge). Donc :",["Sara n’est pas en 6e","Sara est en 6e","Sara a perdu son cahier","On ne peut rien dire"],"Si elle était en 6e, elle aurait un cahier rouge."],
+["Logique",2,"Directeur est à établissement ce que capitaine est à :",["Navire","Mer","Port","Poisson"],"Celui qui dirige → ce qu’il dirige."],
+["Logique",3,"Cinq élèves sont en rang. Amine est devant Badr. Chakib est derrière Badr. Driss est devant Amine. Emma est derrière Chakib. Qui est au milieu ?",["Badr","Amine","Chakib","Driss"],"Ordre : Driss, Amine, Badr, Chakib, Emma."],
+["Logique",3,"Je suis un nombre à deux chiffres. La somme de mes chiffres est 9 et mon chiffre des dizaines est le double de celui des unités. Qui suis-je ?",["63","36","81","54"],"6 + 3 = 9 et 6 = 2 × 3."],
+["Logique",3,"6 équipes jouent un tournoi. Chaque équipe joue une seule fois contre chacune des autres. Combien de matchs ?",["15","30","12","36"],"6 × 5 ÷ 2 = 15."],
+["Logique",3,"Complétez : 1, 8, 27, 64, ?",["125","100","81","128"],"Ce sont les cubes : 1³, 2³, 3³, 4³, puis 5³ = 125."],
+["Calcul",1,"Combien font 25 % de 80 ?",["20","25","40","16"],"25 % = un quart. 80 ÷ 4 = 20."],
+["Calcul",1,"Une salle a 6 rangées de 8 tables. Combien de tables ?",["48","42","56","14"],"6 × 8 = 48."],
+["Calcul",1,"1 200 cahiers sont partagés également entre 8 classes. Combien par classe ?",["150","120","160","180"],"1 200 ÷ 8 = 150."],
+["Calcul",1,"Un candidat a 11, 14 et 8 à trois épreuves de même coefficient. Sa moyenne est :",["11","12","10","33"],"(11 + 14 + 8) ÷ 3 = 33 ÷ 3 = 11."],
+["Calcul",2,"Un trajet de 150 km à 60 km/h dure :",["2 h 30","2 h 15","3 h","2 h"],"150 ÷ 60 = 2,5 h = 2 h 30."],
+["Calcul",2,"180 candidats sont admis sur 240. Le taux de réussite est de :",["75 %","70 %","80 %","60 %"],"180 ÷ 240 = 0,75."],
+["Calcul",2,"Sur un plan à l’échelle 1/500, 4 cm représentent :",["20 m","2 m","200 m","50 m"],"4 × 500 = 2 000 cm = 20 m."],
+["Calcul",2,"Un terrain rectangulaire mesure 40 m sur 25 m. Son périmètre est :",["130 m","1 000 m","65 m","100 m"],"2 × (40 + 25) = 130 m. (1 000 m² est l’aire.)"],
+["Calcul",2,"Le nombre d’élèves passe de 500 à 450. La baisse est de :",["10 %","50 %","5 %","11 %"],"50 ÷ 500 = 0,10."],
+["Calcul",3,"Une note de 12 a le coefficient 2 et une note de 15 le coefficient 1. La moyenne est :",["13","13,5","14","12,5"],"(12 × 2 + 15) ÷ 3 = 39 ÷ 3 = 13."],
+["Calcul",3,"4 photocopieuses font 1 200 copies en 30 minutes. Combien de temps faut-il à 2 photocopieuses pour 1 800 copies ?",["1 h 30","45 min","1 h","2 h"],"Une machine fait 10 copies par minute. Deux machines : 20 par minute. 1 800 ÷ 20 = 90 min."],
+["Calcul",3,"Un budget est réparti ainsi : 30 % fournitures, 45 % entretien, et 12 500 DH pour les activités. Quel est le budget total ?",["50 000 DH","41 667 DH","37 500 DH","62 500 DH"],"Les activités représentent 25 %. 12 500 ÷ 0,25 = 50 000 DH."],
+["Administration et audit",1,"Un organigramme représente :",["La structure et les liens hiérarchiques d’une organisation","Le budget annuel","L’emploi du temps","La liste des élèves"],"Qui dépend de qui, et quels sont les services."],
+["Administration et audit",1,"Un procès-verbal (PV) de réunion :",["Rapporte officiellement ce qui a été dit et décidé","Est une invitation","Est une sanction","Est un emploi du temps"],"Il est daté, signé et archivé."],
+["Administration et audit",1,"Une note de service est :",["Un document interne qui transmet une instruction ou une information au personnel","Une lettre aux parents","Une note d’examen","Un rapport d’inspection"],"Elle est datée, numérotée et signée par le responsable."],
+["Administration et audit",1,"Que signifie AREF ?",["Académie régionale d’éducation et de formation","Agence régionale des examens et des formations","Association régionale des enseignants et formateurs","Administration régionale de l’éducation fondamentale"],"Les AREF gèrent l’éducation au niveau de chaque région."],
+["Administration et audit",1,"L’approche participative dans un établissement consiste à :",["Associer les enseignants, les parents et les partenaires aux décisions","Laisser le directeur décider seul","Supprimer les réunions","Confier toute la gestion aux parents"],"Elle renforce l’adhésion au projet d’établissement."],
+["Administration et audit",2,"Un bon indicateur de performance doit être :",["Mesurable et lié à un objectif","Long à calculer","Secret","Le même pour toutes les écoles du monde"],"Exemple : taux d’absentéisme mensuel."],
+["Administration et audit",2,"Quand un directeur délègue une tâche, il :",["Garde la responsabilité de suivre et contrôler le résultat","N’a plus aucune responsabilité","Doit faire la tâche lui-même","Doit demander l’accord des parents"],"Déléguer, ce n’est pas abandonner."],
+["Administration et audit",2,"La méthode QQOQCP sert à :",["Analyser une situation avec les questions Qui, Quoi, Où, Quand, Comment, Pourquoi","Calculer un budget","Planifier les vacances","Noter les élèves"],"Elle aide à décrire un problème de façon complète."],
+["Administration et audit",2,"Le benchmarking consiste à :",["Comparer ses pratiques et résultats à ceux d’autres organisations pour s’améliorer","Acheter du mobilier","Contrôler les présences","Faire un sondage politique"],"On apprend des bonnes pratiques des autres."],
+["Administration et audit",2,"Un audit de conformité vérifie :",["Le respect des lois, règlements et procédures","La beauté des locaux","Le nombre d’élèves","La popularité du directeur"],"L’audit de performance, lui, regarde les résultats."],
+["Administration et audit",2,"Au Maroc, la juridiction qui contrôle les finances publiques est :",["La Cour des comptes","La Cour de cassation","Le Parlement","Le ministère de l’Intérieur"],"Elle publie des rapports sur la gestion des organismes publics."],
+["Administration et audit",3,"Le diagramme d’Ishikawa (en arêtes de poisson) sert à :",["Rechercher les causes d’un problème","Planifier un projet dans le temps","Présenter un budget","Classer des élèves"],"Les causes sont rangées par familles (méthode des 5M)."],
+["Administration et audit",3,"Le principe de séparation des tâches signifie :",["Une même personne ne doit pas autoriser, exécuter et contrôler une même opération","Chaque employé travaille dans un bureau séparé","Les tâches sont faites à des heures différentes","Le directeur fait tout"],"C’est une règle de base du contrôle interne pour éviter les erreurs et les fraudes."],
+["Administration et audit",3,"Une piste d’audit est :",["L’ensemble des documents qui permettent de retracer une opération du début à la fin","Un parcours sportif","Un logiciel de comptabilité","La liste des auditeurs"],"Sans piste d’audit, on ne peut pas vérifier une dépense."],
+["Administration et audit",3,"En audit, l’échantillonnage consiste à :",["Examiner une partie représentative des dossiers au lieu de tous","Vérifier tous les dossiers sans exception","Choisir les dossiers les plus faciles","Demander l’avis des élèves"],"Il permet de conclure sur l’ensemble en gagnant du temps."],
+["Administration et audit",3,"Le Conseil supérieur de l’éducation, de la formation et de la recherche scientifique (CSEFRS) est :",["Une instance consultative qui donne des avis et évalue le système éducatif","Le ministère de l’Éducation","Un syndicat d’enseignants","Une université"],"Il a notamment élaboré la Vision stratégique 2015–2030."],
+["Administration et audit",3,"Les Académies régionales (AREF) ont été créées par la loi :",["07-00","51-17","09-08","01-00"],"Loi 07-00 de l’année 2000. La loi 01-00 concerne l’enseignement supérieur."]
+];
+const TH=[["Informatique","Matériel, systèmes, binaire, algorithmes"],["Bureautique","Raccourcis, Word, Excel, PowerPoint"],["Internet et sécurité","Email, réseaux, sécurité, données"],["Logique","Suites, analogies, déductions"],["Calcul","Pourcentages, proportions, moyennes"],["Administration et audit","Gestion, pilotage, contrôle, textes"],["Logique en images","Figures, matrices, rotations"]];
+
+/* ================= GÉNÉRATEURS DE QUESTIONS EN IMAGES ================= */
+const box=(inner,w=100,h=100)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect x="2" y="2" width="${w-4}" height="${h-4}" rx="6" fill="#fff" stroke="#c9d2de" stroke-width="2"/>${inner}</svg>`;
+const qm=(w=100,h=100)=>box(`<text x="${w/2}" y="${h/2+14}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="40" fill="${OR}">?</text>`,w,h);
+const row=(tiles,w=100,h=100,gap=12)=>{const W=tiles.length*w+(tiles.length-1)*gap;return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${tiles.map((t,i)=>`<g transform="translate(${i*(w+gap)} 0)">${t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`).join('')}</svg>`};
+function mk(c,d,n=4){const seen=new Set([c[0]]),out=[];for(const x of d){if(!seen.has(x[0])){seen.add(x[0]);out.push(x)}if(out.length===n-1)break}if(out.length<n-1)return null;const all=shuf([c,...out]);return{o:all.map(x=>x[1]),a:all.indexOf(c)}}
+
+// Figure asymétrique
+const GL=`<path d="M32 22H46V62H70V76H32Z" fill="${NV}"/><circle cx="64" cy="34" r="7" fill="${OR}"/><path d="M50 22h12l-12 12z" fill="${GR}"/>`;
+const gl=(m,a)=>box(`<g transform="rotate(${N(a)} 50 50)${m?" translate(100 0) scale(-1 1)":""}">${GL}</g>`);
+const K=(m,a)=>m+":"+N(a);
+const G=(m,a)=>[K(m,a),gl(m,a)];
+
+const GEN={
+ rot(){const k=pick([45,90,-45,-90]),s=R(8)*45,m=R(2),c=s+4*k;
+  const r=mk(G(m,c),shuf([G(1-m,c),G(m,s+3*k),G(m,s+5*k),G(m,c+180),G(1-m,-c)]));if(!r)return null;
+  return{q:"La figure tourne toujours du même angle. Quelle figure vient à la place du point d’interrogation ?",f:row([0,1,2,3].map(i=>gl(m,s+i*k)).concat([qm()])),...r,
+  e:`La figure tourne de ${Math.abs(k)}° à chaque étape dans le sens ${k>0?"des aiguilles d’une montre":"inverse des aiguilles d’une montre"}. Attention aux réponses où la figure est retournée (en miroir) : une rotation ne retourne jamais une figure.`}},
+ odd(){const m=R(2),angs=shuf([0,45,90,135,180,225,270,315]).slice(0,5);const bad=R(5);
+  const t=angs.map((a,i)=>gl(i===bad?1-m:m,a));
+  return{q:"Quatre figures sont la même figure tournée. Laquelle est différente (retournée) ?",o:t,a:bad,five:1,
+  e:"Faites tourner mentalement chaque figure pour remettre le grand trait vertical à gauche. Une seule a le pied du L et le rond de l’autre côté : elle est retournée, pas tournée."}},
+ mirror(){const m=R(2),a=R(8)*45;
+  const r=mk(G(1-m,-a),shuf([G(m,a),G(1-m,180-a),G(m,a+180),G(m,-a),G(1-m,a)]));if(!r)return null;
+  const f=`<svg viewBox="0 0 160 100" width="160" height="100">${gl(m,a).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}<line x1="130" y1="4" x2="130" y2="96" stroke="${OR}" stroke-width="4" stroke-dasharray="6 5"/><text x="140" y="56" font-size="14" fill="${NV}" font-family="Arial">miroir</text></svg>`;
+  return{q:"Quelle image obtient-on dans le miroir placé à droite de la figure ?",f,...r,e:"Un miroir vertical inverse la gauche et la droite mais garde le haut et le bas. Ce qui était à gauche passe à droite, à la même hauteur."}},
+ dsym(){const m=R(2),a=R(8)*45;
+  const r=mk(G(m,a+180),shuf([G(1-m,-a),G(1-m,180-a),G(m,a+90),G(m,a-90),G(m,a)]));if(!r)return null;
+  return{q:"Cette figure subit une symétrie d’axe vertical, puis une symétrie d’axe horizontal. Quel est le résultat ?",f:gl(m,a),...r,
+  e:"Deux symétries d’axes perpendiculaires donnent un demi-tour (rotation de 180°). La figure n’est donc pas retournée : elle est simplement à l’envers."}},
+ matrix(){
+  const SH={c:(x,y,f)=>`<circle cx="${x}" cy="${y}" r="10" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`,
+   s:(x,y,f)=>`<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`,
+   t:(x,y,f)=>`<path d="M${x} ${y-12}L${x+11} ${y+9}H${x-11}Z" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`,
+   d:(x,y,f)=>`<path d="M${x} ${y-12}L${x+11} ${y}L${x} ${y+12}L${x-11} ${y}Z" fill="${f}" stroke="${NV}" stroke-width="2.5"/>`};
+  const NAMES={c:"cercle",s:"carré",t:"triangle",d:"losange"};
+  const S=shuf(["c","s","t","d"]).slice(0,3),F=shuf(["#fff",GR,NV]),cnt=[1,2,3],v=R(2);
+  const P={1:[50],2:[34,66],3:[24,50,76]};
+  const cell=(sh,f,n)=>box(P[n].map(x=>SH[sh](x,50,f)).join(''));
+  const at=(r,c)=>({sh:S[(r+c)%3],f:v?F[c]:F[r],n:v?cnt[r]:cnt[c]});
+  const key=o=>o.sh+o.f+o.n;
+  const C=at(2,2),c=[key(C),cell(C.sh,C.f,C.n)];
+  const alt=(o)=>[key(o),cell(o.sh,o.f,o.n)];
+  const oS=S.filter(x=>x!==C.sh),oF=F.filter(x=>x!==C.f),oN=cnt.filter(x=>x!==C.n);
+  const r=mk(c,shuf([alt({...C,sh:oS[0]}),alt({...C,f:oF[0]}),alt({...C,n:oN[0]}),alt({...C,sh:oS[1],f:oF[1]}),alt({...C,n:oN[1],f:oF[0]})]));if(!r)return null;
+  const tiles=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===2&&j===2)tiles.push(qm());else{const o=at(i,j);tiles.push(cell(o.sh,o.f,o.n))}}
+  const f=`<svg viewBox="0 0 324 324" width="324" height="324">${tiles.map((t,k)=>`<g transform="translate(${(k%3)*112} ${Math.floor(k/3)*112})">${t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`).join('')}</svg>`;
+  return{q:"Quelle case complète le tableau ?",f,...r,e:`Chaque ligne contient une fois le ${NAMES[S[0]]}, le ${NAMES[S[1]]} et le ${NAMES[S[2]]}. La couleur dépend de la ${v?"colonne":"ligne"} et le nombre de formes de la ${v?"ligne":"colonne"}. La case manquante est donc : ${NAMES[C.sh]}, ${C.n} forme(s), couleur de la dernière ${v?"colonne":"ligne"}.`}},
+ xor(){
+  const rb=()=>{let b;do{b=0;for(let i=0;i<9;i++)if(Math.random()<.45)b|=1<<i}while(!b);return b};
+  const pair=()=>{let a,b;do{a=rb();b=rb()}while(!(a&b)||a===b||!(a^b));return[a,b]};
+  const pan=b=>box([...Array(9)].map((_,i)=>`<circle cx="${26+(i%3)*24}" cy="${26+Math.floor(i/3)*24}" r="8" fill="${b>>i&1?NV:"#fff"}" stroke="${GR}" stroke-width="2"/>`).join(''));
+  const rows=[pair(),pair(),pair()];const [a3,b3]=rows[2],c=a3^b3;
+  const flip=c^(1<<R(9));
+  const r=mk([c,pan(c)],shuf([[a3|b3,pan(a3|b3)],[a3&b3,pan(a3&b3)],[flip,pan(flip)],[~(a3^b3)&511,pan(~(a3^b3)&511)]]));if(!r)return null;
+  const tiles=[];rows.forEach((p,i)=>{tiles.push(pan(p[0]),pan(p[1]),i<2?pan(p[0]^p[1]):qm())});
+  const f=`<svg viewBox="0 0 324 324" width="324" height="324">${tiles.map((t,k)=>`<g transform="translate(${(k%3)*112} ${Math.floor(k/3)*112})">${t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`).join('')}</svg>`;
+  return{q:"Sur chaque ligne, la troisième case est obtenue à partir des deux premières. Quelle case manque ?",f,...r,e:"On superpose les deux premières cases. Un point présent dans une seule des deux reste noir ; un point présent dans les deux disparaît (règle du « ou exclusif »)."}},
+ path(){
+  const P=[0,1,2,5,8,7,6,3],d0=R(8),s=pick([1,2]),c0=R(8);
+  const dot=i=>P[((d0+s*i)%8+8)%8],crs=i=>P[((c0-i)%8+8)%8];
+  const pan=(d,x)=>{let g="";for(let i=1;i<3;i++)g+=`<path d="M${10+i*26.7} 10V90M10 ${10+i*26.7}H90" stroke="#c9d2de" stroke-width="2"/>`;
+   const cx=k=>23+(k%3)*26.7,cy=k=>23+Math.floor(k/3)*26.7;
+   g+=`<circle cx="${cx(d)}" cy="${cy(d)}" r="9" fill="${OR}"/>`;
+   g+=`<path d="M${cx(x)-8} ${cy(x)-8}l16 16M${cx(x)+8} ${cy(x)-8}l-16 16" stroke="${NV}" stroke-width="4" stroke-linecap="round"/>`;
+   return box(g)};
+  const o=(d,x)=>[d+":"+x,pan(d,x)];
+  const r=mk(o(dot(4),crs(4)),shuf([o(dot(4),crs(3)),o(dot(3),crs(4)),o(dot(5),crs(4)),o(dot(4),crs(-4)),o(dot(4),crs(5))]));if(!r)return null;
+  return{q:"Quelle case continue la série ?",f:row([0,1,2,3].map(i=>pan(dot(i),crs(i))).concat([qm()])),...r,
+  e:`Le rond orange avance de ${s} case${s>1?"s":""} dans le sens des aiguilles d’une montre sur le bord. La croix recule d’une case dans le sens inverse.`}},
+ domino(){
+  const L={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+  const half=(n,y)=>L[n].map(k=>`<circle cx="${17+(k%3)*13}" cy="${y+12+Math.floor(k/3)*13}" r="4.5" fill="${NV}"/>`).join('');
+  const dom=(t,b)=>`<svg viewBox="0 0 70 110" width="70" height="110"><rect x="4" y="4" width="62" height="102" rx="8" fill="#fff" stroke="${NV}" stroke-width="2.5"/><path d="M10 55H60" stroke="${NV}" stroke-width="2"/>${half(t,6)}${half(b,56)}</svg>`;
+  const qd=`<svg viewBox="0 0 70 110" width="70" height="110"><rect x="4" y="4" width="62" height="102" rx="8" fill="#fff" stroke="${OR}" stroke-width="2.5" stroke-dasharray="6 4"/><text x="35" y="68" text-anchor="middle" font-size="36" font-weight="800" fill="${OR}" font-family="Montserrat,Arial">?</text></svg>`;
+  const t0=R(7),b0=R(7),dt=pick([1,2,3]),db=pick([-1,1,2]);
+  const T=i=>((t0+i*dt)%7+7)%7,Bt=i=>((b0+i*db)%7+7)%7;
+  const o=(t,b)=>[t+":"+b,dom(t,b)];
+  const r=mk(o(T(5),Bt(5)),shuf([o(Bt(5),T(5)),o((T(5)+1)%7,Bt(5)),o(T(5),(Bt(5)+1)%7),o(T(4),Bt(5)),o(T(5),Bt(4))]));if(!r)return null;
+  return{q:"Quel domino remplace le point d’interrogation ?",f:row([0,1,2,3,4].map(i=>dom(T(i),Bt(i))).concat([qd]),70,110,10),...r,
+  e:`En haut, on ajoute ${dt} à chaque domino. En bas, on ${db>0?"ajoute "+db:"retire 1"}. Après 6, on revient à 0 (le domino compte de 0 à 6).`}},
+ pie(){
+  let base;do{base=0;for(const k of shuf([0,1,2,3,4,5,6,7]).slice(0,3))base|=1<<k}while([1,2,3,4,5,6,7].some(j=>rot(base,j)===base));
+  function rot(b,j){j=((j%8)+8)%8;return((b<<j)|(b>>(8-j)))&255}
+  const k=pick([1,2,3]);
+  const sec=(i,f)=>{const a1=(-90+i*45)*Math.PI/180,a2=(-90+(i+1)*45)*Math.PI/180;return `<path d="M50 50L${50+38*Math.cos(a1)} ${50+38*Math.sin(a1)}A38 38 0 0 1 ${50+38*Math.cos(a2)} ${50+38*Math.sin(a2)}Z" fill="${f}" stroke="${NV}" stroke-width="2"/>`};
+  const pan=b=>box([...Array(8)].map((_,i)=>sec(i,b>>i&1?OR:"#fff")).join(''));
+  const rev=b=>{let r=0;for(let i=0;i<8;i++)if(b>>i&1)r|=1<<(7-i);return r};
+  const c=rot(base,4*k);
+  const r=mk([c,pan(c)],shuf([[rot(base,-4*k),pan(rot(base,-4*k))],[rot(base,3*k),pan(rot(base,3*k))],[rot(base,4*k+1),pan(rot(base,4*k+1))],[rev(c),pan(rev(c))]]));if(!r)return null;
+  return{q:"Quel cercle complète la série ?",f:row([0,1,2,3].map(i=>pan(rot(base,i*k))).concat([qm()])),...r,
+  e:`Le motif orange tourne de ${k} secteur${k>1?"s":""} (${k*45}°) dans le sens des aiguilles d’une montre à chaque étape.`}},
+ tri(){
+  const RU=[["a + b + c",(a,b,c)=>a+b+c],["a × b − c",(a,b,c)=>a*b-c],["(a + b) × c",(a,b,c)=>(a+b)*c],["a × b + c",(a,b,c)=>a*b+c],["a + b × c",(a,b,c)=>a+b*c],["a × c − b",(a,b,c)=>a*c-b]];
+  const ri=R(RU.length),rule=RU[ri];let ex;
+  for(let tries=0;tries<50;tries++){ex=[0,1,2,3].map(()=>[2+R(8),2+R(8),2+R(8)]);if(RU.every((u,j)=>j===ri||ex.slice(0,3).some(e=>u[1](...e)!==rule[1](...e))))break;ex=null}
+  if(!ex)return null;
+  const ans=rule[1](...ex[3]);
+  const tri=(e,v)=>`<svg viewBox="0 0 120 110" width="120" height="110"><path d="M60 8L114 102H6Z" fill="#fff" stroke="${NV}" stroke-width="2.5"/><g font-family="Montserrat,Arial" font-weight="700" text-anchor="middle"><text x="60" y="34" font-size="17" fill="${NV}">${e[0]}</text><text x="24" y="96" font-size="17" fill="${NV}">${e[1]}</text><text x="96" y="96" font-size="17" fill="${NV}">${e[2]}</text><text x="60" y="76" font-size="22" fill="${OR}">${v}</text></g></svg>`;
+  const dis=RU.filter((u,j)=>j!==ri).map(u=>u[1](...ex[3])).concat([ans+1,ans-1,ans+2,ans*2]);
+  const r=mk([String(ans),String(ans)],shuf(dis).map(v=>[String(v),String(v)]));if(!r)return null;
+  return{q:"Le nombre au centre est calculé avec les trois nombres des sommets. Quel nombre remplace le point d’interrogation ?",f:row(ex.map((e,i)=>tri(e,i<3?rule[1](...e):"?")),120,110,10),...r,txt:1,
+  e:`Règle : centre = ${rule[0]} (a en haut, b en bas à gauche, c en bas à droite). Vérification avec le 1er triangle : ${ex[0].join(", ")} donne ${rule[1](...ex[0])}. Pour le dernier : ${ex[3].join(", ")} donne ${ans}.`}},
+ poly(){
+  const n0=3+R(2),fill=i=>i%2?NV:"#fff";
+  const pg=(n,f)=>{if(n===0)return box(`<circle cx="50" cy="50" r="30" fill="${f}" stroke="${NV}" stroke-width="3"/>`);let p="";for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;p+=(i?"L":"M")+(50+32*Math.cos(a)).toFixed(1)+" "+(52+32*Math.sin(a)).toFixed(1)}return box(`<path d="${p}Z" fill="${f}" stroke="${NV}" stroke-width="3"/>`)};
+  const c=[n0+4+":"+fill(4),pg(n0+4,fill(4))];
+  const r=mk(c,shuf([[n0+4+":"+fill(3),pg(n0+4,fill(3))],[n0+5+":"+fill(4),pg(n0+5,fill(4))],[n0+3+":"+fill(4),pg(n0+3,fill(4))],["0:"+fill(4),pg(0,fill(4))]]));if(!r)return null;
+  return{q:"Quelle figure vient ensuite ?",f:row([0,1,2,3].map(i=>pg(n0+i,fill(i))).concat([qm()])),...r,e:`On ajoute un côté à chaque étape (${n0}, ${n0+1}, ${n0+2}, ${n0+3}, puis ${n0+4} côtés) et la couleur alterne blanc / plein.`}}
+};
+const GNAMES=Object.keys(GEN);
+function genVis(name){for(let i=0;i<30;i++){const g=GEN[name]();if(g)return{s:3,vis:1,g:name,...g}}return null}
+
+
+const GLV={poly:1,path:1,domino:2,rot:2,pie:2,odd:2,mirror:3,dsym:3,matrix:3,xor:3,tri:3};
+function vis(n){const names=shuf([...GNAMES,...GNAMES,...GNAMES]);const out=[];let i=0;while(out.length<n&&i<n*4){const g=genVis(names[i%names.length]);i++;if(g)out.push({th:"Logique en images",lv:GLV[g.g],q:g.q,o:g.o,a:g.a,e:g.e,f:g.f,vis:!g.txt,five:g.five})}return out}
+const txt=f=>B.filter(f).map(x=>{const o=shuf(x[3]);return{th:x[0],lv:x[1],q:x[2],o,a:o.indexOf(x[3][0]),e:x[4],code:x[5]||null}});
+const ordered=l=>[1,2,3].flatMap(v=>shuf(l.filter(q=>q.lv===v)));
+
+/* ===== Accueil et onglets ===== */
+const TABS=[["home","Accueil"],...TH.map(t=>[t[0],t[0]]),["exam","Examen blanc"]];
+$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-k="${esc(t[0])}" aria-selected="false">${esc(t[1])}</button>`).join('');
+let ACTIVE=null;
+function setTab(k){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.k));
+function go(k){if(ACTIVE)ACTIVE.stop();ACTIVE=null;setTab(k);if(k==="home")home();else if(k==="exam")examIntro();else theme(k)}
+const cnt=t=>t==="Logique en images"?"20 questions nouvelles à chaque fois":B.filter(x=>x[0]===t).length+" questions";
+function home(){
+ const best=store.get("best",{});
+ app.innerHTML=`<div class="card"><h2>Choisissez un thème</h2><p class="mute">Les questions vont des plus simples aux plus difficiles. Chaque réponse est corrigée et expliquée. Vous pouvez revenir aux questions précédentes à tout moment.</p>
+ <div class="grid">${TH.map(t=>`<button class="tile" data-k="${esc(t[0])}"><b>${esc(t[0])}</b><span>${esc(t[1])} · ${cnt(t[0])}</span>${best[t[0]]?`<i>Meilleur score : ${esc(best[t[0]])}</i>`:""}</button>`).join('')}
+ <button class="tile main" data-k="exam"><b>Examen blanc</b><span>40 questions de tous les thèmes en 40 minutes, correction à la fin</span>${best["Examen blanc"]?`<i>Meilleur score : ${esc(best["Examen blanc"])}</i>`:""}</button></div></div>
+ <div class="card"><h2>Conseils pour le jour du concours</h2><div class="tips">${[["Lire toute la question","Les mots « sauf », « toujours », « certains » changent la réponse."],["Les suites","Cherchez d’abord l’écart entre deux nombres, puis le rapport (× ou ÷)."],["Les déductions","Répondez seulement avec ce qui est écrit, pas avec ce que vous pensez."],["Les pourcentages","Une hausse puis une baisse de même taux ne reviennent pas au départ."],["Excel","Une formule commence par =. Les deux-points veulent dire « de … à … »."],["Le temps","Une minute par question. Si vous bloquez, passez et revenez à la fin."]].map(t=>`<div class="tip"><b>${t[0]}</b>${t[1]}</div>`).join('')}</div></div>`;
+ app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>go(b.dataset.k));
+}
+function theme(t){
+ const list=t==="Logique en images"?ordered(vis(20)):ordered(txt(x=>x[0]===t));
+ ACTIVE=run(list,{title:t});
+}
+function examIntro(){
+ app.innerHTML=`<div class="card"><h2>Examen blanc</h2><p>40 questions de tous les thèmes, des plus simples aux plus difficiles, en 40 minutes. La correction s’affiche à la fin. Vous pouvez revenir en arrière pour changer une réponse tant que l’examen n’est pas terminé.</p><button class="btn" id="st">Commencer l’examen</button></div>`;
+ $("#st").onclick=()=>{const th=TH.slice(0,6).map(t=>t[0]);const l=[];th.forEach(t=>l.push(...shuf(txt(x=>x[0]===t)).slice(0,6)));l.push(...vis(4));ACTIVE=run(ordered(l),{title:"Examen blanc",exam:true,secs:2400})};
+}
+
+/* ===== Moteur ===== */
+const L="ABCDE";
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function run(list,{title,exam=false,secs=0}){
+ const S={i:0,ans:{},left:secs,tick:null,done:false};
+ if(exam)S.tick=setInterval(()=>{S.left--;const c=$("#clk");if(c){c.textContent=fmt(S.left);c.classList.toggle("low",S.left<300)}if(S.left<=0)end()},1000);
+ const good=()=>list.filter((q,i)=>S.ans[i]===q.a).length;
+ const answered=()=>Object.keys(S.ans).length;
+ const top=()=>scrollTo({top:app.offsetTop-10});
+ function show(){
+  const q=list[S.i],a=S.ans[S.i],shown=!exam&&a!==undefined,n=list.length;
+  const cls=q.vis?(q.five?"opts vis5":"opts vis"):"opts";
+  const dot=(x,k)=>{let c="";const v=S.ans[k];if(v!==undefined)c=exam?"a":(v===x.a?"ok":"ko");return `<button class="${c}${k===S.i?" cur":""}" data-j="${k}" aria-label="Question ${k+1}">${k+1}</button>`};
+  app.innerHTML=`<div class="card">
+   <div class="qhead"><span class="tag">${esc(q.th===title?title:title+" · "+q.th)}</span>${exam?`<span class="clock" id="clk">${fmt(S.left)}</span>`:`<span class="stats"><span>Score <b>${good()}</b> / ${answered()}</span></span>`}</div>
+   <div class="dots">${list.map(dot).join('')}</div>
+   <div class="prog"><i style="width:${answered()/n*100}%"></i></div>
+   <div class="small mute">Question ${S.i+1} sur ${n}</div>
+   <p class="qt">${esc(q.q)}</p>${q.code?`<div class="code">${esc(q.code)}</div>`:""}${q.f?`<div class="fig">${q.f}</div>`:""}
+   <div class="${cls}">${q.o.map((o,k)=>{let c="";if(shown){if(k===q.a)c="ok";else if(k===a)c="ko"}else if(a===k)c="sel";return `<button class="opt ${c}" data-k="${k}" ${shown?"disabled":""}><span class="l">${L[k]}</span><span>${q.vis?o:esc(o)}</span></button>`}).join('')}</div>
+   ${shown?`<div class="exp ${a===q.a?"ok":"ko"}"><b>${a===q.a?"Bonne réponse.":"Mauvaise réponse. La bonne réponse est "+L[q.a]+"."}</b>${esc(q.e)}</div>`:""}
+   <div class="foot"><span><button class="btn g" id="pv" ${S.i===0?"disabled":""}>← Précédente</button><button class="btn" id="nx">${S.i===n-1?(exam?"Terminer l’examen":"Voir le bilan"):"Suivante →"}</button></span><span><button class="btn t" id="fin">${exam?"Terminer maintenant":"Voir le bilan"}</button><button class="btn t" id="hm">Accueil</button></span></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;show()});
+  app.querySelectorAll(".dots button").forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;show()});
+  $("#pv").onclick=()=>{if(S.i>0){S.i--;show();top()}};
+  $("#nx").onclick=()=>{if(S.i<n-1){S.i++;show();top()}else confirmEnd($("#nx"))};
+  $("#fin").onclick=()=>confirmEnd($("#fin"));
+  $("#hm").onclick=()=>go("home");
+ }
+ function confirmEnd(b){
+  const miss=list.length-answered();
+  if(b.dataset.c||(!exam&&miss===0))return end();
+  b.dataset.c=1;b.textContent=miss?`${miss} sans réponse : confirmer ?`:"Confirmer";
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent=b.id==="nx"?(exam?"Terminer l’examen":"Voir le bilan"):(exam?"Terminer maintenant":"Voir le bilan")}},3500);
+ }
+ function end(){
+  clearInterval(S.tick);S.done=true;
+  const done=exam?list.map((q,i)=>({q,i})):list.map((q,i)=>({q,i})).filter(({i})=>S.ans[i]!==undefined);
+  const g=done.filter(({q,i})=>S.ans[i]===q.a).length,tot=done.length,pct=tot?Math.round(g/tot*100):0;
+  if(tot>=10){const best=store.get("best",{});const prev=best[title]?parseInt(best[title].split("(")[1]):-1;if(pct>prev){best[title]=`${g}/${tot} (${pct} %)`;store.set("best",best)}}
+  const m={};done.forEach(({q,i})=>{(m[q.th]=m[q.th]||{n:0,g:0}).n++;if(S.ans[i]===q.a)m[q.th].g++});
+  const v=pct>=80?"Excellent niveau.":pct>=60?"Bon niveau. Revoyez les erreurs ci-dessous.":pct>=40?"Niveau moyen. Reprenez les thèmes les plus faibles.":"À retravailler. Refaites ce thème calmement en lisant les explications.";
+  const wrong=done.filter(({q,i})=>S.ans[i]!==q.a);
+  const sh=(q,k)=>q.vis?`<span class="mini">${q.o[k]}</span>`:esc(q.o[k]);
+  app.innerHTML=`<div class="card"><span class="tag">${esc(title)}</span><h2>Bilan</h2>
+   <div class="note"><div class="big">${g}<small> / ${tot}</small></div><div><p style="font-size:20px;margin:0 0 6px"><b>${pct} %</b> · ${v}</p>${exam?`<p class="small mute">Temps utilisé : ${fmt(secs-S.left)}</p>`:""}</div></div>
+   ${Object.keys(m).length>1?`<h3>Par thème</h3><div class="bars">${Object.entries(m).map(([k,x])=>`<div class="brow"><span>${esc(k)}</span><div class="bar"><i data-w="${x.g/x.n*100}"></i></div><b>${x.g}/${x.n}</b></div>`).join('')}</div>`:""}
+   <div class="foot"><span><button class="btn" id="again">Recommencer</button>${wrong.length?`<button class="btn g" id="redo">Refaire mes erreurs</button>`:""}</span><span><button class="btn t" id="back">Revoir mes réponses</button><button class="btn t" id="hm">Accueil</button></span></div></div>
+   <div class="card"><h2>Correction des erreurs (${wrong.length})</h2>${wrong.map(({q,i})=>`<div class="corr"><span class="tag">${esc(q.th)}</span><p class="qt">${esc(q.q)}</p>${q.code?`<div class="code">${esc(q.code)}</div>`:""}${q.f?`<div class="fig">${q.f}</div>`:""}${S.ans[i]!==undefined?`<p class="ans ko">Votre réponse : ${L[S.ans[i]]}. ${sh(q,S.ans[i])}</p>`:`<p class="ans ko">Sans réponse</p>`}<p class="ans ok">Bonne réponse : ${L[q.a]}. ${sh(q,q.a)}</p><p class="small">${esc(q.e)}</p></div>`).join('')||`<p class="mute">Aucune erreur. Bravo !</p>`}</div>`;
+  setTimeout(()=>app.querySelectorAll(".bar i").forEach(x=>x.style.width=x.dataset.w+"%"),80);
+  $("#again").onclick=()=>go(title==="Examen blanc"?"exam":title);
+  const r=$("#redo");if(r)r.onclick=()=>{ACTIVE=run(wrong.map(w=>w.q),{title:"Révision des erreurs"})};
+  $("#back").onclick=()=>{exam=false;S.i=0;show();top()};
+  $("#hm").onclick=()=>go("home");
+  top();
+ }
+ show();
+ return{stop(){clearInterval(S.tick)}};
+}
+go("home");
+}
+</script>
+
+</body></html>

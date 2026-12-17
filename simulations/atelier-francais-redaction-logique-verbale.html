@@ -1,0 +1,463 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atelier français et rédaction</title>
+<meta name="claude:search" content="Atelier d'entraînement au français pour un concours de recrutement : QCM de grammaire, orthographe, conjugaison et vocabulaire, phrases à corriger, rédaction d'emails professionnels, de descriptions et de paragraphes argumentés corrigés par Claude avec note sur 20, et exercices de logique verbale (vrai, faux ou on ne peut pas savoir, syllogismes, analogies, remise en ordre). Couleurs bleu nuit et orange, comme une salle d'examen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#e35205;--nv:#0b1f3a;--nv2:#163256;--ink:#14202e;--mute:#5d6b7c;--line:#d6dde6;--bg:#f3f5f8;--ok:#127a3e;--okb:#e6f4ec;--ko:#b3261e;--kob:#fbeaea;--amb:#ffb000}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(23px,3.2vw,32px);line-height:1.12;margin:0 0 10px;font-weight:800}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+button,input,select,textarea{font:inherit}
+.btn{min-height:46px;padding:10px 22px;border:0;border-radius:4px;background:var(--or);color:#fff;font-weight:700;cursor:pointer;font-family:Montserrat,Arial,sans-serif;font-size:15px}
+.btn:hover{background:#c84604}
+.btn.g{background:#fff;color:var(--nv);box-shadow:inset 0 0 0 2px var(--nv)}
+.btn.g:hover{background:#eef2f7}
+.btn[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:14px}
+/* En-tête */
+.hall{background:linear-gradient(180deg,var(--nv),var(--nv2));color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:0}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-family:Montserrat,sans-serif;font-weight:800}
+.unoff{font:13px "Source Sans 3",sans-serif;border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;padding:28px 0 30px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:#d5deea;font-size:18px}
+.paper{background:#fff;color:var(--ink);border-radius:6px;padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-1.2deg);font-size:15.5px;line-height:1.6}
+.paper .hd{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.paper del{color:var(--ko);text-decoration-thickness:2px}
+.paper ins{color:var(--ok);text-decoration:none;font-weight:700}
+.paper .nt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.paper .nt b{font-family:Montserrat,sans-serif;font-size:26px;color:var(--or)}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;min-height:50px;padding:10px 18px;border:0;border-radius:6px 6px 0 0;background:rgba(255,255,255,.1);color:#d5deea;cursor:pointer;font-family:Montserrat,sans-serif;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--nv)}
+/* Cartes */
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(11,31,58,.08),0 8px 24px rgba(11,31,58,.06);padding:clamp(18px,3vw,30px);margin:22px 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.cats button{min-height:40px;padding:6px 14px;border:1.5px solid var(--line);background:#fff;border-radius:20px;cursor:pointer;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--nv);color:#fff;border-color:var(--nv)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-bottom:4px}
+.stats b{color:var(--ink);font-family:Montserrat,sans-serif}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tag{font-family:Montserrat,sans-serif;font-weight:600;color:var(--or);font-size:14px}
+.qt{font-size:clamp(19px,2.3vw,21px);line-height:1.4;font-weight:600;margin:8px 0 14px;max-width:none}
+.txt{background:var(--bg);border-left:4px solid var(--nv);padding:12px 16px;margin:0 0 14px;border-radius:0 6px 6px 0;font-size:16.5px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 16px;border:1.5px solid var(--line);background:#fff;border-radius:6px;color:var(--ink);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--nv)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-family:Montserrat,sans-serif;font-size:14px}
+.opt.sel{border-color:var(--or);background:#fff6f0}.opt.sel .l{background:var(--or);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:var(--kob)}.opt.ko .l{background:var(--ko);color:#fff}
+.exp{margin-top:14px;padding:14px 16px;border-radius:6px;animation:up .3s ease}
+.exp.ok{background:var(--okb)}.exp.ko{background:var(--kob)}.exp.nt{background:#eef2f7}
+.exp b{display:block}.exp.ok b{color:var(--ok)}.exp.ko b{color:var(--ko)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.clock{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;background:var(--nv);color:var(--amb);padding:3px 12px;border-radius:4px}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:10px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--or);transition:width .4s}
+/* Phrases à corriger */
+.wrong{font-size:19px;background:var(--kob);border-radius:6px;padding:12px 16px;margin:6px 0 12px}
+textarea,input.t{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;font-size:17px;background:#fff;color:var(--ink);line-height:1.55}
+textarea:focus,input.t:focus{border-color:var(--or);outline:none}
+/* Rédaction */
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+.task{text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink);min-height:44px}
+.task[aria-pressed=true]{border-color:var(--or);background:#fff6f0}
+.task b{display:block;font-family:Montserrat,sans-serif;font-size:15px;margin-bottom:2px}
+.task span{font-size:14px;color:var(--mute)}
+.task i{font-style:normal;font-size:13px;color:var(--ok);font-weight:700}
+.cons{border-left:4px solid var(--or);background:#fff6f0;padding:12px 16px;border-radius:0 6px 6px 0;margin:10px 0 14px}
+.cons ul{margin:6px 0 0;padding-left:20px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.meta b{color:var(--ink)}
+.meta .bad{color:var(--ko)}.meta .good{color:var(--ok)}
+.res{margin-top:18px;border-top:2px solid var(--nv);padding-top:16px;animation:up .3s ease}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.note .n{font-family:Montserrat,sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--or)}
+.note .n small{font-size:20px;color:var(--mute)}
+.errs{display:grid;gap:10px;margin:8px 0}
+.err{border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.err .ty{font-size:12px;font-weight:700;color:var(--nv);background:var(--bg);padding:1px 8px;border-radius:10px;margin-right:6px}
+.err del{color:var(--ko);text-decoration-thickness:2px}
+.err ins{color:var(--ok);text-decoration:none;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.two ul{margin:4px 0;padding-left:20px}
+.model{white-space:pre-wrap;background:var(--bg);border-radius:6px;padding:14px 16px;margin-top:8px;font-size:16.5px}
+.loading{display:flex;gap:10px;align-items:center;color:var(--mute);margin-top:14px}
+.loading i{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--or);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.big{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(50px,9vw,80px);line-height:1;color:var(--or)}
+.big small{font-size:.35em;color:var(--mute)}
+.corr{border-top:1px solid var(--line);padding:14px 0}
+.ans{margin:2px 0}.ans.ok{color:var(--ok)}.ans.ko{color:var(--ko)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tip{background:#fff;border-radius:8px;padding:14px 16px;border-top:4px solid var(--or);box-shadow:0 1px 3px rgba(11,31,58,.08)}
+.tip b{display:block;font-family:Montserrat,sans-serif;font-size:15px;color:var(--nv);margin-bottom:4px}
+footer{font-size:14px;color:var(--mute);padding-block:24px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hall pad"><div class="wrap">
+ <div class="top"><span>Atelier français · concours ONCF</span><span class="unoff">Entraînement non officiel</span></div>
+ <div class="hero">
+  <div><h1>Français, rédaction et logique verbale</h1><p>Des QCM corrigés tout de suite, des phrases à réparer, des emails et des textes notés sur 20 avec la liste de vos fautes, et des exercices de raisonnement.</p></div>
+  <div class="paper" aria-hidden="true"><div class="hd">Objet : Candidature – Chargé SIG</div>Madame,<br><del>Suite à</del> <ins>Pour faire suite à</ins> votre annonce, je me <del>permet</del> <ins>permets</ins> de vous adresser ma candidature. Les documents que vous m’avez <del>demandé</del> <ins>demandés</ins> sont en pièce jointe.<div class="nt"><span class="small mute">3 corrections · registre adapté</span><b>15/20</b></div></div>
+ </div>
+ <div class="tabs" role="tablist">
+  <button role="tab" id="t-fr" aria-selected="true">Français QCM</button>
+  <button role="tab" id="t-ph" aria-selected="false">Phrases à corriger</button>
+  <button role="tab" id="t-red" aria-selected="false">Rédaction</button>
+  <button role="tab" id="t-lo" aria-selected="false">Logique verbale</button>
+  <button role="tab" id="t-test" aria-selected="false">Test chronométré</button>
+ </div>
+</div></header>
+
+<main class="pad"><div class="wrap" id="main"></div></main>
+<footer class="pad"><div class="wrap">Entraînement personnel, sans lien avec l’ONCF. La correction automatique des textes est faite par Claude ; relisez-la avec votre jugement.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const main=$("#main");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCDE";
+const store={get(k,d){try{const v=localStorage.getItem("atelier-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("atelier-"+k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== Français : la bonne réponse est toujours écrite en premier, l'ordre est mélangé à l'affichage ===== */
+const FR=[
+["Accords","Les candidats ____ réussi le test seront convoqués.",["qui ont","qu’ont","qui on","qu’on"],"Le relatif sujet est « qui » et le verbe avoir s’accorde avec « les candidats » : qui ont."],
+["Accords","Les rapports que je vous ai ____ sont confidentiels.",["envoyés","envoyé","envoyées","envoyer"],"Avec avoir, le participe s’accorde avec le COD placé avant : « que » = les rapports, masculin pluriel."],
+["Accords","La réunion s’est ____ dans le calme.",["déroulée","déroulé","déroulés","déroulait"],"Verbe pronominal : accord avec le sujet « la réunion »."],
+["Accords","Nous avons ____ de nouvelles mesures.",["pris","prises","prit","prie"],"Le COD « de nouvelles mesures » est placé après le verbe : le participe reste invariable."],
+["Accords","Les agents que j’ai ____ partir étaient pressés.",["vus","vu","vue","vues"],"Ce sont les agents qui partent : le COD « que » fait l’action de l’infinitif, donc accord."],
+["Accords","Nous nous sommes ____ compte des difficultés.",["rendu","rendus","rendues","rendre"],"« Se rendre compte » : le COD est « compte », pas « nous ». Le participe reste invariable."],
+["Accords","Ils se sont ____ à la tête de l’Office.",["succédé","succédés","succédées","succéder"],"On succède À quelqu’un : « se » est COI, pas d’accord."],
+["Accords","Elles sont ____ surprises par le résultat.",["toutes","tout","toute","touts"],"« Tout » adverbe s’accorde devant un adjectif féminin qui commence par une consonne."],
+["Accords","Les sommes ____ ont été versées.",["dues","dûes","dus","dû"],"« Dû » ne garde l’accent circonflexe qu’au masculin singulier : dus, due, dues."],
+["Accords","Écrivez 80 en lettres : « ____ voyageurs ».",["quatre-vingts","quatre-vingt","quatre vingt","quatres-vingts"],"Vingt prend un s quand il est multiplié et non suivi d’un autre nombre : quatre-vingts, mais quatre-vingt-deux."],
+["Accords","Écrivez 300 en lettres : « trois ____ voyageurs ».",["cents","cent","cent’s","sents"],"Cent prend un s quand il est multiplié et termine le nombre : trois cents, mais trois cent deux."],
+["Accords","« ____ soient vos raisons, prévenez-nous. »",["Quelles que","Quelques","Quel que","Quelle que"],"« Quel que » + être s’accorde avec le sujet : vos raisons, féminin pluriel."],
+["Accords","Quel mot fait son pluriel en -aux ?",["bail","détail","chandail","éventail"],"Bail, corail, émail, soupirail, travail, vantail, vitrail font -aux. Les autres prennent un s."],
+["Conjugaison","Il faut que vous ____ ce formulaire.",["remplissiez","remplissez","remplirez","remplissiez-vous"],"« Il faut que » + subjonctif présent."],
+["Conjugaison","Il est impératif que le dossier ____ complet.",["soit","est","sera","serait"],"Une obligation (il est impératif que) est suivie du subjonctif."],
+["Conjugaison","Avant que le train ne ____, montez à bord.",["parte","part","partira","partait"],"« Avant que » + subjonctif. Le « ne » est explétif et facultatif."],
+["Conjugaison","Selon la règle, « après que » est suivi :",["de l’indicatif","du subjonctif","de l’infinitif","du conditionnel"],"Après que exprime un fait réalisé : indicatif. C’est « avant que » qui prend le subjonctif."],
+["Conjugaison","Je vous ____ le dossier demain.",["enverrai","envoierai","envoirai","enverrais"],"Futur de envoyer : j’enverrai. « Enverrais » est le conditionnel."],
+["Conjugaison","Je vous ____ reconnaissant de bien vouloir me répondre.",["serais","serai","serez","serait"],"Formule de politesse au conditionnel : je serais. Ne pas confondre avec le futur « serai »."],
+["Conjugaison","Si vous aviez le temps, vous ____ assister à la réunion.",["pourriez","pourrez","pouviez","puissiez"],"Si + imparfait → conditionnel présent."],
+["Conjugaison","Il m’a dit qu’il ____ le lendemain.",["viendrait","viendra","vient","viendrai"],"Concordance des temps : verbe principal au passé, futur dans le passé = conditionnel."],
+["Conjugaison","Je ne sais pas s’il ____ demain.",["viendra","vienne","viennent","venir"],"Après « si » d’interrogation indirecte, on utilise l’indicatif."],
+["Conjugaison","Je me ____ de vous contacter au sujet du poste.",["permets","permet","permais","permettre"],"Première personne du singulier : je permets, avec un s."],
+["Homophones","____ aux résultats, ils seront publiés demain.",["Quant","Quand","Quan","Qu’en"],"« Quant à » = en ce qui concerne. « Quand » = au moment où."],
+["Homophones","Il ____ trompé de quai.",["s’est","c’est","ses","ces"],"Verbe pronominal se tromper au passé composé : il s’est trompé."],
+["Homophones","Je ____ ai envoyé les billets.",["leur","leurs","l’heure","leurre"],"« Leur » pronom devant un verbe est toujours invariable."],
+["Homophones","Il faut investir ____ dans le rail.",["davantage","d’avantage","d’avantages","davantages"],"« Davantage » en un mot = plus. « D’avantage » = d’un bénéfice."],
+["Homophones","Le train aura ____ du retard.",["peut-être","peut être","peu être","peut-êtres"],"Avec trait d’union = probablement. Sans trait d’union = pouvoir être (on peut dire « pourrait être »)."],
+["Homophones","Vous êtes ____ arriver à 17 h 40.",["censé","sensé","sencé","censer"],"Censé = supposé. Sensé = qui a du bon sens."],
+["Homophones","Ce projet coûtera cher, ____ très cher.",["voire","voir","voie","voix"],"« Voire » = et même. « Voir » = le verbe."],
+["Homophones","Je suis ____ à commencer le test.",["prêt","près","pré","prêts"],"Prêt = préparé. Près = proche."],
+["Homophones","Cette ____ m’a été confiée par le directeur.",["tâche","tache","taches","tâché"],"Tâche (avec accent) = travail. Tache = salissure."],
+["Homophones","« ____ vous fassiez, restez poli. »",["Quoi que","Quoique","Quoiqu’","Quelque"],"En deux mots = quelle que soit la chose que. En un mot = bien que."],
+["Orthographe","Quelle orthographe est correcte ?",["accueillir","acceuillir","accueuillir","aceuillir"],"Après c, on écrit « ue » pour garder le son [k] : accueil, cueillir, recueillir."],
+["Orthographe","Quelle orthographe est correcte ?",["notamment","notament","notemment","nottament"],"Adjectif notable → notamment (ant → amment)."],
+["Orthographe","Quelle orthographe est correcte ?",["développement","dévelopement","développemment","devellopement"],"Deux p, un l, un m."],
+["Orthographe","Quelle orthographe est correcte ?",["ressources","ressourses","resources","ressource’s"],"Deux s au début, comme en français « ressource ». « Resources » est l’anglais."],
+["Orthographe","Quelle orthographe est correcte ?",["environnement","environement","envirronnement","environnemment"],"Deux n au milieu, un seul m."],
+["Orthographe","Quelle phrase est correcte ?",["Les Marocains voyagent en train","Les marocains voyagent en train","Le Train marocain arrive","les Marocains Voyagent"],"Le nom de nationalité prend une majuscule (les Marocains), l’adjectif non (un train marocain)."],
+["Vocabulaire","Le départ du train est ____ : montez vite.",["imminent","éminent","immanent","émanant"],"Imminent = sur le point d’arriver. Éminent = remarquable."],
+["Vocabulaire","La ____ économique actuelle favorise le rail.",["conjoncture","conjecture","jointure","conjonction"],"Conjoncture = situation du moment. Conjecture = hypothèse."],
+["Vocabulaire","Il a commis une ____ au règlement.",["infraction","effraction","fraction","réfraction"],"Infraction = violation d’une règle. Effraction = forcer une porte."],
+["Vocabulaire","Le ____ de la ligne jusqu’à Marrakech est en travaux.",["prolongement","prolongation","prologue","prolifération"],"Prolongement = dans l’espace. Prolongation = dans le temps."],
+["Vocabulaire","Quelle phrase est correcte ?",["Nous avons pallié ce problème","Nous avons pallié à ce problème","Nous avons palier ce problème","Nous avons pallier au problème"],"Pallier est transitif direct : on pallie quelque chose."],
+["Vocabulaire","Quelle phrase est correcte (au sens d’aider) ?",["Nous allons soutenir ce projet","Nous allons supporter ce projet","Nous allons supportez ce projet","Nous allons soutenu ce projet"],"« Supporter » au sens d’aider est un anglicisme. En français, supporter = endurer."],
+["Vocabulaire","Quelle phrase est correcte ?",["Je me souviens de cette réunion","Je me rappelle de cette réunion","Je me souviens cette réunion","Je m’en souviens de cette réunion"],"Se souvenir DE quelque chose ; se rappeler quelque chose (sans « de »)."],
+["Vocabulaire","Quelle expression est un pléonasme ?",["Prévoir à l’avance","Prévoir un budget","Arriver à l’heure","Réduire les coûts"],"Prévoir veut déjà dire « voir à l’avance »."],
+["Vocabulaire","Quel terme est recommandé en français administratif pour « mail » ?",["courriel","post","texto","mél-mail"],"Courriel (ou message électronique). « Mél. » s’utilise seulement comme abréviation devant une adresse."],
+["Syntaxe","C’est le dossier ____ je vous ai parlé.",["dont","que","qui","où"],"Parler DE quelque chose → dont."],
+["Syntaxe","Le projet ____ nous travaillons sera livré en 2030.",["sur lequel","dont","que","lequel"],"Travailler SUR un projet → sur lequel."],
+["Syntaxe","____ votre demande, je vous transmets le dossier.",["Pour faire suite à","Suite à","En suite à","Suivant à"],"« Suite à » est très courant mais critiqué. À l’écrit formel : « Pour faire suite à » ou « À la suite de »."],
+["Connecteurs","____ les efforts fournis, les résultats restent faibles.",["Malgré","Grâce à","Par conséquent","Afin de"],"Opposition entre efforts et résultats faibles : malgré."],
+["Connecteurs","Le train est en retard ____ d’un incident technique.",["en raison","grâce","afin","malgré"],"Cause neutre ou négative : en raison de. « Grâce à » s’emploie pour une cause positive."],
+["Connecteurs","Nous avons investi, ____ de réduire nos émissions.",["afin","malgré","bien que","puisque"],"But : afin de."],
+["Connecteurs","Quelle phrase est correcte ?",["Bien qu’il pleuve, le train part","Malgré qu’il pleuve, le train part","Bien qu’il pleut, le train part","Malgré qu’il pleut, le train part"],"« Malgré que » est à éviter. « Bien que » + subjonctif."],
+["Ponctuation","Quelle phrase est bien ponctuée ?",["Je vous remercie, Madame, pour votre réponse.","Je vous remercie Madame pour, votre réponse.","Je vous remercie, Madame pour votre réponse.","Je vous remercie Madame, pour votre réponse."],"La personne à qui l’on s’adresse (Madame) se met entre deux virgules."],
+["Ponctuation","En français, devant les deux-points (:), on met :",["une espace","rien","un tiret","une virgule"],"En français : espace avant : ; ? ! et les guillemets. Pas en anglais."],
+["Registre","Quelle formule termine le mieux un courriel à un recruteur ?",["Cordialement","Bisous","À plus","Bien à toi"],"Formule courte et neutre adaptée à un premier contact professionnel."],
+["Registre","Quel objet convient pour un courriel de candidature ?",["Candidature – Chargé SIG – Réf. 2026-14","Bonjour !!!","Urgent svp lire","CV"],"Un objet court qui dit quoi (candidature), pour quel poste et avec la référence."],
+["Registre","Quelle phrase est au registre soutenu ?",["Je vous saurais gré de bien vouloir me répondre.","Répondez-moi vite svp.","Tu peux me répondre ?","Faut me répondre."],"« Je vous saurais gré de » est une formule soutenue de demande polie."]
+];
+
+const PH=[
+["Suite à notre entretien téléphonique, je vous envoie mon CV.","Pour faire suite à notre entretien téléphonique, je vous envoie mon CV.","« Suite à » est critiqué à l’écrit formel. On peut aussi écrire « À la suite de »."],
+["Je me permet de vous contacter concernant le poste.","Je me permets de vous contacter concernant le poste.","Je permets : première personne, avec un s."],
+["Les documents que vous m’avez demandé sont en pièce jointe.","Les documents que vous m’avez demandés sont en pièce jointe.","COD « que » (les documents) placé avant avoir : accord au masculin pluriel."],
+["Je vous serez reconnaissant de bien vouloir me répondre.","Je vous serais reconnaissant de bien vouloir me répondre.","Conditionnel de politesse : je serais."],
+["Malgré que le train soit en retard, nous sommes arrivés à l’heure.","Bien que le train soit en retard, nous sommes arrivés à l’heure.","« Malgré que » est à éviter ; « bien que » + subjonctif."],
+["Nous avons pallié à ce problème rapidement.","Nous avons pallié ce problème rapidement.","Pallier est transitif direct : pas de « à »."],
+["Il faut que vous envoyez le dossier avant vendredi.","Il faut que vous envoyiez le dossier avant vendredi.","Subjonctif après « il faut que » : que vous envoyiez."],
+["Je reste à votre disposition pour toutes informations complémentaires.","Je reste à votre disposition pour toute information complémentaire.","« Toute » = n’importe quelle, au singulier."],
+["Quand à la réunion, elle est reportée.","Quant à la réunion, elle est reportée.","« Quant à » = en ce qui concerne."],
+["Ils se sont succédés à la tête de l’Office.","Ils se sont succédé à la tête de l’Office.","On succède à quelqu’un : « se » est COI, pas d’accord."],
+["Je suis disponible a partir de lundi.","Je suis disponible à partir de lundi.","« À » préposition prend un accent ; « a » est le verbe avoir."],
+["Les voyageuses se sont plaint du retard.","Les voyageuses se sont plaintes du retard.","Se plaindre est essentiellement pronominal : accord avec le sujet."],
+["Je vous prie de bien vouloir m’excuser pour ce retard que j’ai causé à cause de la grève.","Je vous prie de bien vouloir m’excuser pour ce retard, dû à la grève.","« Causé à cause » est une répétition lourde. On simplifie."],
+["Le projet a été réalisé avec succès et il a été un succès.","Le projet a été un succès.","Répétition inutile : une seule idée suffit."]
+];
+
+const RED=[
+{id:"cand",t:"Courriel de candidature",d:"Poste de chargé SIG",min:10,w:[110,160],c:"Vous répondez à une offre de « Chargé(e) SIG » publiée sur LinkedIn par un bureau d’études de Rabat. Rédigez le courriel de candidature (objet compris).",pts:["Un objet clair","Présentez votre formation et une expérience liée au poste","Dites pourquoi le poste vous intéresse","Mentionnez le CV joint et votre disponibilité","Formule de politesse adaptée"],
+m:"Objet : Candidature – Chargé SIG\n\nMadame, Monsieur,\n\nJe vous adresse ma candidature pour le poste de Chargé SIG publié sur LinkedIn.\n\nTitulaire d’un Master en Géomatique Environnementale, j’utilise QGIS pour produire des cartes et gérer des bases de données géographiques. Lors d’un stage dans un cabinet de topographie, j’ai réalisé des levés GNSS sur le terrain et préparé des dossiers fonciers.\n\nVotre mission d’inventaire des actifs m’intéresse, car elle relie le travail de terrain et la cartographie numérique.\n\nVous trouverez mon CV en pièce jointe. Je suis disponible immédiatement et je reste à votre disposition pour un entretien.\n\nCordialement,\nPrénom NOM\n06 XX XX XX XX"},
+{id:"retard",t:"Signaler un retard",d:"Courriel à votre chef",min:8,w:[80,130],c:"Vous devez livrer une carte d’inventaire vendredi. Les données terrain sont arrivées incomplètes et vous aurez deux jours de retard. Écrivez un courriel à votre chef de service.",pts:["Annoncez le problème dès le début","Expliquez la cause sans accuser personne","Proposez une nouvelle date et une solution","Restez court et poli"],
+m:"Objet : Carte d’inventaire – nouvelle date de livraison\n\nMonsieur,\n\nJe vous informe que la carte d’inventaire prévue pour vendredi sera livrée avec deux jours de retard.\n\nLes données reçues de l’équipe terrain sont incomplètes : il manque les relevés de deux secteurs. J’ai contacté l’équipe, qui m’enverra les compléments mercredi.\n\nJe vous propose de livrer la carte mardi prochain. D’ici là, je peux vous transmettre une version provisoire des secteurs déjà traités.\n\nJe reste à votre disposition pour en parler.\n\nCordialement,\nPrénom NOM"},
+{id:"recl",t:"Répondre à une réclamation",d:"Service client ferroviaire",min:10,w:[100,150],c:"Un voyageur écrit au service client : son train Casablanca–Fès est arrivé avec 1 h 30 de retard et il a manqué un rendez-vous important. Il demande un remboursement. Rédigez la réponse de l’entreprise.",pts:["Remerciez et montrez que vous comprenez","Présentez des excuses sans promettre ce qui n’est pas sûr","Expliquez la démarche de compensation","Terminez de façon positive"],
+m:"Objet : Votre réclamation – retard du train Casablanca–Fès\n\nMonsieur,\n\nNous vous remercions pour votre message et nous vous présentons nos excuses pour le retard de votre train.\n\nNous comprenons la gêne causée, surtout pour un rendez-vous important. Votre demande a été transmise au service des réclamations, qui étudiera votre droit à une compensation selon nos conditions de transport.\n\nPour cela, merci de nous envoyer une copie de votre billet en répondant à ce courriel. Vous recevrez une réponse sous dix jours ouvrables.\n\nNous espérons vous accueillir à nouveau dans de meilleures conditions.\n\nCordialement,\nLe service client"},
+{id:"report",t:"Demander un report",d:"Courriel à un recruteur",min:6,w:[60,110],c:"Vous êtes convoqué à un entretien le jeudi 18 à 10 h. Vous serez en mission terrain ce jour-là. Écrivez au recruteur pour demander un report.",pts:["Remerciez pour la convocation","Donnez la raison en une phrase","Proposez deux autres créneaux","Confirmez votre intérêt"],
+m:"Objet : Demande de report – entretien du jeudi 18\n\nMadame,\n\nJe vous remercie pour votre convocation à l’entretien du jeudi 18 à 10 h.\n\nJe serai malheureusement en mission sur le terrain ce jour-là. Serait-il possible de reporter l’entretien au lundi 22 ou au mardi 23, à l’heure qui vous convient ?\n\nLe poste m’intéresse beaucoup et je vous remercie de votre compréhension.\n\nCordialement,\nPrénom NOM"},
+{id:"cr",t:"Compte rendu de réunion",d:"À partir de notes",min:10,w:[100,160],c:"Rédigez un court compte rendu à partir de ces notes : réunion du 12/12, chef de projet + 4 agents. Sujet : inventaire des gares de la région. 60 % des sites relevés. Problème : GPS en panne sur 2 tablettes. Décisions : achat de 2 récepteurs (Karim), fin du terrain le 15/01, point d’étape le 05/01.",pts:["Date, participants, objet","Avancement et problème","Décisions avec responsable et date","Phrases complètes, pas de style télégraphique"],
+m:"Compte rendu – Réunion du 12 décembre\n\nParticipants : le chef de projet et quatre agents.\nObjet : avancement de l’inventaire des gares de la région.\n\nAvancement : 60 % des sites ont été relevés.\n\nProblème : les récepteurs GPS de deux tablettes sont en panne, ce qui ralentit le travail sur le terrain.\n\nDécisions :\n– Karim se charge de l’achat de deux nouveaux récepteurs.\n– Les relevés de terrain doivent être terminés le 15 janvier.\n– Un point d’étape aura lieu le 5 janvier."},
+{id:"desc",t:"Décrire un lieu",d:"Description de 100 mots",min:8,w:[80,130],c:"Décrivez une gare que vous connaissez (ou une gare imaginaire) pour un guide de voyage : situation, bâtiment, services, ambiance.",pts:["Un ordre logique (de l’extérieur vers l’intérieur, par exemple)","Des adjectifs précis","Au moins un service utile au voyageur","Pas de répétitions"],
+m:"La gare se trouve au centre-ville, à dix minutes à pied de la médina. Son bâtiment moderne, en verre et en pierre claire, laisse entrer la lumière dans un grand hall.\n\nÀ l’intérieur, les voyageurs trouvent des guichets, des bornes automatiques, un café et une salle d’attente climatisée. Des écrans indiquent les départs en arabe, en français et en anglais.\n\nLe matin, l’ambiance est animée : étudiants et employés se pressent vers les quais. En fin d’après-midi, le calme revient et le hall devient un lieu de rendez-vous."},
+{id:"arg",t:"Paragraphe argumenté",d:"Développement durable",min:12,w:[130,190],c:"« Le train est-il une solution pour réduire les émissions du transport au Maroc ? » Rédigez un paragraphe argumenté avec une idée principale, deux arguments, une limite et une conclusion.",pts:["Une thèse claire dès la première phrase","Deux arguments avec un exemple ou un chiffre","Une limite (concession)","Des connecteurs logiques variés","Une phrase de conclusion"],
+m:"Le train est une solution efficace pour réduire les émissions du transport au Maroc. D’abord, un voyageur en train électrique émet environ vingt fois moins de CO₂ qu’en voiture. Ensuite, le rail transporte de grandes quantités de marchandises, comme les phosphates, ce qui retire des milliers de camions des routes. Cependant, cet avantage dépend de l’origine de l’électricité et de la qualité du réseau : un train peu fréquent ou mal relié aux villes n’attire pas les voyageurs. Il faut donc développer le rail en même temps que les énergies renouvelables et les transports qui mènent aux gares. À cette condition, le train peut devenir un pilier de la mobilité durable."},
+{id:"synth",t:"Résumer un texte",d:"Synthèse en 50 mots",min:6,w:[40,60],c:"Résumez ce texte en 50 mots environ, avec vos propres mots :\n\n« Une ligne à grande vitesse ne profite pas automatiquement à tous les territoires qu’elle traverse. Les villes desservies par une gare voient souvent arriver de nouveaux bureaux et des visiteurs, tandis que les communes situées entre deux arrêts subissent surtout les nuisances du chantier. Pour que la ligne serve un développement équilibré, les spécialistes recommandent de la relier à des trains régionaux, des bus et des parkings, afin que les habitants des zones voisines puissent eux aussi rejoindre la gare facilement. »",pts:["Garder l’idée principale et la solution","Ne pas recopier les phrases","Ne pas donner votre avis","Respecter la longueur"],
+m:"Une ligne à grande vitesse profite surtout aux villes qui ont une gare, alors que les communes traversées sans arrêt subissent les travaux. Pour un développement équilibré, il faut relier la ligne aux trains régionaux, aux bus et aux parkings afin que tous les habitants puissent accéder à la gare."},
+{id:"reg",t:"Changer de registre",d:"Du familier au formel",min:5,w:[40,90],c:"Réécrivez ce message dans un registre professionnel :\n\n« Salut, j’ai pas reçu le fichier que t’avais dit. Tu peux me l’envoyer vite stp ? Faut que je finisse la carte avant demain. Merci ! »",pts:["Formule d’appel et de politesse","Négation complète (ne… pas)","Vouvoiement","Demande polie, sans « vite »"],
+m:"Bonjour Monsieur,\n\nJe n’ai pas encore reçu le fichier dont nous avons parlé. Pourriez-vous me l’envoyer dès que possible ? J’en ai besoin pour terminer la carte avant demain.\n\nJe vous remercie par avance.\n\nCordialement,\nPrénom NOM"}
+];
+
+/* ===== Logique verbale ===== */
+const VF=["Vrai","Faux","On ne peut pas savoir"];
+const TA="Tous les trains de la ligne A s’arrêtent à Kénitra. Certains trains de la ligne A sont des trains Al Atlas. Aucun train Al Atlas ne roule la nuit.";
+const TB="Pour être convoqué à l’oral, un candidat doit obtenir au moins 12/20 à l’écrit et avoir un dossier complet. Samir a obtenu 14/20 à l’écrit. Le dossier de Nadia est incomplet.";
+const TC="Dans une équipe de quatre agents, chacun travaille un jour différent, du lundi au jeudi. Amine travaille avant Basma. Chakib travaille le mercredi. Driss ne travaille ni le lundi ni le jeudi.";
+const TD="Le futur RER devra relier l’aéroport au centre-ville en moins de trente minutes. Aujourd’hui, en voiture, le trajet peut dépasser une heure aux heures de pointe. Les responsables estiment que la fréquence, plus que la vitesse, attirera les voyageurs : selon eux, un train toutes les quinze minutes serait plus utile qu’un train plus rapide mais rare.";
+const LO=[
+["Vrai / faux","Certains trains qui s’arrêtent à Kénitra ne roulent pas la nuit.","Vrai","Les trains Al Atlas de la ligne A s’arrêtent à Kénitra et ne roulent jamais la nuit.",TA,1],
+["Vrai / faux","Tous les trains qui s’arrêtent à Kénitra sont de la ligne A.","On ne peut pas savoir","Le texte dit que la ligne A s’arrête à Kénitra, pas que seuls ses trains s’y arrêtent.",TA,1],
+["Vrai / faux","Aucun train de la ligne A ne roule la nuit.","On ne peut pas savoir","Seuls certains trains de la ligne A sont des Al Atlas. Les autres peuvent rouler la nuit.",TA,1],
+["Vrai / faux","Un train Al Atlas peut rouler la nuit s’il est en retard.","Faux","« Aucun train Al Atlas ne roule la nuit » : il n’y a pas d’exception dans le texte.",TA,1],
+["Vrai / faux","Samir est convoqué à l’oral.","On ne peut pas savoir","Samir a la note, mais on ne sait pas si son dossier est complet.",TB,1],
+["Vrai / faux","Nadia n’est pas convoquée à l’oral.","Vrai","Un dossier complet est obligatoire, et celui de Nadia est incomplet.",TB,1],
+["Vrai / faux","Nadia a obtenu moins de 12/20.","On ne peut pas savoir","Le texte ne donne pas la note de Nadia.",TB,1],
+["Vrai / faux","Un candidat avec 11/20 et un dossier complet est convoqué.","Faux","Il faut au moins 12/20.",TB,1],
+["Déduction","Qui travaille le jeudi ?",["Basma","Amine","Chakib","Driss"],"Chakib = mercredi. Driss ni lundi ni jeudi → mardi. Restent lundi et jeudi : Amine avant Basma → Amine lundi, Basma jeudi.",TC],
+["Déduction","Quel jour travaille Driss ?",["Mardi","Lundi","Mercredi","Jeudi"],"Mercredi est pris par Chakib ; Driss ne peut être ni lundi ni jeudi : il reste mardi.",TC],
+["Syllogisme","Tous les cheminots portent un badge. Karim porte un badge. Donc :",["On ne peut pas savoir si Karim est cheminot","Karim est cheminot","Karim n’est pas cheminot","Tous ceux qui ont un badge sont cheminots"],"D’autres personnes que les cheminots peuvent porter un badge."],
+["Syllogisme","Aucun dossier incomplet n’est accepté. Le dossier de Lina est accepté. Donc :",["Le dossier de Lina est complet","Le dossier de Lina est incomplet","Tous les dossiers complets sont acceptés","On ne peut rien conclure"],"S’il était incomplet, il serait refusé. Il est accepté, donc il est complet."],
+["Syllogisme","Si le train est en retard, Omar rate sa correspondance. Omar n’a pas raté sa correspondance. Donc :",["Le train n’était pas en retard","Le train était en retard","Omar a pris un autre train","On ne peut rien conclure"],"C’est la contraposée : non B entraîne non A."],
+["Syllogisme","Si le train est en retard, Omar rate sa correspondance. Omar a raté sa correspondance. Donc :",["On ne peut pas savoir si le train était en retard","Le train était en retard","Le train était à l’heure","Omar est arrivé en avance"],"Omar a pu rater sa correspondance pour une autre raison. Conclure « le train était en retard » est une erreur classique."],
+["Syllogisme","Certains ingénieurs sont géomaticiens. Tous les géomaticiens utilisent un SIG. Donc :",["Certains ingénieurs utilisent un SIG","Tous les ingénieurs utilisent un SIG","Aucun ingénieur n’utilise de SIG","Tous ceux qui utilisent un SIG sont ingénieurs"],"Les ingénieurs qui sont géomaticiens utilisent forcément un SIG."],
+["Syllogisme","Tous les A sont B. Aucun B n’est C. Donc :",["Aucun A n’est C","Certains A sont C","Tous les C sont A","On ne peut rien conclure"],"Les A sont à l’intérieur de B, et B ne touche pas C."],
+["Analogie","Rail est à train ce que route est à :",["voiture","pont","voyage","gare"],"Le support sur lequel roule le véhicule."],
+["Analogie","Kilomètre est à distance ce que kilogramme est à :",["masse","volume","vitesse","balance"],"Unité → grandeur mesurée."],
+["Analogie","Préface est à livre ce que préambule est à :",["un texte de loi","un chapitre","une signature","une page"],"Texte d’introduction placé au début."],
+["Analogie","Sécheresse est à pluie ce que famine est à :",["nourriture","faim","récolte","désert"],"Manque de quelque chose."],
+["Analogie","Écrire est à stylo ce que mesurer est à :",["règle","longueur","cahier","nombre"],"Action → outil."],
+["Analogie","Éphémère est à durable ce que fragile est à :",["solide","cassant","léger","fin"],"Relation de contraires."],
+["Intrus","Trouvez l’intrus :",["Lent","Rapide","Prompt","Véloce"],"Les trois autres signifient « qui va vite »."],
+["Intrus","Trouvez l’intrus :",["Conjecture","Conjoncture","Situation","Contexte"],"Conjecture = hypothèse. Les trois autres désignent un état des choses."],
+["Intrus","Trouvez l’intrus :",["Gouvernail","Aiguillage","Caténaire","Ballast"],"Le gouvernail appartient au bateau ; les autres au chemin de fer."],
+["Intrus","Trouvez l’intrus :",["Éphémère","Pérenne","Durable","Permanent"],"Éphémère est le seul qui veut dire « de courte durée »."],
+["Remise en ordre","Remettez dans l’ordre. A « Ensuite, elles sont intégrées dans un logiciel SIG. » B « Enfin, une carte finale est produite. » C « D’abord, le géomaticien collecte les données sur le terrain. » D « Puis, les données sont vérifiées. »",["C – D – A – B","C – A – D – B","D – C – A – B","A – C – D – B"],"D’abord → Puis → Ensuite → Enfin. Les connecteurs donnent l’ordre."],
+["Remise en ordre","Remettez ce courriel dans l’ordre. A « Je vous prie d’agréer, Madame, mes salutations distinguées. » B « Madame, » C « Je vous écris pour demander le report de mon entretien du 18 décembre. » D « En effet, je serai en mission sur le terrain à cette date. »",["B – C – D – A","B – D – C – A","C – B – D – A","B – C – A – D"],"Appel → objet de la demande → justification (« En effet ») → formule finale."],
+["Remise en ordre","Remettez l’argument dans l’ordre. A « Par conséquent, développer le rail réduit les émissions du pays. » B « Le transport routier est une grande source de CO₂. » C « Or, un train électrique émet beaucoup moins par voyageur. » D « Cependant, il faut aussi une électricité propre. »",["B – C – A – D","C – B – A – D","B – A – C – D","D – B – C – A"],"Constat → « Or » (fait nouveau) → « Par conséquent » (conclusion) → « Cependant » (limite)."],
+["Connecteurs","Le dossier est complet ; ____, il peut être examiné.",["donc","pourtant","or","sinon"],"Conséquence."],
+["Connecteurs","Il faut réserver tôt, ____ il n’y aura plus de place.",["sinon","donc","car","ainsi"],"Condition négative : si on ne le fait pas…"],
+["Connecteurs","La ligne est rapide ; ____, elle reste peu fréquentée.",["néanmoins","ainsi","car","donc"],"Opposition entre « rapide » et « peu fréquentée »."],
+["Compréhension","Selon les responsables, qu’est-ce qui attirera le plus les voyageurs ?",["La fréquence des trains","La vitesse des trains","Le prix du billet","Le confort des voitures"],"« La fréquence, plus que la vitesse, attirera les voyageurs. »",TD],
+["Compréhension","Quelle affirmation est conforme au texte ?",["En voiture, le trajet peut dépasser une heure aux heures de pointe","Le RER mettra plus d’une heure","Les responsables préfèrent un train rapide et rare","Le RER existe déjà"],"Seule cette phrase reprend une information du texte.",TD],
+["Compréhension","Dans le texte, le mot « fréquence » désigne :",["Le nombre de trains dans un temps donné","La vitesse maximale","La durée du trajet","Le nombre de voyageurs"],"Un train toutes les quinze minutes = une fréquence.",TD]
+];
+
+/* ===== Construction des questions ===== */
+function mkQ(x,kind){
+ if(kind==="lo"&&x[5]){const a=VF.indexOf(x[2]);return{c:x[0],q:x[1],o:VF,a,e:x[3],t:x[4],k:kind}}
+ const ok=x[2][0],o=shuf(x[2]);return{c:x[0],q:x[1],o,a:o.indexOf(ok),e:x[3],t:x[4]||null,k:kind};
+}
+const frQ=()=>FR.map(x=>mkQ(x,"fr")),loQ=()=>LO.map(x=>mkQ(x,"lo"));
+
+/* ===== Moteur QCM ===== */
+function quiz(box,list,{conc=false,secs=0,label=""}={}){
+ const S={i:0,ans:{},left:secs,tick:null};
+ if(conc&&secs)S.tick=setInterval(()=>{S.left--;const c=box.querySelector(".clock");if(c)c.textContent=fmt(S.left);if(S.left<=0)end()},1000);
+ const good=()=>list.filter((q,i)=>S.ans[i]===q.a).length;
+ function show(){
+  const q=list[S.i],a=S.ans[S.i],shown=!conc&&a!==undefined,n=list.length;
+  box.innerHTML=`<div class="qhead"><span class="tag">${esc(q.c)}${label?" · "+label:""}</span>${conc?`<span class="clock">${fmt(S.left)}</span>`:`<span class="stats"><span>Question <b>${S.i+1}</b> / ${n}</span><span>Score <b>${good()}</b></span></span>`}</div>
+  <div class="prog"><i style="width:${S.i/n*100}%"></i></div>
+  ${q.t?`<div class="txt">${esc(q.t)}</div>`:""}<p class="qt">${esc(q.q)}</p>
+  <div class="opts">${q.o.map((o,k)=>{let c="";if(shown){if(k===q.a)c="ok";else if(k===a)c="ko"}else if(a===k)c="sel";return `<button class="opt ${c}" data-k="${k}" ${shown?"disabled":""}><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+  ${shown?`<div class="exp ${a===q.a?"ok":"ko"}"><b>${a===q.a?"Bonne réponse.":"Non. La bonne réponse est "+L[q.a]+" : "+esc(q.o[q.a])+"."}</b>${esc(q.e)}</div>`:""}
+  <div class="foot"><button class="btn g" data-x="end">${conc?"Terminer le test":"Voir le bilan"}</button><button class="btn" data-x="next" ${!conc&&!shown?"disabled":""}>${S.i===n-1?"Voir le bilan":conc?"Valider et continuer":"Question suivante"}</button></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.k;if(conc)box.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));else show()});
+  box.querySelector('[data-x=next]').onclick=()=>{if(S.i<n-1){S.i++;show();box.scrollIntoView({block:"start"})}else end()};
+  box.querySelector('[data-x=end]').onclick=end;
+ }
+ function end(){
+  clearInterval(S.tick);
+  const done=conc?list:list.slice(0,Object.keys(S.ans).length?Math.max(...Object.keys(S.ans).map(Number))+1:0);
+  const g=done.filter((q,i)=>S.ans[i]===q.a).length;
+  const cats={};done.forEach((q,i)=>{const c=cats[q.c]||(cats[q.c]={n:0,g:0});c.n++;if(S.ans[i]===q.a)c.g++});
+  const weak=Object.entries(cats).filter(([k,v])=>v.g<v.n).sort((a,b)=>a[1].g/a[1].n-b[1].g/b[1].n).slice(0,3).map(x=>x[0]);
+  const wrong=done.map((q,i)=>({q,i})).filter(({q,i})=>S.ans[i]!==q.a);
+  box.innerHTML=`<h2>Bilan</h2><div class="note"><div class="big">${g}<small> / ${done.length}</small></div><div><p>${done.length?Math.round(g/done.length*100):0} % de bonnes réponses${conc?`, en ${fmt(secs-S.left)}`:""}.</p>${weak.length?`<p class="small mute">À revoir en priorité : <b>${weak.map(esc).join(", ")}</b>.</p>`:""}</div></div>
+  <h3>Vos erreurs (${wrong.length})</h3>${wrong.map(({q,i})=>`<div class="corr"><span class="tag">${esc(q.c)}</span>${q.t?`<div class="txt small" style="margin-top:6px">${esc(q.t)}</div>`:""}<p class="qt" style="font-size:17px;margin:6px 0">${esc(q.q)}</p>${S.ans[i]!==undefined?`<p class="ans ko">Votre réponse : ${esc(q.o[S.ans[i]])}</p>`:`<p class="ans ko">Sans réponse</p>`}<p class="ans ok">Bonne réponse : ${esc(q.o[q.a])}</p><p class="small">${esc(q.e)}</p></div>`).join('')||`<p class="mute">Aucune erreur.</p>`}
+  <div class="foot"><button class="btn" data-x="again">Recommencer</button>${wrong.length?`<button class="btn g" data-x="redo">Refaire mes erreurs</button>`:""}</div>`;
+  box.querySelector('[data-x=again]').onclick=()=>box.dispatchEvent(new Event("restart"));
+  const r=box.querySelector('[data-x=redo]');if(r)r.onclick=()=>quiz(box,wrong.map(w=>w.q),{label});
+  box.scrollIntoView({block:"start"});
+ }
+ show();
+}
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+
+/* ===== Onglet QCM avec filtre par thème ===== */
+function qcmTab(title,intro,make){
+ const all=make(),cats=[...new Set(all.map(q=>q.c))];let cur="Tout";
+ main.innerHTML=`<div class="card"><h2>${title}</h2><p class="mute">${intro}</p><div class="cats">${["Tout",...cats].map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)} <span class="small">(${c==="Tout"?all.length:all.filter(q=>q.c===c).length})</span></button>`).join('')}</div><div id="qz"></div></div>`;
+ const box=$("#qz");
+ const go=()=>{const l=shuf(make().filter(q=>cur==="Tout"||q.c===cur));quiz(box,l)};
+ box.addEventListener("restart",go);
+ main.querySelectorAll(".cats button").forEach(b=>b.onclick=()=>{cur=b.dataset.c;main.querySelectorAll(".cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));go()});
+ go();
+}
+
+/* ===== Phrases à corriger ===== */
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").replace(/\s*([.,;:!?])\s*/g,"$1").trim().replace(/[.]$/,"");
+function phTab(){
+ let list=shuf(PH),i=0,score=0,done=0;
+ main.innerHTML=`<div class="card"><h2>Phrases à corriger</h2><p class="mute">Chaque phrase contient une faute fréquente dans les courriels. Réécrivez-la correctement, puis comparez avec la correction.</p><div id="ph"></div></div>`;
+ const box=$("#ph");
+ function show(){
+  const [w,c,e]=list[i];
+  box.innerHTML=`<div class="stats"><span>Phrase <b>${i+1}</b> / ${list.length}</span><span>Réussies <b>${score}</b> / ${done}</span></div><div class="prog"><i style="width:${i/list.length*100}%"></i></div>
+  <p class="small mute" style="margin-top:12px">Phrase fautive</p><div class="wrong">${esc(w)}</div>
+  <label class="small mute" for="pin">Votre version corrigée</label><textarea id="pin" rows="3">${esc(w)}</textarea>
+  <div id="pr"></div><div class="foot"><span></span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn g" id="pv">Vérifier</button><button class="btn" id="pn" disabled>${i===list.length-1?"Recommencer":"Phrase suivante"}</button></span></div>`;
+  const inp=$("#pin");inp.focus();
+  $("#pv").onclick=()=>{
+   const ok=norm(inp.value)===norm(c);if(!$("#pr").innerHTML){done++;if(ok)score++}
+   $("#pr").innerHTML=`<div class="exp ${ok?"ok":"nt"}"><b>${ok?"Exact, bravo.":"Comparez avec la correction :"}</b><span style="color:var(--ok);font-weight:700">${esc(c)}</span><br>${esc(e)}${ok?"":`<br><span class="small mute">Votre phrase peut être juste avec une autre formulation : vérifiez la règle.</span>`}</div>`;
+   $("#pn").disabled=false;
+  };
+  $("#pn").onclick=()=>{if(i<list.length-1){i++;show()}else{list=shuf(PH);i=0;score=0;done=0;show()}};
+ }
+ show();
+}
+
+/* ===== Rédaction ===== */
+let samplePromise=null;
+const getSample=()=>samplePromise||(samplePromise=(window.claude?.use?window.claude.use("sample"):Promise.resolve(null)).catch(()=>null));
+const words=s=>(s.trim().match(/[\p{L}\p{N}’'-]+/gu)||[]).length;
+let curTask=RED[0].id,t0=null,tick=null;
+function redTab(){
+ const dn=store.get("notes",{});
+ main.innerHTML=`<div class="card"><h2>Rédaction</h2><p class="mute">Choisissez un sujet, écrivez dans le temps conseillé, puis demandez la correction : note sur 20, fautes une par une, et une version améliorée qui garde vos idées.</p>
+ <div class="tasks">${RED.map(r=>`<button class="task" data-t="${r.id}" aria-pressed="${r.id===curTask}"><b>${r.t}</b><span>${r.d} · ${r.min} min</span>${dn[r.id]!=null?`<br><i>Dernière note : ${esc(dn[r.id])}/20</i>`:""}</button>`).join('')}</div></div><div class="card" id="ed"></div>`;
+ main.querySelectorAll(".task").forEach(b=>b.onclick=()=>{curTask=b.dataset.t;redTab();$("#ed").scrollIntoView({block:"start",behavior:"smooth"})});
+ editor();
+}
+function editor(){
+ const r=RED.find(x=>x.id===curTask),drafts=store.get("drafts",{});
+ clearInterval(tick);t0=null;
+ const ed=$("#ed");
+ ed.innerHTML=`<div class="qhead"><h2 style="margin:0">${r.t}</h2><span class="clock" id="rc">${fmt(r.min*60)}</span></div>
+ <div class="cons"><b>Consigne.</b> <span style="white-space:pre-wrap">${esc(r.c)}</span><ul>${r.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+ <label for="tx" class="small mute">Votre texte (le chronomètre démarre à la première touche)</label>
+ <textarea id="tx" rows="12" spellcheck="false">${esc(drafts[r.id]||"")}</textarea>
+ <div class="meta"><span id="wc"></span><span>Objectif : <b>${r.w[0]} à ${r.w[1]} mots</b> · temps conseillé ${r.min} min</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go">Corriger avec Claude</button><button class="btn g" id="mo">Voir un modèle</button><button class="btn g" id="cl">Effacer</button></div>
+ <div id="out"></div>`;
+ const tx=$("#tx"),wc=$("#wc");
+ const upd=()=>{const n=words(tx.value);wc.innerHTML=`<b class="${n<r.w[0]?"":n>r.w[1]?"bad":"good"}">${n} mots</b>`;const d=store.get("drafts",{});d[r.id]=tx.value;store.set("drafts",d)};
+ upd();
+ tx.addEventListener("input",()=>{upd();if(!t0){t0=Date.now();tick=setInterval(()=>{const left=r.min*60-Math.floor((Date.now()-t0)/1000);const c=$("#rc");if(!c){clearInterval(tick);return}c.textContent=left>=0?fmt(left):"+"+fmt(-left);c.style.color=left<0?"#ff5a4f":""},1000)}});
+ $("#cl").onclick=()=>{if($("#cl").dataset.c){tx.value="";upd();delete $("#cl").dataset.c;$("#cl").textContent="Effacer"}else{$("#cl").dataset.c=1;$("#cl").textContent="Confirmer l’effacement";setTimeout(()=>{const b=$("#cl");if(b){delete b.dataset.c;b.textContent="Effacer"}},3000)}};
+ $("#mo").onclick=()=>{$("#out").innerHTML=`<div class="res"><h3 style="margin-top:0">Un modèle possible</h3><p class="small mute">Il existe d’autres bonnes réponses. Comparez la structure, pas les mots exacts.</p><div class="model">${esc(r.m)}</div></div>`};
+ getSample().then(s=>{if(!s){const b=$("#go");if(b){b.disabled=true;b.title="Correction automatique indisponible ici";const o=$("#out");if(o&&!o.innerHTML)o.innerHTML=`<p class="small mute" style="margin-top:12px">La correction par Claude n’est pas disponible dans cette vue. Utilisez « Voir un modèle » pour comparer.</p>`}}});
+ $("#go").onclick=async()=>{
+  const text=tx.value.trim();
+  if(words(text)<15){$("#out").innerHTML=`<p class="small" style="color:var(--ko);margin-top:12px">Écrivez au moins quelques phrases avant de demander une correction.</p>`;return}
+  const s=await getSample();if(!s)return;
+  clearInterval(tick);
+  const used=t0?Math.round((Date.now()-t0)/60000):null;
+  $("#go").disabled=true;
+  $("#out").innerHTML=`<div class="loading"><i></i>Claude corrige votre texte…</div>`;
+  const prompt=`Tu es correcteur à un concours de recrutement marocain (niveau Bac+5, entreprise publique). Tu corriges l’épreuve de rédaction en français d’un candidat.
+
+Consigne donnée au candidat :
+${r.c}
+Points attendus : ${r.pts.join(" ; ")}
+Longueur attendue : ${r.w[0]} à ${r.w[1]} mots. Le texte en compte ${words(text)}.
+
+Texte du candidat (entre les balises) :
+<texte>
+${text}
+</texte>
+
+Corrige avec bienveillance mais exigence. Relève TOUTES les fautes d’orthographe, de grammaire, de conjugaison, d’accord, de ponctuation, de vocabulaire et de registre, chacune séparément, avec l’extrait exact tel qu’il est écrit. Évalue aussi le respect de la consigne et la structure.
+Pour la version améliorée : garde les idées et la plupart des mots du candidat, corrige les fautes et améliore seulement ce qui est nécessaire. Style simple, naturel et professionnel, phrases courtes, sans formules pompeuses ni connecteurs artificiels.
+
+Réponds uniquement en JSON avec exactement ces clés :
+{"note": nombre de 0 à 20 (demi-points autorisés),
+"appreciation": "une ou deux phrases",
+"consigne": "une phrase sur le respect de la consigne",
+"erreurs": [{"extrait": "texte fautif exact", "correction": "texte corrigé", "type": "orthographe|grammaire|conjugaison|accord|ponctuation|vocabulaire|registre|structure", "explication": "règle courte"}],
+"points_forts": ["..."],
+"a_ameliorer": ["..."],
+"version_amelioree": "le texte complet corrigé"}`;
+  try{
+   const j=await s.json(prompt,{modelTier:"default"});
+   const note=Math.max(0,Math.min(20,Number(j.note)||0));
+   const dn=store.get("notes",{});dn[r.id]=note;store.set("notes",dn);
+   const ers=Array.isArray(j.erreurs)?j.erreurs:[];
+   const li=a=>(Array.isArray(a)?a:[]).map(x=>`<li>${esc(x)}</li>`).join('');
+   $("#out").innerHTML=`<div class="res"><div class="note"><div class="n">${esc(note)}<small>/20</small></div><div><p style="margin:0 0 6px"><b>${esc(j.appreciation)}</b></p><p class="small mute" style="margin:0">${esc(j.consigne)}${used!=null?` · Temps utilisé : environ ${used} min (conseillé ${r.min} min).`:""}</p></div></div>
+   <h3>Fautes relevées (${ers.length})</h3><div class="errs">${ers.map(e=>`<div class="err"><span class="ty">${esc(e.type)}</span><del>${esc(e.extrait)}</del> → <ins>${esc(e.correction)}</ins><div class="small mute" style="margin-top:4px">${esc(e.explication)}</div></div>`).join('')||`<p class="mute">Aucune faute relevée.</p>`}</div>
+   <div class="two"><div><h3>Points forts</h3><ul>${li(j.points_forts)}</ul></div><div><h3>À améliorer</h3><ul>${li(j.a_ameliorer)}</ul></div></div>
+   <h3>Version améliorée (vos idées, corrigées)</h3><div class="model">${esc(j.version_amelioree)}</div>
+   <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn g" id="mo2">Voir aussi le modèle</button><button class="btn g" id="rw">Réécrire ce sujet</button></p></div>`;
+   $("#mo2").onclick=()=>$("#mo").click();
+   $("#rw").onclick=()=>{tx.value="";upd();editor();$("#ed").scrollIntoView({block:"start"})};
+  }catch(e){
+   const code=e&&e.code;
+   $("#out").innerHTML=`<p class="small" style="color:var(--ko);margin-top:12px">${code==="not_granted"?"La correction par Claude a été refusée pour cette page. Utilisez « Voir un modèle ».":code==="rate_limited"?"Trop de demandes pour le moment. Attendez une minute avant de réessayer.":"La correction n’a pas abouti. Vous pouvez réessayer."}</p>`;
+   if(code==="not_granted"){$("#go").disabled=true;return}
+  }
+  const b=$("#go");if(b)b.disabled=false;
+ };
+}
+
+/* ===== Test chronométré ===== */
+function testTab(){
+ main.innerHTML=`<div class="card"><h2>Test chronométré</h2><p class="mute">30 questions tirées au hasard (15 de français, 15 de logique verbale), 25 minutes, sans correction pendant le test. Comme le jour J : répondez à tout, une erreur ne retire aucun point.</p><button class="btn" id="st">Commencer le test</button><div id="tt" style="margin-top:16px"></div></div>
+ <div class="card"><h2>Les réflexes du jour J</h2><div class="tips">${[["Lire la question jusqu’au bout","Les pièges sont souvent dans un mot : « sauf », « toujours », « certains »."],["Vrai, faux ou on ne sait pas","Répondez seulement avec ce que dit le texte, jamais avec ce que vous savez."],["Accord du participe","Avec avoir : cherchez le COD. S’il est avant le verbe, on accorde."],["Subjonctif","Après il faut que, bien que, avant que, pour que, à moins que."],["Une minute maximum","Si vous bloquez, choisissez la réponse la plus probable et passez."],["Courriel","Objet clair · appel · raison · demande · politesse · signature."]].map(t=>`<div class="tip"><b>${t[0]}</b>${t[1]}</div>`).join('')}</div></div>`;
+ const box=$("#tt");
+ const go=()=>{$("#st").hidden=true;quiz(box,shuf([...shuf(frQ()).slice(0,15),...shuf(loQ()).slice(0,15)]),{conc:true,secs:1500})};
+ box.addEventListener("restart",go);
+ $("#st").onclick=go;
+}
+
+/* ===== Onglets ===== */
+const TABS={"t-fr":()=>qcmTab("Français QCM",`${FR.length} questions sur les accords, la conjugaison, les homophones, l’orthographe, le vocabulaire, la ponctuation et le registre. Correction après chaque réponse.`,frQ),"t-ph":phTab,"t-red":redTab,"t-lo":()=>qcmTab("Logique verbale",`${LO.length} questions : vrai, faux ou on ne peut pas savoir, déduction, syllogismes, analogies, intrus, remise en ordre et compréhension.`,loQ),"t-test":testTab};
+const open=id=>{clearInterval(tick);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.id===id));TABS[id]()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>open(b.id));
+open("t-fr");
+getSample();
+}
+</script>
+
+</body></html>
